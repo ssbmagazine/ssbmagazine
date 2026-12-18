@@ -20,6 +20,9 @@ How it works (per edition):
    frame (sampled interior pages show an "artwork" box of the same size),
    a cover candidate whose box matches that frame and is not solidly
    filled is an ordinary framed page and is treated like the interior.
+   Covers whose border is patterned or light do not read as solid artwork;
+   overrides.json can set them to mode "art", which then crops to the
+   content box (solid edges snapped to the artwork, see _snap_to_art_edges).
 3. All other pages share one window size: the edition's typical content
    size plus uniform padding. Each window sits where the template content
    sits on that page size, and is shifted (never shrunk) so it always
@@ -90,6 +93,10 @@ PARAMS: dict[str, Any] = {
     "art_max_outside_frac": 0.01,
     "art_refine_dpi": 144,
     "art_inset_pt": 0.5,
+    # A page set to mode "art" whose artwork is not detected is cropped to its
+    # content box; an edge moves in to the refined artwork edge only when that
+    # is at most this far (pt) inside the box, i.e. where the edge is solid.
+    "art_snap_max_pt": 1.5,
     # Share of the artwork box that is tinted for it to count as solid
     # artwork (covers measure 0.94-1.0, framed text pages 0.4-0.7).
     "art_solid_fill": 0.9,
@@ -104,13 +111,6 @@ PARAMS: dict[str, Any] = {
     "spill_gap_pt": 4.0,
     # Windows differing from the edition's usual size by more than this are flagged.
     "size_flag_tol_pt": 2.0,
-}
-
-REVIEW_FLAGS = {
-    "stray_marks_dropped",
-    "detached_content_kept",
-    "size_differs",
-    "override",
 }
 
 
@@ -214,9 +214,12 @@ def _art_rect(page: pymupdf.Page, ink: np.ndarray, dark: np.ndarray, scale: floa
     outside[y : y + h, x : x + w] = False
     if outside.sum() > p["art_max_outside_frac"] * w_px * h_px:
         return None
+    return _refine_art_edges(page, (x * scale, y * scale, (x + w) * scale, (y + h) * scale), p)
 
-    # Refine the edges at a higher resolution.
-    coarse = (x * scale, y * scale, (x + w) * scale, (y + h) * scale)
+
+def _refine_art_edges(page: pymupdf.Page, coarse: Rect4, p: dict) -> Rect4:
+    """Artwork edges from a coarse box (pt), found at a higher resolution and
+    pulled in by art_inset_pt, so no white hairline is left at the edge."""
     fine_dpi = p["art_refine_dpi"]
     img = render_rgb(page, fine_dpi)
     ftint = (255 - img.min(axis=2)) > p["art_tint_threshold"]
@@ -249,7 +252,26 @@ def _art_rect(page: pymupdf.Page, ink: np.ndarray, dark: np.ndarray, scale: floa
     )
 
 
-def analyse_page(page: pymupdf.Page, want_art: bool, p: dict = PARAMS) -> PageInfo:
+def _snap_to_art_edges(page: pymupdf.Page, box: Rect4, p: dict) -> Rect4:
+    """Artwork box for a page set to mode "art" whose artwork was not
+    detected: the content box, with each edge moved in to the refined artwork
+    edge where that is close (a solid edge, so no white hairline is left).
+    Where the art is sparse at the edge, or fades into a faint background
+    beyond it, the content box edge is kept."""
+    fine = _refine_art_edges(page, box, p)
+    lim = p["art_snap_max_pt"]
+    return (
+        fine[0] if 0 <= fine[0] - box[0] <= lim else box[0],
+        fine[1] if 0 <= fine[1] - box[1] <= lim else box[1],
+        fine[2] if 0 <= box[2] - fine[2] <= lim else box[2],
+        fine[3] if 0 <= box[3] - fine[3] <= lim else box[3],
+    )
+
+
+def analyse_page(page: pymupdf.Page, want_art: bool, p: dict = PARAMS, force_art: bool = False) -> PageInfo:
+    """force_art: overrides.json sets this page to mode "art". If no solid
+    artwork is detected (a patterned or light border, for example), the
+    content box, with its solid edges snapped to the artwork, stands in."""
     rect = page.rect
     info = PageInfo(page.number, round(rect.width, 3), round(rect.height, 3), page.rotation)
     dpi = p["analysis_dpi"]
@@ -352,8 +374,10 @@ def analyse_page(page: pymupdf.Page, want_art: bool, p: dict = PARAMS) -> PageIn
             or content[2] >= rect.width - 1.5
             or content[3] >= rect.height - 1.5
         )
-    if want_art:
+    if want_art or force_art:
         info.art = _art_rect(page, ink, dark, scale, p)
+        if info.art is None and force_art and content is not None:
+            info.art = _snap_to_art_edges(page, content, p)
         if info.art is not None:
             info.art = tuple(round(v, 2) for v in info.art)  # type: ignore[assignment]
             a = info.art
@@ -378,10 +402,17 @@ def frame_sample_indices(n: int, p: dict = PARAMS) -> set[int]:
     return {inner[int(j * (len(inner) - 1) / max(1, k - 1))] for j in range(k)}
 
 
-def analyse_document(doc: pymupdf.Document, p: dict = PARAMS) -> list[PageInfo]:
+def forced_art_indices(override: dict | None) -> set[int]:
+    """0-based pages that overrides.json sets to mode "art"."""
+    pages = (override or {}).get("pages", {})
+    return {int(k) - 1 for k, v in pages.items() if v.get("mode") == "art"}
+
+
+def analyse_document(doc: pymupdf.Document, p: dict = PARAMS, override: dict | None = None) -> list[PageInfo]:
     n = doc.page_count
     want = cover_indices(n) | frame_sample_indices(n, p)
-    return [analyse_page(doc[i], i in want, p) for i in range(n)]
+    forced = forced_art_indices(override)
+    return [analyse_page(doc[i], i in want, p, force_art=i in forced) for i in range(n)]
 
 
 # -------------------------------------------------------------- orientation
@@ -763,7 +794,7 @@ def plan_document(infos: list[PageInfo], p: dict = PARAMS, override: dict | None
 
     # A decorative frame shared by the interior pages shows up as an
     # "artwork" box of the same size on most sampled interior pages.
-    sampled = [infos[i] for i in frame_sample_indices(n, p) if i < len(infos)]
+    sampled = [infos[i] for i in frame_sample_indices(n, p) if i < len(infos) and forced(i) != "art"]
     framed = [i.art for i in sampled if i.art is not None]
     frame: tuple[float, float] | None = None
     if sampled and len(framed) >= max(2, 0.5 * len(sampled)):
@@ -843,6 +874,8 @@ def plan_document(infos: list[PageInfo], p: dict = PARAMS, override: dict | None
             continue
         if i in art_pages:
             box = info.art if info.art is not None else info.content
+            if forced(i) == "art":
+                flags.append("override")
             plans[i] = PagePlan(i, "art", box, flags)  # type: ignore[arg-type]
             continue
         anchor = anchors.get(key)

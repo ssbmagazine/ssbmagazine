@@ -3,8 +3,9 @@
 Masters in `public/issues/YYYY/<slug>.pdf` are never modified (they are
 gitignored and stay local). `process_batch.py` turns each master into a
 **web copy** at `public/issues-web/YYYY/<slug>.pdf` (also gitignored), which
-is what readers download. Web copies are uploaded to Cloudflare R2 under the
-key `issues/YYYY/<slug>.pdf`.
+is what readers download. Web copies are uploaded to the private Cloudflare R2
+bucket under the key `issues/YYYY/<slug>.pdf`; readers get them only through
+the Worker (see "Uploading to R2 and serving").
 
 ## Layout
 
@@ -15,9 +16,9 @@ scripts/pdf/
   compress_web.py    # Ghostscript screen compression + qpdf linearisation
   verify.py          # page-by-page render and text comparison
   qa_sheets.py       # before/after and per-era contact sheets
-  overrides.json     # manual fixes per edition (empty by default)
+  overrides.json     # manual fixes per edition
   upload_r2.sh       # upload web copies to R2 with wrangler (macOS/Linux)
-  upload_r2.ps1      # same with the AWS CLI over R2's S3 API (Windows)
+  upload_r2.ps1      # the same for Windows PowerShell
   output/            # reports and QA images (gitignored, local only)
 ```
 
@@ -41,14 +42,20 @@ python scripts/pdf/process_batch.py --id 2002-01 --dry-run   # print the crop pl
 
 Options: `--force` (rebuild even if up to date), `--jobs N` (parallel
 editions, default up to 6), `--skip-compress` (crop only), `--no-qa` (no QA
-images).
+images). A `--no-qa` build removes the edition's old QA and review images,
+because they no longer match the new copy, and records `"qa": false`; the
+next run without `--no-qa` rebuilds that edition so its images exist again.
+If `review_pages.pdf` is built while a flagged page has no image, the run
+prints a warning naming the page.
 
 The command is idempotent. An edition is skipped when its web copy exists and
 nothing that affects it has changed: the master file (size and time), the
 pipeline code and settings, the `gs` and `qpdf` versions, the edition title,
 its entry in `overrides.json`, or whether it was built with `--skip-compress`
 (so a normal run after a crop-only run compresses again). A full run of all
-156 editions takes roughly 10 to 15 minutes on a 10-core Mac.
+156 editions takes roughly 10 to 15 minutes on a 10-core Mac. A change to the
+pipeline code also counts, so after one the next `--all` rebuilds every
+edition.
 
 The masters folder may be a symlink to a folder outside the repository;
 reports still record `public/issues/...` paths.
@@ -87,8 +94,16 @@ reports still record `public/issues/...` paths.
      border. In editions where every interior page has the same decorative
      frame (2020 onwards), the frame also looks like artwork. A cover
      candidate whose box has the frame's size and is not solidly coloured
-     is therefore treated as an interior page. Solid colour covers are
-     always cropped to their artwork.
+     is therefore treated as an interior page.
+   - Artwork is found only when it reads as one solid block. Inner covers
+     with a patterned or light border (diamonds, flowers, leaves), and the
+     odd solid one, are not detected, so they are kept as interior pages
+     with a white margin. `overrides.json` sets `{"mode": "art"}` for the
+     ones found so far: 2023-01 p2, and p2 and/or p27 of 2024-10, 2025-06,
+     2026-03, 2026-04 and 2026-09. On A4 masters such pages carry only the
+     information flag `cover_paper_size`, which is not in the review queue,
+     so check the inner covers of each new edition in
+     `qa/era_2020-2026.jpg`.
 3. **Crop** (`autocrop.apply_plan`). Only `/CropBox` changes. Content,
    fonts and the text layer are untouched.
 4. **Crop check.** The master, clipped to each window, must match the
@@ -203,7 +218,7 @@ override can turn one).
 | `skip_crop` / `skip_compress` | keep full pages / skip Ghostscript |
 | page `mode: "drop_spill"` | leave out ink spilled in from a neighbouring page at the page edge (what the suggestions use); the page's own content is kept |
 | page `mode: "template"` | use the edition's usual window even if that cuts ink (for messy pages where `drop_spill` is not enough) |
-| page `mode: "art"` | crop to the full-bleed artwork |
+| page `mode: "art"` | crop to the full-bleed artwork. If none is detected, crop to the content box; edges where the artwork is solid move in to it, so no white hairline is left |
 | page `mode: "interior"` | treat a cover candidate as an ordinary page |
 | page `mode: "full"` | no crop |
 | page `box` | exact crop window |
@@ -237,5 +252,11 @@ YEARS="2002 2003" R2_BUCKET=ssbmagazine-pdfs bash ../scripts/pdf/upload_r2.sh
 
 The script uploads every `public/issues-web/YYYY/<slug>.pdf` to
 `issues/YYYY/<slug>.pdf`. Upload again after a rebuild; the keys stay the
-same. In local development, without `VITE_PDF_BASE`, the site reads
-`public/issues-web/` directly (`src/lib/issues.ts`).
+same. It needs no R2 access keys, and the bucket gets no `r2.dev` address or
+custom domain.
+
+Readers fetch a PDF from the Worker at `/pdf/issues/YYYY/<slug>.pdf` on the
+site's own address. The Worker build sets `VITE_PDF_BASE=/pdf/`
+(`worker/scripts/build-site.mjs`). In local development (`npm run dev`, no
+`VITE_PDF_BASE`), the site reads `public/issues-web/` directly
+(`src/lib/issues.ts`).

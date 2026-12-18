@@ -5,7 +5,9 @@ Reads the edition list from src/data/issues.json and the masters from
 public/issues/ (never modified). Writes public/issues-web/YYYY/<slug>.pdf
 plus reports under scripts/pdf/output/. Idempotent: an edition is skipped
 when its web copy exists and nothing that affects it has changed (master
-file, pipeline settings, its overrides); use --force to rebuild.
+file, pipeline settings, its overrides); use --force to rebuild. An edition
+last built with --no-qa is rebuilt by the next run without --no-qa, so its
+QA and review images exist again.
 
 Examples:
   python scripts/pdf/process_batch.py --all
@@ -186,7 +188,7 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
     def open_source() -> pymupdf.Document:
         return pymupdf.open("pdf", oriented) if oriented is not None else pymupdf.open(master_path)
 
-    infos = autocrop.analyse_document(master)
+    infos = autocrop.analyse_document(master, override=override)
     plans, crop_summary = autocrop.plan_document(infos, override=override)
     page_flags: dict[int, list[str]] = {pl.index: list(pl.flags) for pl in plans}
     for i in orient["fixed"]:
@@ -226,6 +228,9 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
         "pipeline_version": PIPELINE_VERSION,
         "crop": crop_summary,
         "orientation": orientation,
+        # False after a --no-qa build: the next normal run rebuilds this
+        # edition so its QA and review images exist again (see main()).
+        "qa": not opts.get("no_qa"),
     }
     with tempfile.TemporaryDirectory(prefix="ssbm-web-") as tmp_s:
         tmp = Path(tmp_s)
@@ -357,7 +362,7 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
             kept = final_checks[pl.index]["text_chars"]
             if full - kept > 0:
                 outside[pl.index] = full - kept
-                if pl.mode != "override":  # expected when a person chose the window
+                if "override" not in pl.flags:  # expected when a person chose the window
                     page_flags[pl.index].append("text_outside_crop")
         record["text_chars_outside_crop"] = sum(outside.values())
 
@@ -404,13 +409,13 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
                 "text_chars_outside_crop": outside.get(pl.index, 0),
             }
         )
-    detail = dict(record, page_detail=pages)
-    EDITIONS_OUT.mkdir(parents=True, exist_ok=True)
-    (EDITIONS_OUT / f"{ed['id']}.json").write_text(json.dumps(detail, indent=1), encoding="utf-8")
-
+    # QA images from an earlier build no longer match the new web copy, so
+    # they go in every build. A --no-qa build leaves none and records
+    # qa: false; the next normal run rebuilds the edition with them.
     review_dir = REVIEW_DIR / ed["id"]
     if review_dir.exists():
         shutil.rmtree(review_dir)
+    (QA_OUT / "editions" / f"{ed['id']}.jpg").unlink(missing_ok=True)
     if not opts.get("no_qa"):
         review_idx = [p["page"] - 1 for p in pages if _review_flags(p["flags"])]
         picks = qa_sheets.sample_pages(n, review_idx)
@@ -428,6 +433,10 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
             qa_sheets.review_image(master[i], wdoc[i], qa_pages[i], ed["id"], review_dir / f"p{i + 1:03d}.jpg")
         wdoc.close()
     master.close()
+    # Written last: if anything above fails, the edition is not up to date.
+    detail = dict(record, page_detail=pages)
+    EDITIONS_OUT.mkdir(parents=True, exist_ok=True)
+    (EDITIONS_OUT / f"{ed['id']}.json").write_text(json.dumps(detail, indent=1), encoding="utf-8")
     return record
 
 
@@ -529,7 +538,8 @@ def build_reports(editions: list[dict]) -> dict:
         gs = r.get("gs")
         gs_problem = gs is not None and (not gs.get("ok") or gs.get("rejected") not in (None, "no size gain"))
         if items or gs_problem:
-            entry = {"id": r["id"], "web": r["web"], "qa": f"scripts/pdf/output/qa/editions/{r['id']}.jpg", "flags": items}
+            qa = f"scripts/pdf/output/qa/editions/{r['id']}.jpg" if r.get("qa", True) else None
+            entry = {"id": r["id"], "web": r["web"], "qa": qa, "flags": items}
             if r["id"] in suggestions:
                 entry["suggestions"] = {
                     pg: {k: v for k, v in sug.items() if k in ("verdict", "suggest", "spill_sides")}
@@ -597,13 +607,25 @@ def build_reports(editions: list[dict]) -> dict:
     return stats
 
 
-def build_review_pdf(edition_ids: list[str]) -> Path | None:
-    """One PDF with the review image of every flagged page, in order."""
+def build_review_pdf(queue: list[dict]) -> Path | None:
+    """One PDF with the review image of every flagged page, in order. Warns
+    about flagged pages that have no image (for example a failed QA step)."""
     images = []
-    for eid in edition_ids:
-        d = REVIEW_DIR / eid
-        if d.exists():
-            images.extend(sorted(d.glob("p*.jpg")))
+    missing = []
+    for entry in queue:
+        d = REVIEW_DIR / entry["id"]
+        found = sorted(d.glob("p*.jpg")) if d.exists() else []
+        images.extend(found)
+        flagged = {pg for pages in entry.get("flags", {}).values() for pg in pages}
+        lost = sorted(flagged - {int(f.stem[1:]) for f in found})
+        if lost:
+            missing.append(f"{entry['id']} p{','.join(str(pg) for pg in lost)}")
+    if missing:
+        print(
+            "WARNING: review_pages.pdf has no image for " + "; ".join(missing)
+            + ". Rebuild those editions with --id <id> --force.",
+            flush=True,
+        )
     out = QA_OUT / "review_pages.pdf"
     if out.exists():
         out.unlink()
@@ -628,7 +650,7 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="rebuild even if up to date")
     ap.add_argument("--jobs", type=int, default=max(1, min(6, (os.cpu_count() or 2) - 2)))
     ap.add_argument("--skip-compress", action="store_true", help="crop only")
-    ap.add_argument("--no-qa", action="store_true", help="skip QA images")
+    ap.add_argument("--no-qa", action="store_true", help="skip QA images (the next normal run rebuilds these editions)")
     ap.add_argument("--dry-run", action="store_true", help="plan crops and print, write nothing")
     args = ap.parse_args()
 
@@ -655,7 +677,8 @@ def main() -> int:
         if not (args.force or args.dry_run) and ed["web"].exists() and det.exists():
             prev = json.loads(det.read_text(encoding="utf-8"))
             same = prev.get("fingerprint") == fingerprint(ed, ov, opts)
-            if same and prev.get("bytes", {}).get("web") == ed["web"].stat().st_size:
+            qa_ok = args.no_qa or prev.get("qa", True)
+            if same and qa_ok and prev.get("bytes", {}).get("web") == ed["web"].stat().st_size:
                 continue
         todo.append((ed, ov))
     print(f"{len(selected)} selected, {len(todo)} to build, {len(selected) - len(todo)} up to date")
@@ -684,7 +707,7 @@ def main() -> int:
     if not args.no_qa:
         build_era_sheets(editions)
         queue = json.loads((OUT / "review_queue.json").read_text(encoding="utf-8"))
-        build_review_pdf([e["id"] for e in queue["editions"]])
+        build_review_pdf(queue["editions"])
     print(
         f"Total {stats['editions']} editions: {stats['total_master_mb']} MB -> {stats['total_web_mb']} MB "
         f"({stats['total_ratio']:.0%}); review queue {stats['review']['editions']} editions / "
