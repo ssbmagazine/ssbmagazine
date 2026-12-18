@@ -21,16 +21,16 @@
     "kicker": "Silver jubilee",
     "intro": "A Telugu monthly, published and printed in Telugu, for Balavikas children and gurus — celebrating twenty-five years.",
     "heroAlt": "Bhagawan Sri Sathya Sai Baba looking at the Balavikas magazine",
-    "callout100": "100th special issue",
+    "callout100": "100th special edition",
     "slideshowLabel": "Cover pages through the years",
-    "slide2002Early": "Early cover — 2002",
-    "slide2002": "Cover — 2002",
+    "slide2002Apr": "Cover — April 2002",
+    "slide2002Nov": "Cover — November 2002",
     "slide2014": "Title cover — December 2014",
     "slide2015": "Title cover — November 2015",
     "slide2020": "Title cover — November 2020",
     "slide2023": "Title cover — November 2023",
     "slide2025": "Title cover — November 2025",
-    "latest": "Latest issue",
+    "latest": "Latest edition",
     "readIssue": "Read",
     "browseArchive": "Browse the archive"
   },
@@ -39,10 +39,10 @@
     "lede": "Browse the magazine archive by year. Pick an edition and read at ease.",
     "all": "All",
     "decade": "{0}s",
-    "latest": "Latest issue",
-    "issues": "{0} issues",
+    "latest": "Latest edition",
+    "issues": "{0} editions",
     "special": "Special",
-    "empty": "No issues in this period.",
+    "empty": "No editions in this period.",
     "open": "Open"
   },
   "reader": {
@@ -56,12 +56,12 @@
     "zoomOut": "Smaller",
     "zoomIn": "Larger",
     "fit": "Fit width",
-    "prevIssue": "Previous issue",
-    "nextIssue": "Next issue",
+    "prevIssue": "Previous edition",
+    "nextIssue": "Next edition",
     "download": "Download",
-    "loading": "Loading the issue…",
-    "error": "This issue could not be opened. Please try again.",
-    "missing": "This issue was not found."
+    "loading": "Loading the edition…",
+    "error": "This edition could not be opened. Please try again.",
+    "missing": "This edition was not found."
   },
   "about": {
     "title": "About us",
@@ -112,7 +112,7 @@
   "search": {
     "title": "Search",
     "lede": "Search across articles is being built. It will open on this page when it is ready.",
-    "note": "Older issues are PDFs for now. Search will work better once Telugu articles can sit in the page itself."
+    "note": "Older editions are PDFs for now. Search will work better once Telugu articles can sit in the page itself."
   },
   "resources": {
     "title": "Resources",
