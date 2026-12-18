@@ -9,6 +9,24 @@ export function assetUrl(path: string) {
   return `${base}${clean}`;
 }
 
+/**
+ * Issue PDF URL. In production set VITE_PDF_BASE to the R2/public CDN origin
+ * (trailing slash), e.g. https://pdfs.example.com/
+ * When unset, prefers local trimmed copies under public/issues-web/.
+ */
+export function pdfUrl(path: string) {
+  const clean = path.replace(/^\//, "");
+  const pdfBase = (import.meta.env.VITE_PDF_BASE as string | undefined)?.trim();
+  if (pdfBase) {
+    const origin = pdfBase.endsWith("/") ? pdfBase : `${pdfBase}/`;
+    return `${origin}${clean}`;
+  }
+  if (clean.startsWith("issues/")) {
+    return assetUrl(clean.replace(/^issues\//, "issues-web/"));
+  }
+  return assetUrl(clean);
+}
+
 export function issuePath(issue: Issue) {
   return `/archive/${issue.year}/${issue.slug}`;
 }

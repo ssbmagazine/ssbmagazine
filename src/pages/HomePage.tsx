@@ -7,28 +7,26 @@ import { assetUrl, issuePath, issueTitle, latestIssue } from "../lib/issues";
 
 const ZOOM_MS = 7800;
 const HOLD_MS = 2000;
-/** Hero photo intrinsic ratio (4288 × 2848) → height/width. */
+/** Fallback until the hero file reports its own size. Height / width. */
 const HERO_ASPECT = 2848 / 4288;
-/** width/height */
-const HERO_WH = 4288 / 2848;
 
 function isDesktop() {
   return window.matchMedia("(min-width: 721px)").matches;
 }
 
 /** Scale at which `object-fit: contain` still fills the stage (no letterbox). */
-function coverScaleFor(stage: HTMLElement) {
+function coverScaleFor(stage: HTMLElement, heroWh: number) {
   const W = stage.clientWidth;
   const H = stage.clientHeight;
   if (W < 1 || H < 1) return 1.6;
   const stageAspect = W / H;
-  const fittedW = stageAspect > HERO_WH ? H * HERO_WH : W;
-  const fittedH = stageAspect > HERO_WH ? H : W / HERO_WH;
+  const fittedW = stageAspect > heroWh ? H * heroWh : W;
+  const fittedH = stageAspect > heroWh ? H : W / heroWh;
   return Math.max(W / fittedW, H / fittedH);
 }
 
-function letterboxBand(stage: HTMLElement) {
-  const fittedW = stage.clientHeight * HERO_WH;
+function letterboxBand(stage: HTMLElement, heroWh: number) {
+  const fittedW = stage.clientHeight * heroWh;
   return Math.max(0, (stage.clientWidth - fittedW) / 2);
 }
 
@@ -43,6 +41,8 @@ export function HomePage() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [startScale, setStartScale] = useState(1.7);
   const [desktop, setDesktop] = useState(true);
+  const [heroAspect, setHeroAspect] = useState(HERO_ASPECT);
+  const heroWh = 1 / heroAspect;
   const heroSrc = assetUrl("brand/hero-swami-book.jpg");
 
   useEffect(() => {
@@ -66,8 +66,8 @@ export function HomePage() {
     if (!stage) return;
     const sync = () => {
       if (isDesktop()) {
-        setStartScale(Math.max(coverScaleFor(stage) * 1.28, 1.35));
-        const band = settled ? letterboxBand(stage) : 0;
+        setStartScale(Math.max(coverScaleFor(stage, heroWh) * 1.28, 1.35));
+        const band = settled ? letterboxBand(stage, heroWh) : 0;
         document.documentElement.style.setProperty("--hero-letterbox", `${band}px`);
       } else {
         setStartScale(1.4);
@@ -81,7 +81,7 @@ export function HomePage() {
       ro.disconnect();
       document.documentElement.style.removeProperty("--hero-letterbox");
     };
-  }, [settled, desktop]);
+  }, [settled, desktop, heroWh]);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -151,7 +151,7 @@ export function HomePage() {
         aria-label={t.home.heroAlt}
         style={
           {
-            ["--hero-aspect" as string]: String(HERO_ASPECT),
+            ["--hero-aspect" as string]: String(heroAspect),
             ["--hero-start-scale" as string]: String(startScale),
           } as React.CSSProperties
         }
@@ -160,7 +160,17 @@ export function HomePage() {
           {desktop ? (
             <img className="home-hero-ambient" src={heroSrc} alt="" aria-hidden />
           ) : null}
-          <img className="home-hero-image" src={heroSrc} alt={t.home.heroAlt} />
+          <img
+            className="home-hero-image"
+            src={heroSrc}
+            alt={t.home.heroAlt}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                setHeroAspect(img.naturalHeight / img.naturalWidth);
+              }
+            }}
+          />
         </div>
         <div className="home-hero-copy">
           <p className="page-kicker">{t.home.kicker}</p>

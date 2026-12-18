@@ -656,5 +656,1447 @@
     "pdf": "issues/2005/12.pdf",
     "cover": "covers/2005/12.jpg",
     "pageCount": 25
+  },
+  {
+    "id": "2006-01",
+    "year": 2006,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2006",
+      "en": "January 2006"
+    },
+    "pdf": "issues/2006/01.pdf",
+    "cover": "covers/2006/01.jpg",
+    "pageCount": 27
+  },
+  {
+    "id": "2006-02",
+    "year": 2006,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2006",
+      "en": "February 2006"
+    },
+    "pdf": "issues/2006/02.pdf",
+    "cover": "covers/2006/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2006-03",
+    "year": 2006,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2006",
+      "en": "March 2006"
+    },
+    "pdf": "issues/2006/03.pdf",
+    "cover": "covers/2006/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2006-04",
+    "year": 2006,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2006",
+      "en": "April 2006"
+    },
+    "pdf": "issues/2006/04.pdf",
+    "cover": "covers/2006/04.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2006-05",
+    "year": 2006,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2006",
+      "en": "May 2006"
+    },
+    "pdf": "issues/2006/05.pdf",
+    "cover": "covers/2006/05.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2006-06",
+    "year": 2006,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2006",
+      "en": "June 2006"
+    },
+    "pdf": "issues/2006/06.pdf",
+    "cover": "covers/2006/06.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2006-07",
+    "year": 2006,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2006",
+      "en": "July 2006"
+    },
+    "pdf": "issues/2006/07.pdf",
+    "cover": "covers/2006/07.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2006-08",
+    "year": 2006,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2006",
+      "en": "August 2006"
+    },
+    "pdf": "issues/2006/08.pdf",
+    "cover": "covers/2006/08.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2006-09",
+    "year": 2006,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2006",
+      "en": "September 2006"
+    },
+    "pdf": "issues/2006/09.pdf",
+    "cover": "covers/2006/09.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2006-10",
+    "year": 2006,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2006",
+      "en": "October 2006"
+    },
+    "pdf": "issues/2006/10.pdf",
+    "cover": "covers/2006/10.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2006-11",
+    "year": 2006,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2006",
+      "en": "November 2006"
+    },
+    "pdf": "issues/2006/11.pdf",
+    "cover": "covers/2006/11.jpg",
+    "pageCount": 32
+  },
+  {
+    "id": "2006-12",
+    "year": 2006,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2006",
+      "en": "December 2006"
+    },
+    "pdf": "issues/2006/12.pdf",
+    "cover": "covers/2006/12.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-01",
+    "year": 2007,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2007",
+      "en": "January 2007"
+    },
+    "pdf": "issues/2007/01.pdf",
+    "cover": "covers/2007/01.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-02",
+    "year": 2007,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2007",
+      "en": "February 2007"
+    },
+    "pdf": "issues/2007/02.pdf",
+    "cover": "covers/2007/02.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-03",
+    "year": 2007,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2007",
+      "en": "March 2007"
+    },
+    "pdf": "issues/2007/03.pdf",
+    "cover": "covers/2007/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-04",
+    "year": 2007,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2007",
+      "en": "April 2007"
+    },
+    "pdf": "issues/2007/04.pdf",
+    "cover": "covers/2007/04.jpg",
+    "pageCount": 42
+  },
+  {
+    "id": "2007-05",
+    "year": 2007,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2007",
+      "en": "May 2007"
+    },
+    "pdf": "issues/2007/05.pdf",
+    "cover": "covers/2007/05.jpg",
+    "pageCount": 30
+  },
+  {
+    "id": "2007-06",
+    "year": 2007,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2007",
+      "en": "June 2007"
+    },
+    "pdf": "issues/2007/06.pdf",
+    "cover": "covers/2007/06.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2007-07",
+    "year": 2007,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2007",
+      "en": "July 2007"
+    },
+    "pdf": "issues/2007/07.pdf",
+    "cover": "covers/2007/07.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-08",
+    "year": 2007,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2007",
+      "en": "August 2007"
+    },
+    "pdf": "issues/2007/08.pdf",
+    "cover": "covers/2007/08.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-09",
+    "year": 2007,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2007",
+      "en": "September 2007"
+    },
+    "pdf": "issues/2007/09.pdf",
+    "cover": "covers/2007/09.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-10",
+    "year": 2007,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2007",
+      "en": "October 2007"
+    },
+    "pdf": "issues/2007/10.pdf",
+    "cover": "covers/2007/10.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2007-11",
+    "year": 2007,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2007",
+      "en": "November 2007"
+    },
+    "pdf": "issues/2007/11.pdf",
+    "cover": "covers/2007/11.jpg",
+    "pageCount": 32
+  },
+  {
+    "id": "2007-12",
+    "year": 2007,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2007",
+      "en": "December 2007"
+    },
+    "pdf": "issues/2007/12.pdf",
+    "cover": "covers/2007/12.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-08",
+    "year": 2008,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2008",
+      "en": "August 2008"
+    },
+    "pdf": "issues/2008/08.pdf",
+    "cover": "covers/2008/08.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-09",
+    "year": 2008,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2008",
+      "en": "September 2008"
+    },
+    "pdf": "issues/2008/09.pdf",
+    "cover": "covers/2008/09.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-10",
+    "year": 2008,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2008",
+      "en": "October 2008"
+    },
+    "pdf": "issues/2008/10.pdf",
+    "cover": "covers/2008/10.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-11",
+    "year": 2008,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2008",
+      "en": "November 2008"
+    },
+    "pdf": "issues/2008/11.pdf",
+    "cover": "covers/2008/11.jpg",
+    "pageCount": 40
+  },
+  {
+    "id": "2008-12",
+    "year": 2008,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2008",
+      "en": "December 2008"
+    },
+    "pdf": "issues/2008/12.pdf",
+    "cover": "covers/2008/12.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2011-02",
+    "year": 2011,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2011",
+      "en": "February 2011"
+    },
+    "pdf": "issues/2011/02.pdf",
+    "cover": "covers/2011/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2011-03",
+    "year": 2011,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2011",
+      "en": "March 2011"
+    },
+    "pdf": "issues/2011/03.pdf",
+    "cover": "covers/2011/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2011-04",
+    "year": 2011,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2011",
+      "en": "April 2011"
+    },
+    "pdf": "issues/2011/04.pdf",
+    "cover": "covers/2011/04.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2011-05",
+    "year": 2011,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2011",
+      "en": "May 2011"
+    },
+    "pdf": "issues/2011/05.pdf",
+    "cover": "covers/2011/05.jpg",
+    "pageCount": 33
+  },
+  {
+    "id": "2011-06",
+    "year": 2011,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2011",
+      "en": "June 2011"
+    },
+    "pdf": "issues/2011/06.pdf",
+    "cover": "covers/2011/06.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2011-07",
+    "year": 2011,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2011",
+      "en": "July 2011"
+    },
+    "pdf": "issues/2011/07.pdf",
+    "cover": "covers/2011/07.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2011-08",
+    "year": 2011,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2011",
+      "en": "August 2011"
+    },
+    "pdf": "issues/2011/08.pdf",
+    "cover": "covers/2011/08.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2011-09",
+    "year": 2011,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2011",
+      "en": "September 2011"
+    },
+    "pdf": "issues/2011/09.pdf",
+    "cover": "covers/2011/09.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2011-11",
+    "year": 2011,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2011",
+      "en": "November 2011"
+    },
+    "pdf": "issues/2011/11.pdf",
+    "cover": "covers/2011/11.jpg",
+    "pageCount": 32
+  },
+  {
+    "id": "2011-12",
+    "year": 2011,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2011",
+      "en": "December 2011"
+    },
+    "pdf": "issues/2011/12.pdf",
+    "cover": "covers/2011/12.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-01",
+    "year": 2012,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2012",
+      "en": "January 2012"
+    },
+    "pdf": "issues/2012/01.pdf",
+    "cover": "covers/2012/01.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-02",
+    "year": 2012,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2012",
+      "en": "February 2012"
+    },
+    "pdf": "issues/2012/02.pdf",
+    "cover": "covers/2012/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-03",
+    "year": 2012,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2012",
+      "en": "March 2012"
+    },
+    "pdf": "issues/2012/03.pdf",
+    "cover": "covers/2012/03.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-04",
+    "year": 2012,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2012",
+      "en": "April 2012"
+    },
+    "pdf": "issues/2012/04.pdf",
+    "cover": "covers/2012/04.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2012-05",
+    "year": 2012,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2012",
+      "en": "May 2012"
+    },
+    "pdf": "issues/2012/05.pdf",
+    "cover": "covers/2012/05.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2012-07",
+    "year": 2012,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2012",
+      "en": "July 2012"
+    },
+    "pdf": "issues/2012/07.pdf",
+    "cover": "covers/2012/07.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2012-08",
+    "year": 2012,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2012",
+      "en": "August 2012"
+    },
+    "pdf": "issues/2012/08.pdf",
+    "cover": "covers/2012/08.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2012-09",
+    "year": 2012,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2012",
+      "en": "September 2012"
+    },
+    "pdf": "issues/2012/09.pdf",
+    "cover": "covers/2012/09.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-10",
+    "year": 2012,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2012",
+      "en": "October 2012"
+    },
+    "pdf": "issues/2012/10.pdf",
+    "cover": "covers/2012/10.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2012-11",
+    "year": 2012,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2012",
+      "en": "November 2012"
+    },
+    "pdf": "issues/2012/11.pdf",
+    "cover": "covers/2012/11.jpg",
+    "pageCount": 32
+  },
+  {
+    "id": "2012-12",
+    "year": 2012,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2012",
+      "en": "December 2012"
+    },
+    "pdf": "issues/2012/12.pdf",
+    "cover": "covers/2012/12.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-01",
+    "year": 2013,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2013",
+      "en": "January 2013"
+    },
+    "pdf": "issues/2013/01.pdf",
+    "cover": "covers/2013/01.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-02",
+    "year": 2013,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2013",
+      "en": "February 2013"
+    },
+    "pdf": "issues/2013/02.pdf",
+    "cover": "covers/2013/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-03",
+    "year": 2013,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2013",
+      "en": "March 2013"
+    },
+    "pdf": "issues/2013/03.pdf",
+    "cover": "covers/2013/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2013-04",
+    "year": 2013,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2013",
+      "en": "April 2013"
+    },
+    "pdf": "issues/2013/04.pdf",
+    "cover": "covers/2013/04.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-05",
+    "year": 2013,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2013",
+      "en": "May 2013"
+    },
+    "pdf": "issues/2013/05.pdf",
+    "cover": "covers/2013/05.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2013-06",
+    "year": 2013,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2013",
+      "en": "June 2013"
+    },
+    "pdf": "issues/2013/06.pdf",
+    "cover": "covers/2013/06.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-07",
+    "year": 2013,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2013",
+      "en": "July 2013"
+    },
+    "pdf": "issues/2013/07.pdf",
+    "cover": "covers/2013/07.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-08",
+    "year": 2013,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2013",
+      "en": "August 2013"
+    },
+    "pdf": "issues/2013/08.pdf",
+    "cover": "covers/2013/08.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2013-09",
+    "year": 2013,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2013",
+      "en": "September 2013"
+    },
+    "pdf": "issues/2013/09.pdf",
+    "cover": "covers/2013/09.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2013-10",
+    "year": 2013,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2013",
+      "en": "October 2013"
+    },
+    "pdf": "issues/2013/10.pdf",
+    "cover": "covers/2013/10.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2013-11",
+    "year": 2013,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2013",
+      "en": "November 2013"
+    },
+    "pdf": "issues/2013/11.pdf",
+    "cover": "covers/2013/11.jpg",
+    "pageCount": 33
+  },
+  {
+    "id": "2013-12",
+    "year": 2013,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2013",
+      "en": "December 2013"
+    },
+    "pdf": "issues/2013/12.pdf",
+    "cover": "covers/2013/12.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2020-01",
+    "year": 2020,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2020",
+      "en": "January 2020"
+    },
+    "pdf": "issues/2020/01.pdf",
+    "cover": "covers/2020/01.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2020-02",
+    "year": 2020,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2020",
+      "en": "February 2020"
+    },
+    "pdf": "issues/2020/02.pdf",
+    "cover": "covers/2020/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2020-03",
+    "year": 2020,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2020",
+      "en": "March 2020"
+    },
+    "pdf": "issues/2020/03.pdf",
+    "cover": "covers/2020/03.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2020-06",
+    "year": 2020,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2020",
+      "en": "June 2020"
+    },
+    "pdf": "issues/2020/06.pdf",
+    "cover": "covers/2020/06.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2020-special-gurutarangini",
+    "year": 2020,
+    "month": null,
+    "type": "special",
+    "slug": "special-gurutarangini",
+    "title": {
+      "te": "Special Gurutarangini",
+      "en": "Special Gurutarangini"
+    },
+    "pdf": "issues/2020/special-gurutarangini.pdf",
+    "cover": "covers/2020/special-gurutarangini.jpg",
+    "pageCount": 164
+  },
+  {
+    "id": "2022-01",
+    "year": 2022,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2022",
+      "en": "January 2022"
+    },
+    "pdf": "issues/2022/01.pdf",
+    "cover": "covers/2022/01.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2022-03",
+    "year": 2022,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2022",
+      "en": "March 2022"
+    },
+    "pdf": "issues/2022/03.pdf",
+    "cover": "covers/2022/03.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2022-06",
+    "year": 2022,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2022",
+      "en": "June 2022"
+    },
+    "pdf": "issues/2022/06.pdf",
+    "cover": "covers/2022/06.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-01",
+    "year": 2023,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2023",
+      "en": "January 2023"
+    },
+    "pdf": "issues/2023/01.pdf",
+    "cover": "covers/2023/01.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-03",
+    "year": 2023,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2023",
+      "en": "March 2023"
+    },
+    "pdf": "issues/2023/03.pdf",
+    "cover": "covers/2023/03.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-04",
+    "year": 2023,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2023",
+      "en": "April 2023"
+    },
+    "pdf": "issues/2023/04.pdf",
+    "cover": "covers/2023/04.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-05",
+    "year": 2023,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2023",
+      "en": "May 2023"
+    },
+    "pdf": "issues/2023/05.pdf",
+    "cover": "covers/2023/05.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-06",
+    "year": 2023,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2023",
+      "en": "June 2023"
+    },
+    "pdf": "issues/2023/06.pdf",
+    "cover": "covers/2023/06.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-07",
+    "year": 2023,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2023",
+      "en": "July 2023"
+    },
+    "pdf": "issues/2023/07.pdf",
+    "cover": "covers/2023/07.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2023-08",
+    "year": 2023,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2023",
+      "en": "August 2023"
+    },
+    "pdf": "issues/2023/08.pdf",
+    "cover": "covers/2023/08.jpg",
+    "pageCount": 26
+  },
+  {
+    "id": "2023-10",
+    "year": 2023,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2023",
+      "en": "October 2023"
+    },
+    "pdf": "issues/2023/10.pdf",
+    "cover": "covers/2023/10.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-11",
+    "year": 2023,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2023",
+      "en": "November 2023"
+    },
+    "pdf": "issues/2023/11.pdf",
+    "cover": "covers/2023/11.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2023-12",
+    "year": 2023,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2023",
+      "en": "December 2023"
+    },
+    "pdf": "issues/2023/12.pdf",
+    "cover": "covers/2023/12.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2024-08",
+    "year": 2024,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2024",
+      "en": "August 2024"
+    },
+    "pdf": "issues/2024/08.pdf",
+    "cover": "covers/2024/08.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2024-10",
+    "year": 2024,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2024",
+      "en": "October 2024"
+    },
+    "pdf": "issues/2024/10.pdf",
+    "cover": "covers/2024/10.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2024-11",
+    "year": 2024,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2024",
+      "en": "November 2024"
+    },
+    "pdf": "issues/2024/11.pdf",
+    "cover": "covers/2024/11.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2024-12",
+    "year": 2024,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2024",
+      "en": "December 2024"
+    },
+    "pdf": "issues/2024/12.pdf",
+    "cover": "covers/2024/12.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-01",
+    "year": 2025,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2025",
+      "en": "January 2025"
+    },
+    "pdf": "issues/2025/01.pdf",
+    "cover": "covers/2025/01.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2025-02",
+    "year": 2025,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2025",
+      "en": "February 2025"
+    },
+    "pdf": "issues/2025/02.pdf",
+    "cover": "covers/2025/02.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-03",
+    "year": 2025,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2025",
+      "en": "March 2025"
+    },
+    "pdf": "issues/2025/03.pdf",
+    "cover": "covers/2025/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2025-04",
+    "year": 2025,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2025",
+      "en": "April 2025"
+    },
+    "pdf": "issues/2025/04.pdf",
+    "cover": "covers/2025/04.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-05",
+    "year": 2025,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2025",
+      "en": "May 2025"
+    },
+    "pdf": "issues/2025/05.pdf",
+    "cover": "covers/2025/05.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-06",
+    "year": 2025,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2025",
+      "en": "June 2025"
+    },
+    "pdf": "issues/2025/06.pdf",
+    "cover": "covers/2025/06.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-07",
+    "year": 2025,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2025",
+      "en": "July 2025"
+    },
+    "pdf": "issues/2025/07.pdf",
+    "cover": "covers/2025/07.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-08",
+    "year": 2025,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2025",
+      "en": "August 2025"
+    },
+    "pdf": "issues/2025/08.pdf",
+    "cover": "covers/2025/08.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-09",
+    "year": 2025,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2025",
+      "en": "September 2025"
+    },
+    "pdf": "issues/2025/09.pdf",
+    "cover": "covers/2025/09.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-10",
+    "year": 2025,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2025",
+      "en": "October 2025"
+    },
+    "pdf": "issues/2025/10.pdf",
+    "cover": "covers/2025/10.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-12",
+    "year": 2025,
+    "month": 12,
+    "type": "monthly",
+    "slug": "12",
+    "title": {
+      "te": "డిసెంబర్ 2025",
+      "en": "December 2025"
+    },
+    "pdf": "issues/2025/12.pdf",
+    "cover": "covers/2025/12.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2025-special-nov",
+    "year": 2025,
+    "month": null,
+    "type": "special",
+    "slug": "special-nov",
+    "title": {
+      "te": "Special Nov",
+      "en": "Special Nov"
+    },
+    "pdf": "issues/2025/special-nov.pdf",
+    "cover": "covers/2025/special-nov.jpg",
+    "pageCount": 140
+  },
+  {
+    "id": "2026-01",
+    "year": 2026,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2026",
+      "en": "January 2026"
+    },
+    "pdf": "issues/2026/01.pdf",
+    "cover": "covers/2026/01.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-02",
+    "year": 2026,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2026",
+      "en": "February 2026"
+    },
+    "pdf": "issues/2026/02.pdf",
+    "cover": "covers/2026/02.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-03",
+    "year": 2026,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2026",
+      "en": "March 2026"
+    },
+    "pdf": "issues/2026/03.pdf",
+    "cover": "covers/2026/03.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-04",
+    "year": 2026,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2026",
+      "en": "April 2026"
+    },
+    "pdf": "issues/2026/04.pdf",
+    "cover": "covers/2026/04.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-06",
+    "year": 2026,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2026",
+      "en": "June 2026"
+    },
+    "pdf": "issues/2026/06.pdf",
+    "cover": "covers/2026/06.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-07",
+    "year": 2026,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2026",
+      "en": "July 2026"
+    },
+    "pdf": "issues/2026/07.pdf",
+    "cover": "covers/2026/07.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-09",
+    "year": 2026,
+    "month": 9,
+    "type": "monthly",
+    "slug": "09",
+    "title": {
+      "te": "సెప్టెంబర్ 2026",
+      "en": "September 2026"
+    },
+    "pdf": "issues/2026/09.pdf",
+    "cover": "covers/2026/09.jpg",
+    "pageCount": 28
   }
 ]

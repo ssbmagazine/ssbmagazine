@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/context";
-import { assetUrl, issuePath, issueTitle } from "../lib/issues";
+import { assetUrl, issuePath, issueTitle, pdfUrl } from "../lib/issues";
 import type { Issue } from "../types";
 
 type Props = {
@@ -31,7 +31,7 @@ export function CoverCard({ issue, large, compact, className = "" }: Props) {
     (async () => {
       try {
         const { loadPdf } = await import("../lib/pdf");
-        const doc = await loadPdf(assetUrl(issue.pdf));
+        const doc = await loadPdf(pdfUrl(issue.pdf));
         const page = await doc.getPage(1);
         const viewport = page.getViewport({ scale: 0.45 });
         const canvas = document.createElement("canvas");

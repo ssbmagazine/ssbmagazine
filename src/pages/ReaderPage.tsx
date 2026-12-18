@@ -7,12 +7,12 @@ import { PdfPage } from "../components/PdfPage";
 import { useI18n } from "../i18n/context";
 import { useTheme } from "../theme/context";
 import {
-  assetUrl,
   findIssue,
   issueNeighbors,
   issuePath,
   issueTitle,
   lastPageKey,
+  pdfUrl,
 } from "../lib/issues";
 import { pdfjs } from "../lib/pdf";
 
@@ -52,7 +52,7 @@ export function ReaderPage() {
 
     let cancelled = false;
     const task = pdfjs.getDocument({
-      url: assetUrl(issue.pdf),
+      url: pdfUrl(issue.pdf),
       isEvalSupported: true,
     });
     task.promise
@@ -234,7 +234,7 @@ export function ReaderPage() {
             <span className="label-full">{t.reader.zoomIn}</span>
             <span className="label-short" aria-hidden="true">+</span>
           </button>
-          <a className="icon-btn" href={assetUrl(issue.pdf)} download aria-label={t.reader.download}>
+          <a className="icon-btn" href={pdfUrl(issue.pdf)} download aria-label={t.reader.download}>
             <span className="label-full">{t.reader.download}</span>
             <span className="label-short" aria-hidden="true">↓</span>
           </a>
