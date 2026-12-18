@@ -1274,6 +1274,20 @@
     "pageCount": 24
   },
   {
+    "id": "2012-06",
+    "year": 2012,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2012",
+      "en": "June 2012"
+    },
+    "pdf": "issues/2012/06.pdf",
+    "cover": "covers/2012/06.jpg",
+    "pageCount": 24
+  },
+  {
     "id": "2012-07",
     "year": 2012,
     "month": 7,
@@ -1524,6 +1538,76 @@
     "pdf": "issues/2013/12.pdf",
     "cover": "covers/2013/12.jpg",
     "pageCount": 25
+  },
+  {
+    "id": "2014-01",
+    "year": 2014,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2014",
+      "en": "January 2014"
+    },
+    "pdf": "issues/2014/01.pdf",
+    "cover": "covers/2014/01.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2014-11",
+    "year": 2014,
+    "month": 11,
+    "type": "monthly",
+    "slug": "11",
+    "title": {
+      "te": "నవంబర్ 2014",
+      "en": "November 2014"
+    },
+    "pdf": "issues/2014/11.pdf",
+    "cover": "covers/2014/11.jpg",
+    "pageCount": 33
+  },
+  {
+    "id": "2016-01",
+    "year": 2016,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2016",
+      "en": "January 2016"
+    },
+    "pdf": "issues/2016/01.pdf",
+    "cover": "covers/2016/01.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2016-02",
+    "year": 2016,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2016",
+      "en": "February 2016"
+    },
+    "pdf": "issues/2016/02.pdf",
+    "cover": "covers/2016/02.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2016-03",
+    "year": 2016,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2016",
+      "en": "March 2016"
+    },
+    "pdf": "issues/2016/03.pdf",
+    "cover": "covers/2016/03.jpg",
+    "pageCount": 26
   },
   {
     "id": "2020-01",
