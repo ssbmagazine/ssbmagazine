@@ -1,0 +1,11 @@
+node_modules/
+# Local Wrangler/Miniflare state (local D1, R2, caches)
+.wrangler/
+# Built SPA for the Worker (scripts/build-site.mjs)
+.site-dist/
+# D1 export output (scripts/export_d1.py); regenerate from ssbm_archive.db
+.d1-export/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
