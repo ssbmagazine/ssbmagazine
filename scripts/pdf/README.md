@@ -1,107 +1,241 @@
-# PDF web pipeline (trim + compress)
+# PDF web copies (orient, crop, compress, verify)
 
-## Why
-
-GitHub Pages cannot hold a full magazine archive. Masters stay offline;
-**web-optimized** copies are trimmed and compressed, then served from
-**Cloudflare R2**. The SPA stays on Pages.
+Masters in `public/issues/YYYY/<slug>.pdf` are never modified (they are
+gitignored and stay local). `process_batch.py` turns each master into a
+**web copy** at `public/issues-web/YYYY/<slug>.pdf` (also gitignored), which
+is what readers download. Web copies are uploaded to Cloudflare R2 under the
+key `issues/YYYY/<slug>.pdf`.
 
 ## Layout
 
 ```
 scripts/pdf/
-  geometry.py          # ink pad / framed bbox (from print_merge ideas)
-  profiles.json        # era trim policies
-  audit_archive.py     # measure all issues → output/audit.json
-  trim_issue.py        # masters → public/issues-web/
-  compress_web.py      # visually-lossless image + optional qpdf
-  process_batch.py     # audit → trim → compress for --year
-  output/              # audits, previews, review queue, stats
-public/issues/         # MASTER copies (local only; gitignored *.pdf)
-public/issues-web/     # WEB copies for upload to R2 (gitignored)
+  process_batch.py   # the one command: orient -> crop -> compress -> verify -> QA -> reports
+  autocrop.py        # orientation fix, content analysis, per-edition crop plan, CropBox writing
+  compress_web.py    # Ghostscript screen compression + qpdf linearisation
+  verify.py          # page-by-page render and text comparison
+  qa_sheets.py       # before/after and per-era contact sheets
+  overrides.json     # manual fixes per edition (empty by default)
+  upload_r2.sh       # upload web copies to R2 with wrangler (macOS/Linux)
+  upload_r2.ps1      # same with the AWS CLI over R2's S3 API (Windows)
+  output/            # reports and QA images (gitignored, local only)
 ```
 
 ## Dependencies
 
-```bash
-pip install -r scripts/pdf/requirements.txt
-# optional: install qpdf for extra structural compression
-```
+- Python packages: `pip install -r scripts/pdf/requirements.txt`
+  (PyMuPDF, NumPy, Pillow, OpenCV headless, SciPy).
+- Command-line tools on `PATH`: **Ghostscript** (`gs`, tested with 10.08)
+  and **qpdf** (tested with 12.4). On macOS: `brew install ghostscript qpdf`.
+  Without `gs` the copies are cropped but not compressed; without `qpdf` they
+  are not linearised.
 
 ## Commands
 
 ```bash
-# Full audit
-python scripts/pdf/audit_archive.py
-
-# Sample year with QA previews (before/after PNGs)
-python scripts/pdf/process_batch.py --year 2002 --preview --limit 2
-
-# Process years for upload
-python scripts/pdf/process_batch.py --year 2002 --year 2003 --year 2004
-
-# Trim / compress alone
-python scripts/pdf/trim_issue.py --year 2025 --preview
-python scripts/pdf/compress_web.py --year 2025
+python scripts/pdf/process_batch.py --all                 # every edition in src/data/issues.json
+python scripts/pdf/process_batch.py --year 2006 --year 2007
+python scripts/pdf/process_batch.py --id 2026-01 --force  # rebuild one edition
+python scripts/pdf/process_batch.py --id 2002-01 --dry-run   # print the crop plan, write nothing
 ```
 
-Human gate: open `scripts/pdf/output/trim_previews/` and
-`scripts/pdf/output/review_queue.json` before trusting a profile for a whole era.
+Options: `--force` (rebuild even if up to date), `--jobs N` (parallel
+editions, default up to 6), `--skip-compress` (crop only), `--no-qa` (no QA
+images).
 
-## Site wiring
+The command is idempotent. An edition is skipped when its web copy exists and
+nothing that affects it has changed: the master file (size and time), the
+pipeline code and settings, the `gs` and `qpdf` versions, the edition title,
+its entry in `overrides.json`, or whether it was built with `--skip-compress`
+(so a normal run after a crop-only run compresses again). A full run of all
+156 editions takes roughly 10 to 15 minutes on a 10-core Mac.
 
-Issue PDFs resolve via `VITE_PDF_BASE` (see `src/lib/issues.ts` → `pdfUrl`).
+The masters folder may be a symlink to a folder outside the repository;
+reports still record `public/issues/...` paths.
 
-| Mode | `VITE_PDF_BASE` | Where files live |
-|------|-----------------|------------------|
-| Local dev | unset / empty | `public/issues-web/` (trimmed); masters stay in `public/issues/` |
-| Production | `https://pdfs.example.com/` | R2 public bucket |
+## What happens to each edition
 
-Covers and brand assets still use the Pages `BASE_URL`.
+0. **Orientation.** Two masters (2011-06, 2012-07) were exported mirrored,
+   one of them also upside down. The text layer gives the reading direction,
+   so these pages get a mirror transform and/or a `/Rotate` fix. A fix is
+   kept only if the page's ink footprint and its set of text characters are
+   unchanged. Pages whose text runs sideways (landscape layouts) are flagged,
+   never turned automatically.
+1. **Content analysis** (`autocrop.analyse_page`). Each page is rendered at
+   72 dpi and nearby ink is grouped into blobs. Faint specks are noise. Tiny
+   isolated glyph fragments far from the content, or stuck to the page edge,
+   are **stray marks**: left outside the crop and flagged. Everything else
+   is content, including page frames, headers, footers and page numbers. Ink
+   is never cut. Larger content far from the main block is kept and flagged.
+2. **Crop plan** (`autocrop.plan_document`).
+   - Interior pages of an edition share one visible size: the edition's
+     typical content size plus uniform padding of 2.5% of the content width
+     (about 11 to 13 pt). Each window sits where the typical content sits,
+     shifted so it always holds the page's own content. Content that is a
+     little larger than usual is centred, as long as every side keeps at
+     least half the padding. Otherwise the window grows (to the content plus
+     half the padding) and the page is flagged `size_differs`.
+   - For each `size_differs` page the pipeline looks for **spill**: ink from
+     the neighbouring page on the printed sheet (a few lines of the next
+     article, a frame corner). Spill sits beyond the usual window, comes
+     within 10 pt of the page edge and is separated from the page's own
+     content by a white gap. If it finds spill, it **suggests** the override
+     `{"mode": "drop_spill"}` (in `review_queue.json` and
+     `proposed_overrides.json`). It never applies it on its own.
+   - Cover candidates (the first two and last two pages) with full-bleed
+     artwork are cropped exactly to the artwork, so there is no white
+     border. In editions where every interior page has the same decorative
+     frame (2020 onwards), the frame also looks like artwork. A cover
+     candidate whose box has the frame's size and is not solidly coloured
+     is therefore treated as an interior page. Solid colour covers are
+     always cropped to their artwork.
+3. **Crop** (`autocrop.apply_plan`). Only `/CropBox` changes. Content,
+   fonts and the text layer are untouched.
+4. **Crop check.** The master, clipped to each window, must match the
+   cropped page: same size, no shift, same text. A failing page is left
+   uncropped and flagged.
+5. **Metadata.** The masters' document properties contain PC account names,
+   local file paths and similar. The web copy keeps only a title, such as
+   "Sathya Sai Balavikas – January 2002 edition", plus the dates. The XMP
+   metadata is removed, and so are OPI image links (2011-04 links its
+   pictures to files on the designer's PC).
+6. **Compression** (`compress_web.py`). Ghostscript `pdfwrite`
+   (`-dUseCropBox`, so the crop becomes the page size):
+   - colour and grey images above about 190 dpi go down to 150 dpi
+     (bicubic) and are stored as high-quality JPEG (QFactor 0.25, no chroma
+     subsampling);
+   - CMYK becomes RGB;
+   - fonts stay embedded and duplicate images are merged.
 
-GitHub Actions: set repository variable/secret `VITE_PDF_BASE` and pass it into
-`npm run build` (see `.github/workflows/pages.yml`).
+   Then `qpdf` linearises the file ("fast web view"), drops the XMP that
+   Ghostscript writes, and recompresses streams.
+7. **Compression check.** Every page of the compressed file is compared with
+   its cropped page. The checks are size, registration, mean colour
+   difference, per-channel colour shift, darkening (pages turning black) and
+   identical text (whitespace ignored). A failing page is replaced by its
+   uncompressed cropped page. The compressed file is used only if it is at
+   least 3% smaller than the cropped one.
+8. **Final check** of exactly the file that is published. Then the file is
+   written atomically (temporary name, then rename).
 
-## Cloudflare R2 setup
+Renders use ICC colour management, so CMYK pages are compared the way pdf.js
+shows them.
 
-1. Cloudflare dashboard → R2 → Create bucket (e.g. `ssbmagazine-pdfs`).
-2. Settings → Public access → Custom domain (e.g. `pdfs.yourdomain.com`)
-   or enable `r2.dev` subdomain for bring-up.
-3. CORS allow the Pages origin, e.g.:
+## Outputs (`scripts/pdf/output/`, gitignored)
+
+| Path | What |
+|------|------|
+| `web_stats.json` | Totals, sizes per era, methods, largest files, worst visual differences, one row per edition |
+| `review_queue.json` | Editions and pages a person should look at, with an explanation of each flag and any suggested fix |
+| `proposed_overrides.json` | Suggested page fixes (not applied), in `overrides.json` format |
+| `editions/<id>.json` | Full record per edition: crop plan, per-page windows, content boxes, flags, check results |
+| `qa/review_pages.pdf` | **Start here.** One page per flagged page at reading resolution (60 dpi). Left: the master with the published crop (red), the usual window (green), the crop with the suggestion (orange, dashed) and the detected content (blue). Right: the published page |
+| `qa/review/<id>/p<NNN>.jpg` | The same review images, one file per page |
+| `qa/editions/<id>.jpg` | Before/after sheet at 40 dpi for sample pages (first three, middle, last two, and up to six flagged pages) |
+| `qa/era_<years>.jpg` | Pages 1, 2, 3, middle and last of every edition in an era, to check consistency |
+| `_legacy_windows_run/` | Reports from the earlier trim-only pipeline, kept for reference |
+
+All paths inside the reports are relative to the repository root. The QA
+images show real page content, including children's names. They must never be
+committed or published.
+
+### Flags
+
+Review flags (in `review_queue.json`):
+
+| Flag | Meaning |
+|------|---------|
+| `stray_marks_dropped` | tiny isolated glyph fragments away from the page edge were left outside the crop |
+| `text_outside_crop` | some text-layer characters lie outside the crop (usually those stray marks; not raised for pages set by an override) |
+| `detached_content_kept` | content far from the main block was kept; the window grew to include it |
+| `size_differs` | this page's window differs from the edition's usual size |
+| `orientation_fixed` | the master page reads mirrored or upside down; the web copy reads normally |
+| `orientation_fix_reverted` | an orientation fix was tried but changed the page, so it is as in the master |
+| `compress_fallback` | the page failed the compression check; the uncompressed crop is used |
+| `visual_diff_warn` | the compressed page differs more than usual (still under the failure limit) |
+| `crop_check_failed` | the crop could not be verified; the page is left uncropped |
+| `final_check_failed` | the published page failed verification |
+
+Information flags (only in `editions/<id>.json`): `override` (the page was
+set by `overrides.json`), `content_at_page_edge` (the content reaches the
+page edge, so that side cannot get padding),
+`blank`, `cover_paper_size` (a cover on a different paper size from the
+interior keeps its own size), `edge_marks_dropped` (tiny marks stuck to the
+page edge, usually bleed from a neighbouring page, were left outside the
+crop), `sideways_text` (a landscape picture or puzzle printed sideways under
+an upright page header; 11 pages in 2011 to 2013, left as printed; a `rotate`
+override can turn one).
+
+## Reviewing and overriding
+
+1. Flip through `output/qa/review_pages.pdf` (or `review_queue.json` and the
+   `qa` images). Where the page has a suggestion, the orange dashed box
+   shows the crop you would get with it.
+2. Copy the suggestions you agree with from `output/proposed_overrides.json`
+   into `overrides.json`. Add your own fixes for other pages the same way.
+   Then rerun those editions with `--id <id>`. Pages are numbered from 1.
+   Boxes are `[x0, y0, x1, y1]` in points, in the page as displayed, with
+   the origin at the top left.
 
 ```json
-[
-  {
-    "AllowedOrigins": ["https://ssbmagazine.github.io"],
-    "AllowedMethods": ["GET", "HEAD"],
-    "AllowedHeaders": ["*"],
-    "ExposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
-    "MaxAgeSeconds": 86400
+{
+ "editions": {
+  "2007-05": {
+   "pad_frac": 0.03,
+   "pages": {
+    "30": {"mode": "template"},
+    "18": {"mode": "drop_spill"},
+    "1": {"mode": "art"},
+    "2": {"mode": "interior"},
+    "12": {"mode": "full"},
+    "14": {"box": [20, 25, 575, 815]},
+    "7": {"rotate": 90}
+   }
   }
-]
+ }
+}
 ```
 
-4. Upload web tree mirroring catalog paths:
+| Key | Effect |
+|-----|--------|
+| `pad_frac` | padding as a share of content width for this edition (default 0.025) |
+| `orientation: false` | don't fix mirrored or upside-down pages automatically |
+| `skip_crop` / `skip_compress` | keep full pages / skip Ghostscript |
+| page `mode: "drop_spill"` | leave out ink spilled in from a neighbouring page at the page edge (what the suggestions use); the page's own content is kept |
+| page `mode: "template"` | use the edition's usual window even if that cuts ink (for messy pages where `drop_spill` is not enough) |
+| page `mode: "art"` | crop to the full-bleed artwork |
+| page `mode: "interior"` | treat a cover candidate as an ordinary page |
+| page `mode: "full"` | no crop |
+| page `box` | exact crop window |
+| page `rotate` | set the page's displayed rotation (0, 90, 180, 270) before cropping |
+
+## Padding compared with the manual crop bench
+
+The editor's manual crop bench (`tools/crop-bench/`) has one non-empty saved
+job, `public_issues_2002_01.pdf.json`. It is the "2014 December titles"
+preset: one fixed crop for every page, cutting about 36 pt (left), 58 pt
+(top), 39 pt (right) and 85 pt (bottom) from the A4 page. On 2002-01 that
+leaves a 520 x 699 pt page with about 37/48/32/20 pt of white around the
+printed content. The jobs for 2002-02 and 2003-01 are all zeros (no crop).
+
+The pipeline is tighter and even: 2.5% of the content width on every side
+(11.25 pt on 2002-01, so a 472 x 654 pt page). To get closer to the manual
+look, raise `pad_frac` in `autocrop.PARAMS` for everything, or per edition
+in `overrides.json`. For example, 0.06 gives about 27 pt.
+
+## Uploading to R2 and serving
+
+Follow `docs/cloudflare-setup.md` and `worker/README.md`. The bucket stays
+private and the Worker is the only way in. Upload from the project Mac with
+the `wrangler login` session, not from CI:
 
 ```bash
-# Example with wrangler (after npx wrangler login)
-npx wrangler r2 object put ssbmagazine-pdfs/issues/2002/01.pdf --file=public/issues-web/2002/01.pdf --remote
-
-# Or bulk with rclone / AWS CLI (S3-compatible endpoint)
-# aws s3 sync public/issues-web/ s3://ssbmagazine-pdfs/issues/ --endpoint-url https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+cd worker
+R2_BUCKET=ssbmagazine-pdfs bash ../scripts/pdf/upload_r2.sh            # all years
+YEARS="2002 2003" R2_BUCKET=ssbmagazine-pdfs bash ../scripts/pdf/upload_r2.sh
 ```
 
-5. Set `VITE_PDF_BASE=https://pdfs.yourdomain.com/` (trailing slash) and rebuild/deploy Pages.
-
-## Masters
-
-Keep unprocessed PDFs outside git (NAS/drive). Regenerate `issues-web` anytime
-with `process_batch.py`. Optional: deposit masters at Internet Archive later as
-a cultural mirror (not the reader CDN).
-
-## Quality note
-
-Served copies are **trimmed** (bleed removed) plus light structural deflate.
-In-place image XObject rewrite is **disabled** — it blackened photo pages
-(CMYK / soft masks). Safer image downsampling can be added later as a
-full page-rebuild step. Early text-light years mainly gain from trim.
+The script uploads every `public/issues-web/YYYY/<slug>.pdf` to
+`issues/YYYY/<slug>.pdf`. Upload again after a rebuild; the keys stay the
+same. In local development, without `VITE_PDF_BASE`, the site reads
+`public/issues-web/` directly (`src/lib/issues.ts`).

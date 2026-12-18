@@ -1,0 +1,20 @@
+{
+ "_about": "Manual fixes for scripts/pdf/process_batch.py, keyed by edition id (e.g. \"2026-01\"). Pages are 1-based. Boxes are [x0, y0, x1, y1] in points in the page as displayed (origin top-left). See scripts/pdf/README.md.",
+ "_example": {
+  "2007-05": {
+   "pad_frac": 0.03,
+   "orientation": false,
+   "skip_crop": false,
+   "skip_compress": false,
+   "pages": {
+    "30": {"mode": "template"},
+    "18": {"mode": "drop_spill"},
+    "1": {"mode": "art"},
+    "12": {"mode": "full"},
+    "14": {"box": [20, 25, 575, 815]},
+    "7": {"rotate": 90}
+   }
+  }
+ },
+ "editions": {}
+}

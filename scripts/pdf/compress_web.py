@@ -1,141 +1,185 @@
-#!/usr/bin/env python3
-"""Web compression for trimmed magazine PDFs.
+"""Screen compression for cropped magazine PDFs (Ghostscript + qpdf).
 
-Structural cleanup only (deflate / garbage / optional qpdf).
+Ghostscript's pdfwrite rebuilds the file: colour and grey images above
+~190 dpi are downsampled to 150 dpi and stored as high-quality JPEG,
+CMYK is converted to RGB through ICC profiles (the same kind of conversion
+pdf.js applies on screen), fonts are kept as embedded fonts so the text
+layer survives, and duplicate images are merged. Unlike the old in-place
+image rewrite, this handles CMYK and soft-masked images correctly.
 
-Do NOT rewrite image XObjects in-place — that blackened photo pages
-(CMYK / soft-mask / filter mismatch) in early pipeline runs.
-True image downsampling needs a safer page-rebuild path later.
+-dUseCropBox makes the planned crop the new page size, so the output has
+MediaBox == visible page. qpdf then linearises the result ("fast web view")
+so pdf.js can show page 1 before the whole file has arrived, and drops the
+XMP metadata stream.
+
+Document metadata: the masters' Info dictionaries hold PC account names,
+local file paths and the like. clean_metadata() replaces them with a plain
+title and drops OPI image links before Ghostscript runs (Ghostscript copies
+Info and builds XMP from it; qpdf then removes the XMP).
+
+process_batch.py verifies every output page against the cropped page it
+came from (verify.py); pages that fail fall back to the uncompressed crop.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
+import functools
 import shutil
 import subprocess
-import sys
-import tempfile
+import time
 from pathlib import Path
 
-import fitz
+import pymupdf
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_IN = ROOT / "public" / "issues-web"
-STATS = Path(__file__).parent / "output" / "compress_stats.json"
+GS_SETTINGS = {
+    "image_dpi": 150,
+    # Only downsample images above image_dpi * threshold.
+    "downsample_threshold": 1.25,
+    # JPEG quantisation (lower = better). 0.25 is roughly JPEG quality 88.
+    "jpeg_qfactor": 0.25,
+    "mono_dpi": 300,
+}
 
 
-def run_qpdf(src: Path, dest: Path) -> bool:
-    qpdf = shutil.which("qpdf")
-    if not qpdf:
-        return False
+@functools.lru_cache(maxsize=None)
+def tool_versions() -> dict[str, str | None]:
+    """Versions of gs and qpdf (part of the rebuild fingerprint)."""
+    out: dict[str, str | None] = {}
+    for name in ("gs", "qpdf"):
+        exe = shutil.which(name)
+        if not exe:
+            out[name] = None
+            continue
+        try:
+            proc = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=30)
+            out[name] = (proc.stdout.strip().splitlines() or ["unknown"])[0]
+        except (OSError, subprocess.SubprocessError):
+            out[name] = "unknown"
+    return out
+
+
+def clean_metadata(doc: pymupdf.Document, title: str) -> int:
+    """Replace document metadata with just a title (in memory).
+
+    Author, creator, producer, subject and keywords are removed, and so is
+    the XMP stream. The creation and modification dates are kept. OPI
+    entries (prepress links from an image to its file on the designer's PC,
+    with that PC's folder names) are dropped too; viewers ignore them.
+    Returns the number of OPI entries removed.
+    """
+    opi = 0
+    for xref in range(1, doc.xref_length()):
+        try:
+            kind, _value = doc.xref_get_key(xref, "OPI")
+        except (RuntimeError, ValueError):
+            continue
+        if kind != "null":
+            doc.xref_set_key(xref, "OPI", "null")
+            opi += 1
+    m = doc.metadata or {}
+    doc.set_metadata(
+        {
+            "title": title,
+            "author": "",
+            "subject": "",
+            "keywords": "",
+            "creator": "",
+            "producer": "",
+            "trapped": "",
+            "creationDate": m.get("creationDate") or "",
+            "modDate": m.get("modDate") or "",
+        }
+    )
+    doc.del_xml_metadata()
+    return opi
+
+
+def _distiller_params(q: float) -> str:
+    dct = f"<< /QFactor {q} /Blend 1 /HSamples [1 1 1 1] /VSamples [1 1 1 1] >>"
+    return (
+        f"<< /ColorACSImageDict {dct} /GrayACSImageDict {dct} "
+        f"/ColorImageDict {dct} /GrayImageDict {dct} >> setdistillerparams"
+    )
+
+
+def gs_command(src: Path, dest: Path, s: dict = GS_SETTINGS) -> list[str]:
+    gs = shutil.which("gs") or "gs"
+    dpi = s["image_dpi"]
+    thr = s["downsample_threshold"]
+    return [
+        gs,
+        "-q",
+        "-dSAFER",
+        "-dBATCH",
+        "-dNOPAUSE",
+        "-sDEVICE=pdfwrite",
+        "-dCompatibilityLevel=1.6",
+        "-dUseCropBox",
+        "-dAutoRotatePages=/None",
+        "-sColorConversionStrategy=RGB",
+        "-dDetectDuplicateImages=true",
+        "-dCompressFonts=true",
+        "-dSubsetFonts=true",
+        "-dDownsampleColorImages=true",
+        f"-dColorImageResolution={dpi}",
+        f"-dColorImageDownsampleThreshold={thr}",
+        "-dColorImageDownsampleType=/Bicubic",
+        "-dAutoFilterColorImages=false",
+        "-dColorImageFilter=/DCTEncode",
+        "-dDownsampleGrayImages=true",
+        f"-dGrayImageResolution={dpi}",
+        f"-dGrayImageDownsampleThreshold={thr}",
+        "-dGrayImageDownsampleType=/Bicubic",
+        "-dAutoFilterGrayImages=false",
+        "-dGrayImageFilter=/DCTEncode",
+        "-dDownsampleMonoImages=true",
+        f"-dMonoImageResolution={s['mono_dpi']}",
+        "-dMonoImageDownsampleThreshold=1.5",
+        f"-sOutputFile={dest}",
+        "-c",
+        _distiller_params(s["jpeg_qfactor"]),
+        "-f",
+        str(src),
+    ]
+
+
+def gs_compress(src: Path, dest: Path, s: dict = GS_SETTINGS, timeout: int = 1800) -> dict:
+    t0 = time.time()
+    if not shutil.which("gs"):
+        return {"ok": False, "error": "gs not found", "seconds": 0.0}
     try:
-        subprocess.run(
-            [
-                qpdf,
-                "--object-streams=generate",
-                "--compress-streams=y",
-                "--recompress-flate",
-                str(src),
-                str(dest),
-            ],
-            check=True,
-            capture_output=True,
-        )
-        return True
-    except subprocess.CalledProcessError:
-        return False
-
-
-def compress_one(src: Path, dest: Path) -> dict:
-    mb_in = src.stat().st_size / (1024 * 1024)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_path = Path(tmp)
-        stage = tmp_path / "stage.pdf"
-        doc = fitz.open(src)
-        doc.save(stage, garbage=4, deflate=True, clean=True)
-        doc.close()
-
-        qpdf_out = tmp_path / "qpdf.pdf"
-        used_qpdf = run_qpdf(stage, qpdf_out)
-        final = qpdf_out if used_qpdf else stage
-
-        if final.stat().st_size <= src.stat().st_size:
-            shutil.copy2(final, dest)
-            kept_original = False
-        else:
-            shutil.copy2(src, dest)
-            kept_original = True
-            used_qpdf = False
-
-    mb_out = dest.stat().st_size / (1024 * 1024)
+        proc = subprocess.run(gs_command(src, dest, s), capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "timeout", "seconds": round(time.time() - t0, 1)}
+    msgs = [ln for ln in (proc.stdout + proc.stderr).splitlines() if ln.strip()]
+    ok = proc.returncode == 0 and dest.exists() and dest.stat().st_size > 0
     return {
-        "src": str(src),
-        "dest": str(dest),
-        "mb_in": round(mb_in, 3),
-        "mb_out": round(mb_out, 3),
-        "ratio": round(mb_out / mb_in, 3) if mb_in else 0,
-        "qpdf": used_qpdf,
-        "kept_original": kept_original,
-        "images_recompressed": 0,
+        "ok": ok,
+        "returncode": proc.returncode,
+        "seconds": round(time.time() - t0, 1),
+        "messages": len(msgs),
+        "first_messages": msgs[:5],
     }
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--in-root", type=Path, default=DEFAULT_IN)
-    ap.add_argument("--out-root", type=Path, default=None)
-    ap.add_argument("--year", type=int, action="append")
-    ap.add_argument("--limit", type=int, default=0)
-    # Kept for CLI compatibility with process_batch; ignored.
-    ap.add_argument("--jpeg-quality", type=int, default=85)
-    ap.add_argument("--max-dpi", type=float, default=180.0)
-    ap.add_argument("--only-if-mb-above", type=float, default=2.0)
-    args = ap.parse_args()
-
-    out_root = args.out_root or args.in_root
-    paths: list[Path] = []
-    for year_dir in sorted(args.in_root.iterdir()):
-        if not year_dir.is_dir():
-            continue
-        try:
-            year = int(year_dir.name)
-        except ValueError:
-            continue
-        if args.year and year not in args.year:
-            continue
-        paths.extend(sorted(year_dir.glob("*.pdf")))
-    if args.limit:
-        paths = paths[: args.limit]
-
-    stats = []
-    for src in paths:
-        rel = src.relative_to(args.in_root)
-        print(f"compress {rel} …", flush=True)
-        if out_root.resolve() == args.in_root.resolve():
-            tmp_dest = src.with_suffix(".web.tmp.pdf")
-            info = compress_one(src, tmp_dest)
-            tmp_dest.replace(src)
-            info["dest"] = str(src)
-        else:
-            info = compress_one(src, out_root / rel)
-        stats.append(info)
-        print(
-            f"  {info['mb_in']:.2f} -> {info['mb_out']:.2f} MB "
-            f"(qpdf={info['qpdf']}, kept_original={info['kept_original']})"
-        )
-
-    STATS.parent.mkdir(parents=True, exist_ok=True)
-    STATS.write_text(json.dumps(stats, indent=2), encoding="utf-8")
-    if stats:
-        total_in = sum(s["mb_in"] for s in stats)
-        total_out = sum(s["mb_out"] for s in stats)
-        pct = (total_out / total_in) if total_in else 0
-        print(f"Total {total_in:.1f} -> {total_out:.1f} MB ({pct:.0%})")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+def qpdf_finalize(src: Path, dest: Path) -> bool:
+    """Linearise, drop XMP, object streams. False if qpdf is missing or fails."""
+    qpdf = shutil.which("qpdf")
+    if not qpdf:
+        return False
+    proc = subprocess.run(
+        [
+            qpdf,
+            "--linearize",
+            "--remove-metadata",
+            "--object-streams=generate",
+            "--recompress-flate",
+            "--compression-level=9",
+            str(src),
+            str(dest),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    # qpdf exit code 3 = success with warnings.
+    return proc.returncode in (0, 3) and dest.exists() and dest.stat().st_size > 0
