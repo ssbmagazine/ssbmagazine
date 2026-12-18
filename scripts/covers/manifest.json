@@ -3596,7 +3596,7 @@
     "field": "printed month and year",
     "from": "మే 2012",
     "to": "ఫిబ్రవరి 2011",
-    "spelling_from": "edition's own title line, read by eye (the 2011 title lines use a glyph layout anu_decoder does not read; checked on a render of page 1)",
+    "spelling_from": "edition's own title line, read by eye (anu_decoder misreads the ఫి glyph on this title line, which decodes as సబ్రవరి 2011; checked on a render of page 1)",
     "method": "pdf-retypeset",
     "removed": "live",
     "font": "Kranthi",

@@ -87,7 +87,13 @@ MONTH_ANU6 = {
     "డిసెంబర్": "_çÃãO|~ü",
     "డిసెంబరు": "_çÃãO|~°∞",
     "డిశంబర్": "_çâ◊O|~ü",
+    "డిశంబరు": "_çâ◊O|~°∞",
 }
+
+# Every spelling the build can recognise must also be one it can set.
+_no_code = sorted(set(MONTH_VARIANTS) - set(MONTH_ANU6))
+if _no_code:
+    raise ValueError(f"config.MONTH_ANU6 has no glyph code for {_no_code}")
 
 
 def rel(path: Path) -> str:

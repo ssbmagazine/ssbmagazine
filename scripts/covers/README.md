@@ -53,9 +53,11 @@ The new month uses the spelling the edition itself prints on its title line,
 for example ఏప్రియల్, జులై, ఆగష్టు, డిశంబర్ or డిసెంబరు (`config.MONTH_VARIANTS`
 and their Anu glyph codes in `config.MONTH_ANU6`). If a title line cannot be
 read, the build warns and the manifest says "edition spelling not recognised;
-standard spelling used"; add the spelling to `config.py`, or, where the title
-line is in a layout the decoder cannot read, to `spelling_overrides` in
-`sources.json` after reading it by eye. The edit is surgical:
+standard spelling used"; add the spelling to `config.py` (both
+`MONTH_VARIANTS` and its glyph code in `MONTH_ANU6`; `config.py` refuses to
+load if a spelling has no code), or, where the decoder misreads the title
+line, to `spelling_overrides` in `sources.json` after reading it by eye.
+The edit is surgical:
 
 * **PDF covers** (printer sheets, title artwork, edition page 1). The old line
   is found by matching the printed month, set in the embedded Anu Kranthi font,

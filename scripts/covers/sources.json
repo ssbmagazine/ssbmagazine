@@ -1,5 +1,5 @@
 {
-  "_about": "Curated front-cover sources (read-only files; paths relative to the handoff package root). 'printed' is what the cover itself prints, read from live text where the PDF has it, otherwise read by eye (read_by). File names are not trusted. 'special_only' covers carry a one-off banner or design and are used only for their own edition. 'greyscale' sources are black-plate press copies: they confirm the printed month but are not used as thumbnails. Regions: sheet-front = bottom-right quadrant of a 1080x1440 printer sheet (fixed crop marks); artwork = largest placed image on the page, minus bleed; image = whole photo/scan, auto-trimmed. cycle_sources names the cover to borrow for a design cycle with no cover of its own when the evidence points away from the nearest cycle. spelling_overrides gives an edition's printed month spelling, read by eye, where its title line cannot be decoded.",
+  "_about": "Curated front-cover sources (read-only files; paths relative to the handoff package root). 'printed' is what the cover itself prints, read from live text where the PDF has it, otherwise read by eye (read_by). File names are not trusted. 'special_only' covers carry a one-off banner or design and are used only for their own edition. 'greyscale' sources are black-plate press copies: they confirm the printed month but are not used as thumbnails. Regions: sheet-front = bottom-right quadrant of a 1080x1440 printer sheet (fixed crop marks); artwork = largest placed image on the page, minus bleed; image = whole photo/scan, auto-trimmed. cycle_sources names the cover to borrow for a design cycle with no cover of its own when the evidence points away from the nearest cycle. spelling_overrides gives an edition's printed month spelling, read by eye, where the decoder misreads its title line.",
   "designs": {
     "2002-orange": "First edition (Jan 2002): Swami in a halo, lotus pond, one-colour orange print, no month printed",
     "2002-blue": "Same layout as 2002-orange in blue; month bottom-left (Apr 2002)",
@@ -32,7 +32,7 @@
     "2004": {"source": "2002-11-scan", "note": "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005"}
   },
   "spelling_overrides": {
-    "2011-02": {"word": "ఫిబ్రవరి", "read_by": "the 2011 title lines use a glyph layout anu_decoder does not read; checked on a render of page 1"}
+    "2011-02": {"word": "ఫిబ్రవరి", "read_by": "anu_decoder misreads the ఫి glyph on this title line, which decodes as సబ్రవరి 2011; checked on a render of page 1"}
   },
   "sources": [
     {
