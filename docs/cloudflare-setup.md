@@ -16,8 +16,8 @@ things in the Cloudflare website. The lead does the rest from the terminal.
 | Cloudflare product | What it does for us | What it costs us |
 | --- | --- | --- |
 | **Workers** | Serves the website, and runs the small program that hands out PDFs and answers searches | Free plan |
-| **R2** (file storage) | Holds the web copies of the edition PDFs (about 1 GB). The bucket stays **private**. Readers can only reach it through our Worker | Free allowance; needs a payment method on file (see Part D) |
-| **D1** (database) | Holds the search index (about 150 MB) | Free plan |
+| **R2** (file storage) | Holds the web copies of the edition PDFs (about 200 MB). The bucket stays **private**. Readers can only reach it through our Worker | Free allowance; needs a payment method on file (see Part D) |
+| **D1** (database) | Holds the search index (about 50 MB) | Free plan |
 
 ## Before you start
 
@@ -83,7 +83,9 @@ https://ssbmagazine.<your-subdomain>.workers.dev
 ```
 
 The first part, `ssbmagazine`, is the site's name in the project settings. It's the same
-name the code already has on GitHub. (The lead can still change it before the first deploy.)
+name the code already has on GitHub. It's public too, and it stays unless you ask otherwise.
+If it should change, add the name you want to your reply in Part G. The lead changes it
+before the first deploy.
 **You pick `<your-subdomain>`**, once, for the whole account.
 
 **This is a public name.** Until a domain is attached, it's the address people will see and
@@ -91,7 +93,8 @@ share, maybe for months. It raises the same "whose site is this?" question as th
 choose it with that in mind. Some ways to weigh it:
 
 - **A plain, descriptive name that claims no organisation**, for example
-  `telugu-magazine-archive`. It's the safest choice while the domain question is open.
+  `telugu-magazine-archive`. It's the safest choice while the domain question is open. The
+  address would then be `ssbmagazine.telugu-magazine-archive.workers.dev`.
 - **The project's existing public name**, `ssbmagazine`. It adds nothing new, but the address
   then repeats itself: `ssbmagazine.ssbmagazine.workers.dev`.
 - **A name with an organisation's name in it.** Only if that's already agreed. It carries the
@@ -196,6 +199,9 @@ Notes:
 
    > Done. Subdomain: `<the name you chose>`. Budget alert: set / not shown.
 
+   Only if the first part of the address should change (Part C), add:
+   "First part: `<the name you want>`."
+
    **Never** put passwords, backup codes, card details, one-time codes or tokens in chat or
    email.
 2. The lead will then run `wrangler login` on **the Mac where the project lives**. A tab
@@ -240,15 +246,16 @@ up with Google, Apple or GitHub, set a password first. See Part A.)
    | **Workers Scripts** | Edit |
    | **Account Settings** | Read |
 
-   That is enough to publish the site. **Don't** add storage (**Workers R2 Storage**) or
-   database (**D1**) permissions unless the lead asks. Those would only be needed if GitHub
-   also uploaded PDFs or loaded search data. Without them, a leaked token can't change the
-   storage settings, for example to switch on a public bucket address. It could still
-   publish a different site, so treat it like a password.
+   That should be enough to publish the site; the first automatic deploy confirms it.
+   **Don't** add storage (**Workers R2 Storage**) or database (**D1**) permissions unless the
+   lead asks. Those would only be needed if GitHub also uploaded PDFs or loaded search data.
+   Without them, a leaked token can't change the storage settings, for example to switch on
+   a public bucket address. It could still publish a different site, so treat it like a
+   password.
 
-   When a custom domain is added later, the lead will ask you to add **Workers Routes: Edit**
-   for that one domain. If a deploy fails with a permission error, the lead will name the
-   single permission to add.
+   When a custom domain is added later, the lead will tell you which permission to add for
+   that domain. If a deploy fails with a permission error, the lead will name the single
+   permission to add.
 4. Under **Token expiration**, choose **1 year** and put a reminder in your calendar.
    Leave **Client IP address filtering** empty, because GitHub's machines change addresses.
 5. Select **Review token**. Check the **Summary** tab: one policy, this account, the two
@@ -293,11 +300,11 @@ new one.
 
 Above the free allowance, R2 storage costs $0.015 per GB-month. For subscriptions started on
 or after 1 January 2027 it is $0.0185 (existing subscriptions move to it on 15 March 2027). At
-about 1 GB this doesn't affect us.
+about 200 MB this doesn't affect us.
 
 ### Why the bill should stay at $0
 
-- About **1 GB** of PDFs, against a **10 GB** free allowance.
+- About **200 MB** of PDFs, against a **10 GB** free allowance.
 - The bucket is **private**, so every PDF read has to go through our Worker. The free Worker
   stops at 100,000 requests a day, about 3 million a month. Even at two R2 reads per request,
   that stays under the 10 million free.
@@ -316,8 +323,8 @@ about 1 GB this doesn't affect us.
       then **Settings**. **Public URL Access** must not say **Allowed**.
 - [ ] No R2 **API Tokens** (storage access keys) exist.
 - [ ] Budget alert at $1 is set (or you've told the lead it wasn't available).
-- [ ] Any API token has only the permissions in Part H (plus any single one the lead asked
-      for), belongs to this account only, has an expiry date, and is stored only in GitHub's
+- [ ] Any API token has only the permissions in Part H (plus any the lead asked for),
+      belongs to this account only, has an expiry date, and is stored only in GitHub's
       secrets.
 - [ ] The payment method on file is valid and not about to expire.
 - [ ] Nobody else is invited as an account member unless needed. If someone is, give them the
@@ -357,16 +364,19 @@ do any of it.
    the daily write limit).
 6. Deploy the site and the Worker together: `npx wrangler deploy`. A brand-new `workers.dev`
    address can take a minute or two to start answering.
-7. Test at `https://ssbmagazine.<your-subdomain>.workers.dev`, then tell you the address.
+7. Test at `https://ssbmagazine.<your-subdomain>.workers.dev` (with the first part you
+   asked for, if you changed it), then tell you the address.
 8. Later, if you did Part H, set up automatic deploys from GitHub.
 
-Rough timing for the lead: an afternoon. Uploading about 1 GB of PDFs depends on the
+Rough timing for the lead: an afternoon. Uploading about 200 MB of PDFs depends on the
 internet connection. The full search load may have to wait for the next UTC day after the
 trial.
 
-**Later, separate decision:** the final public address. When you decide on the domain, it can
-be added to Cloudflare and attached to the same Worker. The `workers.dev` address can then
-stay as a backup or be switched off.
+**Before the public launch:** the final public address. The `workers.dev` address is fine for
+testing, but the public launch needs your own domain, added to Cloudflare and attached to the
+same Worker. Only then can a free firewall rule (a WAF rate-limiting rule) stop one visitor
+from using up the day's 100,000 Worker requests on their own; see the appendix. After that
+the `workers.dev` address is switched off.
 
 ---
 
@@ -406,6 +416,13 @@ Things in the docs, or found while checking, that affect the build:
   return `206` with `Content-Range`. PDF.js depends on this.
 - **When the Free quota runs out**, `run_worker_first` routes get `429`, but plain static
   assets keep being served. Keep the Worker off the asset paths where possible.
+- **One client can use up the 100,000 Worker requests a day.** The Worker's rate limits
+  (per IPv4 address or IPv6 /64, per minute: PDFs 300, search 30, suggest 60) have no daily
+  cap: at the PDF limit one client reaches 100,000 in under six hours, and then PDFs and
+  search fail for everyone until 00:00 UTC. On `workers.dev` nothing sits in front of the
+  Worker. **Launch prerequisite:** a custom domain plus one WAF rate-limiting rule (the free
+  plan has one) on `/api/` and `/pdf/`, counting by IP. Requests the rule blocks never run
+  the Worker. Steps: `worker/README.md`, "Deploying", step 11.
 - **`workers.dev` always runs Browser Integrity Check.** Default library user agents, such as
   Python's `urllib`, get error 1010. Set a descriptive `User-Agent` in scripted checks. It can
   only be relaxed per path on a custom domain or route.
@@ -438,9 +455,10 @@ Things in the docs, or found while checking, that affect the build:
 - The Rate Limiting binding (`ratelimits`, period 10 or 60 seconds) is GA. Its limits are
   counted per Cloudflare location and are approximate. Free-plan availability isn't
   documented either way, so confirm it on the first deploy.
-- `README.md` and `scripts/pdf/README.md` still describe a **public** bucket, `r2.dev`,
-  `VITE_PDF_BASE` and S3 keys via `aws s3 sync`. That contradicts this guide. Update them
-  before this guide goes to the editor.
+- `README.md`, `scripts/pdf/README.md` and `worker/README.md` describe the same design as
+  this guide: a private bucket that only the Worker reads (at `/pdf/*`), uploads with
+  `wrangler r2 object put` from the project Mac (`scripts/pdf/upload_r2.sh` does every
+  edition), no `r2.dev` address and no R2 access keys.
 
 ## What could not be verified
 
