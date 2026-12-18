@@ -1,0 +1,57 @@
+{
+  "a4_legacy": {
+    "id": "a4_legacy",
+    "description": "Early A4 issues with modest outer white margin (typically 2002–2013).",
+    "media_family": "a4",
+    "canonical_media": null,
+    "max_trim_side_pt": 36,
+    "min_keep_pad_pt": 2,
+    "pad_asymmetry_warn_pt": 18,
+    "min_pad_to_trim_pt": 4,
+    "normalize_to_canonical": false
+  },
+  "canva_frame": {
+    "id": "canva_frame",
+    "description": "Already near Canva live frame (~552x709). Light trim only.",
+    "media_family": "canva_frame",
+    "canonical_media": null,
+    "max_trim_side_pt": 18,
+    "min_keep_pad_pt": 1,
+    "pad_asymmetry_warn_pt": 12,
+    "min_pad_to_trim_pt": 3,
+    "normalize_to_canonical": false
+  },
+  "a4_modern": {
+    "id": "a4_modern",
+    "description": "Modern A4 with photo-heavy pages (typically 2022+).",
+    "media_family": "a4",
+    "canonical_media": null,
+    "max_trim_side_pt": 40,
+    "min_keep_pad_pt": 2,
+    "pad_asymmetry_warn_pt": 20,
+    "min_pad_to_trim_pt": 4,
+    "normalize_to_canonical": false
+  },
+  "letter": {
+    "id": "letter",
+    "description": "US Letter masters.",
+    "media_family": "letter",
+    "canonical_media": null,
+    "max_trim_side_pt": 36,
+    "min_keep_pad_pt": 2,
+    "pad_asymmetry_warn_pt": 18,
+    "min_pad_to_trim_pt": 4,
+    "normalize_to_canonical": false
+  },
+  "custom": {
+    "id": "custom",
+    "description": "Outliers — trim cautiously; always review.",
+    "media_family": "custom",
+    "canonical_media": null,
+    "max_trim_side_pt": 24,
+    "min_keep_pad_pt": 2,
+    "pad_asymmetry_warn_pt": 14,
+    "min_pad_to_trim_pt": 4,
+    "normalize_to_canonical": false
+  }
+}
