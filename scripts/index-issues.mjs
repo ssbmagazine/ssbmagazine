@@ -8,6 +8,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const issuesDir = join(root, "public", "issues");
 const coversDir = join(root, "public", "covers");
 const catalogPath = join(root, "src", "data", "issues.json");
+// Cover thumbnails made by scripts/covers/build.py (cropped to the cover edge,
+// or a borrowed cover when an edition PDF does not open with its own).
+const coverManifestPath = join(root, "scripts", "covers", "manifest.json");
 
 GlobalWorkerOptions.workerSrc = pathToFileURL(
   join(root, "node_modules", "pdfjs-dist", "legacy", "build", "pdf.worker.mjs"),
@@ -81,7 +84,15 @@ function titleFromSlug(slug) {
     .join(" ");
 }
 
-async function readPdfMeta(pdfPath, coverPath) {
+function loadCoverManifest() {
+  if (!statSync(coverManifestPath, { throwIfNoEntry: false })?.isFile()) {
+    return new Map();
+  }
+  const manifest = JSON.parse(readFileSync(coverManifestPath, "utf8"));
+  return new Map((manifest.editions ?? []).map((entry) => [entry.id, entry]));
+}
+
+async function readPdfMeta(pdfPath, coverPath, renderCover = true) {
   const data = new Uint8Array(readFileSync(pdfPath));
   const canvasFactory = new NodeCanvasFactory();
   const doc = await getDocument({
@@ -92,6 +103,10 @@ async function readPdfMeta(pdfPath, coverPath) {
   }).promise;
 
   const pageCount = doc.numPages;
+  if (!renderCover) {
+    await doc.destroy();
+    return pageCount;
+  }
   mkdirSync(dirname(coverPath), { recursive: true });
 
   try {
@@ -119,6 +134,7 @@ async function readPdfMeta(pdfPath, coverPath) {
 
 async function main() {
   const issues = [];
+  const coverManifest = loadCoverManifest();
 
   for (const yearName of listYearDirs()) {
     const year = Number(yearName);
@@ -134,13 +150,17 @@ async function main() {
       const type = month && month >= 1 && month <= 12 ? "monthly" : "special";
       const id = `${year}-${slug}`;
       const pdfRel = `issues/${yearName}/${file}`;
-      const coverRel = `covers/${yearName}/${slug}.jpg`;
       const pdfPath = join(yearDir, file);
+      // A cover from the manifest is never overwritten; page 1 is the fallback.
+      const managed = coverManifest.get(id);
+      const managedPath = managed ? join(root, "public", managed.thumbnail) : null;
+      const useManaged = Boolean(managedPath && statSync(managedPath, { throwIfNoEntry: false })?.isFile());
+      const coverRel = useManaged ? managed.thumbnail : `covers/${yearName}/${slug}.jpg`;
       const coverPath = join(coversDir, yearName, `${slug}.jpg`);
 
       let pageCount = null;
       try {
-        pageCount = await readPdfMeta(pdfPath, coverPath);
+        pageCount = await readPdfMeta(pdfPath, coverPath, !useManaged);
         console.log(`Indexed ${pdfRel} (${pageCount} pages)`);
       } catch (error) {
         console.warn(`Could not read ${pdfRel}:`, error instanceof Error ? error.message : error);
