@@ -510,7 +510,7 @@ h3 {
 .cover-carousel-stage {
   position: relative;
   width: 100%;
-  height: clamp(260px, 42vw, 420px);
+  height: min(400px, 58vw);
   perspective: 1200px;
   transform-style: preserve-3d;
 }
@@ -519,14 +519,14 @@ h3 {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(220px, 42vw);
-  aspect-ratio: 3 / 4;
+  width: max-content;
+  height: auto;
   padding: 0;
-  border: 1px solid var(--rule);
-  background: var(--paper-raised);
-  box-shadow: var(--cover-shadow);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
   transform-origin: center center;
   transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
   opacity: 1;
@@ -534,9 +534,11 @@ h3 {
 }
 
 .cover-carousel-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
+  width: auto;
+  height: min(340px, 48vw);
+  max-width: none;
+  background: transparent;
 }
 
 .cover-carousel-card.is-center {
@@ -686,12 +688,12 @@ h3 {
   }
 
   .cover-carousel-stage {
-    height: 280px;
+    height: 250px;
     perspective: none;
   }
 
-  .cover-carousel-card {
-    width: min(180px, 52vw);
+  .cover-carousel-card img {
+    height: 210px;
   }
 
   .cover-carousel-card.is-prev {
