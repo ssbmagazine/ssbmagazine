@@ -14,13 +14,46 @@
 /_mls_extract
 /_mls_duplicates
 
+# Local one-off crop bench (not part of the site)
+/tools/crop-bench/
+
+# Magazine PDF masters + web pipeline outputs (serve from R2, not Pages)
+/public/issues/**/*.pdf
+/public/issues-web/
+/scripts/pdf/output/
+/public/covers/**/*.tmp.*
+
 # misc
 .DS_Store
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 .idea
+
+# Old-upload downloader: credentials, session, scripts and downloads stay local
+/scribd-downloads/
+/scripts/scribd_*
+/scripts/extract_scribd_urls.py
+/scripts/requirements-scribd.txt
+/scripts/_debug_*
+/scripts/_export_and_download.py
+/scripts/_probe_download_href.py
+/scripts/close_brave.ps1
+/scripts/start_brave_debug.ps1
+/scripts/Scribd_stuff/
+/scripts/build_archive_inventory.py
+
+# Raw archive material lives outside the repo (see 08_Archive_Data/README.md)
+/public/resources/from-mls/
+/Resources_from_MLS/
+/From Blogspot/
+/print/
+/_pdf_pages/
+*.zip
+__pycache__/
+*.pyc
 
 npm-debug.log*
 yarn-debug.log*

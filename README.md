@@ -14,6 +14,8 @@ npm run dev
 
 Drop later PDFs into `public/issues/YYYY/MM.pdf` (or a named slug for specials), then run `npm run index-issues` again. That rewrites `src/data/issues.json` and cover JPEGs under `public/covers/`.
 
+**PDFs are not shipped in the Pages deploy.** Masters stay in `public/issues/` locally (gitignored). Web-optimized copies go to `public/issues-web/`, then Cloudflare R2. See [`scripts/pdf/README.md`](scripts/pdf/README.md) for audit / trim / compress / upload. Set repo variable `VITE_PDF_BASE` to the R2 public origin for production builds.
+
 ## Pages
 
 - `/` — landing (hero photograph still to come)
@@ -31,4 +33,4 @@ If Source stays on a branch, GitHub serves the repo’s raw `index.html` (it ask
 
 The site URL is: `https://ssbmagazine.github.io/ssbmagazine/`
 
-Do not store PDFs in Git LFS. GitHub Pages serves LFS pointer files instead of the documents.
+Do not store PDFs in Git LFS. GitHub Pages serves LFS pointer files instead of the documents. Prefer R2 (or similar object storage) via `VITE_PDF_BASE`.

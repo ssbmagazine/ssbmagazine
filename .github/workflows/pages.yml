@@ -5,6 +5,8 @@ on:
     branches: [rebuild, main, master]
   pull_request:
     branches: [main, master]
+  # Deploys are manual while edition PDFs move to Cloudflare R2: run this
+  # workflow by hand (Actions → Deploy to GitHub Pages → Run workflow).
   workflow_dispatch:
 
 permissions:
@@ -27,13 +29,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        env:
+          VITE_PDF_BASE: ${{ vars.VITE_PDF_BASE }}
+      - if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     needs: build
     runs-on: ubuntu-latest
     environment:
