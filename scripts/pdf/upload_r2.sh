@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Upload public/issues-web → R2 bucket, preserving issues/YYYY/MM.pdf keys.
-# Requires: wrangler logged in, or AWS CLI with R2 S3 credentials.
+# Upload public/issues-web → private R2 bucket, keeping issues/YYYY/<slug>.pdf keys.
+# Requires a `wrangler login` session. No R2 access keys are needed: the bucket
+# stays private and only the Worker reads it.
 #
-# Usage:
-#   export R2_BUCKET=ssbmagazine-pdfs
-#   bash scripts/pdf/upload_r2.sh
-#   YEARS="2002 2003" bash scripts/pdf/upload_r2.sh
+# Usage (from worker/, so npx uses that folder's wrangler):
+#   cd worker
+#   R2_BUCKET=ssbmagazine-pdfs bash ../scripts/pdf/upload_r2.sh
+#   YEARS="2002 2003" R2_BUCKET=ssbmagazine-pdfs bash ../scripts/pdf/upload_r2.sh
 
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
