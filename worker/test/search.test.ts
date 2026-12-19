@@ -1,6 +1,17 @@
 import { env } from "cloudflare:workers";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { TRIGRAM_RETRY_MS, resetEngineState, setEngineClock, type SearchHit } from "../src/search.ts";
+import wranglerText from "../wrangler.jsonc?raw";
+import {
+  LIMITS,
+  MAX_SEARCH_COST,
+  ROWS_PER_UNIT,
+  SEARCH_ALL_KEY,
+  SHORT_TERM_CANDIDATES,
+  TRIGRAM_RETRY_MS,
+  resetEngineState,
+  setEngineClock,
+  type SearchHit,
+} from "../src/search.ts";
 import { FIXTURE, call, callWith, freshIp, sameOrigin, seedBulk, seedDatabase } from "./helpers.ts";
 
 interface SearchBody {
@@ -178,7 +189,16 @@ describe("full text (P2)", () => {
 
   it("returns opaque article ids and edition data only", async () => {
     const body = await search({ q: "ధర్మం", mode: "fulltext" });
-    expect(Object.keys(body.results[0]).sort()).toEqual(["article", "edition", "kind", "page", "pages", "series", "snippet"]);
+    expect(Object.keys(body.results[0]).sort()).toEqual(["article", "credit", "edition", "kind", "page", "pages", "series", "snippet"]);
+  });
+
+  it("names serial authors only; other bylined pieces are individual contributions", async () => {
+    const credit = async (q: string) => (await search({ q, mode: "fulltext" })).results[0].credit;
+    expect(await credit("ప్రేమించ")).toEqual({ kind: "serial", authors: ["రచయిత ఒకరు"] });
+    expect(await credit("సత్యమే")).toEqual({ kind: "individual" });
+    expect(await credit("విందాం")).toBeNull();
+    const heading = (await search({ q: "సత్యం", kind: "heading" })).results[0];
+    expect(heading.credit).toEqual({ kind: "individual" });
   });
 
   it("falls back to word beginnings in the word index when the trigram table is missing", async () => {
@@ -287,6 +307,69 @@ describe("D1 cost of scopes and deep pages", () => {
   });
 });
 
+describe("D1 cost of short words next to longer ones", () => {
+  // WORD is in N articles, RARE in 40 of them (fewer than the 75 candidates
+  // checked). Every bulk article also contains "ఒక" (in ఒకటి) and none "zq".
+  // Before the candidate bound, a rare short word made the query read every
+  // match of the long word (2 rows each).
+  const WORD = "ఉత్సాహం";
+  const RARE = "ఝంఝా";
+  const N = 300;
+  beforeAll(async () => {
+    await seedDatabase();
+    await seedBulk(WORD, N, { extraEvery: [RARE, 300 / 40] });
+  });
+  afterAll(async () => {
+    await seedDatabase();
+  });
+
+  it("checks every match of a rare long word for the short word", async () => {
+    const all = await search({ q: `${RARE} ఒక`, mode: "fulltext", limit: "50" });
+    expect(all.engine).toBe("fts5-trigram");
+    expect(all.notices).toEqual([]);
+    expect(all.results).toHaveLength(40);
+    expect(all.hasMore).toBe(false);
+    expect(highlighted(all.results[0])).toEqual(expect.arrayContaining([RARE, "ఒక"]));
+    // Counted (41), checked (40 index rows, 40 articles), the page looked up
+    // again (3 rows a result): not 2 rows per match of every word.
+    expect(all.debug!.rowsRead).toBeLessThanOrEqual(41 + 2 * 40 + 3 * 40 + 5);
+    const none = await search({ q: `${RARE} zq`, mode: "fulltext" });
+    expect(none.results).toEqual([]);
+    expect(none.debug!.rowsRead).toBeLessThanOrEqual(41 + 2 * 40 + 5);
+    const elsewhere = await search({ q: `${RARE} zq`, mode: "fulltext", scope: "2010s" });
+    expect(elsewhere.debug!.rowsRead).toBeLessThan(5);
+    const page2 = await search({ q: `${RARE} ఒక`, mode: "fulltext", page: "2" });
+    expect(page2.results.map((h) => h.article?.id)).toEqual(all.results.slice(20).map((h) => h.article?.id));
+  });
+
+  it("answers as word beginnings when the long word matches too many articles", async () => {
+    const none = await search({ q: `${WORD} zq`, mode: "fulltext" });
+    expect(none.results).toEqual([]);
+    expect(none.engine).toBe("fts5");
+    expect(none.notices).toEqual(["short_terms"]);
+    // The count stops at 76; the word index finds no "zq…" word.
+    expect(none.debug!.rowsRead).toBeLessThanOrEqual(SHORT_TERM_CANDIDATES + 1 + 5);
+    const first = await search({ q: `${WORD} ఒక`, mode: "fulltext" });
+    expect(first.results).toHaveLength(20);
+    expect(first.hasMore).toBe(true);
+    expect(first.notices).toEqual(["short_terms"]);
+    expect(first.debug!.rowsRead).toBeLessThanOrEqual(SHORT_TERM_CANDIDATES + 1 + 3 * 21 + 5);
+    const deep = await search({ q: `${WORD} ఒక`, mode: "fulltext", limit: "50", page: "4" });
+    expect(deep.results).toHaveLength(50);
+    expect(deep.debug!.rowsRead).toBeLessThan(SHORT_TERM_CANDIDATES + 1 + 3 * 201 + 10);
+    const seen = new Set([...first.results, ...deep.results].map((h) => h.article?.id));
+    expect(seen.size).toBe(70);
+  });
+
+  it("charges the candidates on the rate limit (test limit: 3 units per minute)", async () => {
+    const ip = freshIp();
+    // 1 unit for the page plus 3 for 75 candidates: the binding lets the call
+    // that crosses the limit through, then refuses the next one.
+    expect((await call(url({ q: `${WORD} zq`, mode: "fulltext" }), { ip, headers: sameOrigin })).status).toBe(200);
+    expect((await call(url({ q: WORD, mode: "fulltext" }), { ip, headers: sameOrigin })).status).toBe(429);
+  });
+});
+
 describe("input validation and injection attempts", () => {
   it.each([
     ["q=", "missing_query"],
@@ -355,6 +438,54 @@ describe("rate limiting, caching and failures", () => {
     for (let i = 0; i < 5; i++) statuses.push((await call(url({ q: "స్వామి" }), { ip, headers: sameOrigin })).status);
     expect(statuses.slice(0, 3)).toEqual([200, 200, 200]);
     expect(statuses.at(-1)).toBe(429);
+  });
+
+  it("429s when the shared budget of all readers is spent, without reading D1", async () => {
+    const keys: string[] = [];
+    const spent = { limit: async ({ key }: { key: string }) => (keys.push(key), { success: false }) };
+    let prepares = 0;
+    const counting = { prepare: () => (prepares++, env.DB.prepare("SELECT 1")) };
+    const res = await callWith(
+      { RL_SEARCH_ALL: spent, DB: counting, DATA_VERSION: `all-${Date.now()}` },
+      url({ q: "స్వామి" }),
+      { headers: sameOrigin },
+    );
+    expect(res.status).toBe(429);
+    expect(keys).toEqual([SEARCH_ALL_KEY]);
+    expect(prepares).toBe(0);
+  });
+
+  it("sizes the shared budget for the call that crosses the limit", async () => {
+    // A limiter that behaves like the binding: it admits a call while the
+    // counter is below the limit, even when delta takes it past the limit.
+    const limitOf = (name: string): number => {
+      const m = wranglerText.match(new RegExp(`"name": "${name}"[^}]*"limit": (\\d+)`));
+      if (!m) throw new Error(`no ${name} in wrangler.jsonc`);
+      return Number(m[1]);
+    };
+    const shared = limitOf("RL_SEARCH_ALL");
+    let counter = shared - 1;
+    const binding = {
+      limit: async ({ delta = 1 }: { key: string; delta?: number }) => {
+        if (counter >= shared) return { success: false };
+        counter += delta;
+        return { success: true };
+      },
+    };
+    // The deepest page of a substring search with a short word costs the most.
+    const deepest = url({ q: "స్వామి ఈ", mode: "fulltext", limit: "20", page: String(LIMITS.maxWindow / 20) });
+    const res = await callWith({ RL_SEARCH_ALL: binding, DATA_VERSION: `deep-${Date.now()}` }, deepest, {
+      headers: sameOrigin,
+    });
+    expect(res.status).toBe(200);
+    expect(counter).toBe(shared - 1 + MAX_SEARCH_COST);
+    expect(MAX_SEARCH_COST).toBe(13);
+    // Documented worst case (README "Free plan limits budget", wrangler.jsonc):
+    // all readers at one location stay under 4.5M of D1's 5M rows a day.
+    expect((shared - 1 + MAX_SEARCH_COST) * ROWS_PER_UNIT * 1440).toBeLessThanOrEqual(4_500_000);
+    expect((limitOf("RL_SEARCH") - 1 + MAX_SEARCH_COST) * ROWS_PER_UNIT * 1440).toBeLessThanOrEqual(2_700_000);
+    // ... and the next search is refused without reading D1.
+    expect((await callWith({ RL_SEARCH_ALL: binding }, url({ q: "ధర్మం" }), { headers: sameOrigin })).status).toBe(429);
   });
 
   it("does not spend the rate limit or D1 on invalid input", async () => {

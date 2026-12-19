@@ -3,7 +3,7 @@
  *
  *   /pdf/issues/YYYY/<slug>.pdf  edition PDFs from the private R2 bucket
  *   /api/search                  catalogue and full-text search (D1)
- *   /api/suggest                 phonetic Telugu suggestions (off by default)
+ *   /api/suggest                 phonetic Telugu suggestions (Google Input Tools, local fallback)
  *   /api/health                  liveness; ?deep=1 also checks D1
  *   everything else              the SPA (Workers Static Assets)
  *

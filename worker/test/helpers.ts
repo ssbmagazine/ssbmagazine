@@ -45,11 +45,13 @@ export const FIXTURE = {
     ["2013-05", 2013, 5, "05", "SSBM May 2013"],
     ["2020-special-gurutarangini", 2020, null, "special-gurutarangini", "Special 2020"],
   ],
+  // credit / credit_names (decision D): a made-up serial author, an unnamed
+  // individual contribution, and two pieces without a byline.
   articles: [
-    [rid(2002, 1), "2002-01", "01_prema", "ప్రేమ కథ", "స్వామి కథ", 3, 4, JSON.stringify([[3, 0], [4, PAGE3.length]]), PAGE3 + PAGE4],
-    [rid(2002, 2), "2002-02", "02_satyam", "సత్యం", null, 5, 5, JSON.stringify([[5, 0]]), "సత్యమే దైవం. Sai said satyam is god."],
-    [rid(2013, 1), "2013-05", "03_dharmam", "ధర్మం", null, 7, 8, JSON.stringify([[7, 0]]), "ధర్మం గురించి. స్వామి మాటలు విందాం."],
-    [rid(2020, 1), "2020-special-gurutarangini", "04_shanti", "శాంతి", null, 2, 2, null, "శాంతి మంత్రం. ప్రేమ ప్రేమ ప్రేమ."],
+    [rid(2002, 1), "2002-01", "01_prema", "ప్రేమ కథ", "స్వామి కథ", 3, 4, JSON.stringify([[3, 0], [4, PAGE3.length]]), PAGE3 + PAGE4, "serial", JSON.stringify(["రచయిత ఒకరు"])],
+    [rid(2002, 2), "2002-02", "02_satyam", "సత్యం", null, 5, 5, JSON.stringify([[5, 0]]), "సత్యమే దైవం. Sai said satyam is god.", "individual", null],
+    [rid(2013, 1), "2013-05", "03_dharmam", "ధర్మం", null, 7, 8, JSON.stringify([[7, 0]]), "ధర్మం గురించి. స్వామి మాటలు విందాం.", null, null],
+    [rid(2020, 1), "2020-special-gurutarangini", "04_shanti", "శాంతి", null, 2, 2, null, "శాంతి మంత్రం. ప్రేమ ప్రేమ ప్రేమ.", null, null],
   ],
   catalog: [
     [rid(2002, 1), "2002-01-cat-0001", "2002-01", rid(2002, 1), "heading", "ప్రేమ కథ", 3, null],
@@ -73,7 +75,7 @@ export async function seedDatabase(db: D1Database = env.DB): Promise<void> {
     batch.push(
       db
         .prepare(
-          "INSERT INTO articles (id, edition_id, article_id, title, series, start_page, end_page, page_starts, body) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          "INSERT INTO articles (id, edition_id, article_id, title, series, start_page, end_page, page_starts, body, credit, credit_names) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(...a),
     );
@@ -99,17 +101,30 @@ export async function seedDatabase(db: D1Database = env.DB): Promise<void> {
 }
 
 /** Adds n articles and n catalogue headings (2002, one edition) that all contain `word`, and re-indexes. */
-export async function seedBulk(word: string, n: number, db: D1Database = env.DB): Promise<void> {
+/**
+ * n articles (and catalogue headings) in 2002-09 that contain `word`.
+ * extraEvery: [extra word, step] also puts the extra word into every
+ * step-th article (rounded), e.g. 40 of 300 with step 7.5.
+ */
+export async function seedBulk(
+  word: string,
+  n: number,
+  opts: { extraEvery?: [string, number] } = {},
+  db: D1Database = env.DB,
+): Promise<void> {
   const batch: D1PreparedStatement[] = [
     db.prepare("INSERT INTO editions (id, year, month, slug, title) VALUES ('2002-09', 2002, 9, '09', 'SSBM Sep 2002')"),
   ];
+  const [extraWord, step] = opts.extraEvery ?? ["", 0];
+  const extra = (i: number): string =>
+    step && Math.floor(i / step) !== Math.floor((i + 1) / step) ? ` ${extraWord} వచ్చింది.` : "";
   for (let i = 0; i < n; i++) {
     batch.push(
       db
         .prepare(
           "INSERT INTO articles (id, edition_id, article_id, title, series, start_page, end_page, page_starts, body) VALUES (?, '2002-09', ?, 'బల్క్', NULL, 1, 1, NULL, ?)",
         )
-        .bind(rid(2002, 100 + i), `2002-09-a${i}`, `${word} ఒకటి రెండు మూడు ${i}.`),
+        .bind(rid(2002, 100 + i), `2002-09-a${i}`, `${word} ఒకటి రెండు మూడు ${i}.${extra(i)}`),
       db
         .prepare(
           "INSERT INTO catalog (id, entry_id, edition_id, article_ref, kind, text, page, series_number) VALUES (?, ?, '2002-09', ?, 'heading', ?, 1, NULL)",

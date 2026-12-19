@@ -1,5 +1,6 @@
 -- Search tables for D1 (public site). Only what /api/search needs: no page
--- layouts, images, author lists, file paths or QA data.
+-- layouts, images, file paths or QA data, and no author names except
+-- serial authors from the allowlist (decision D).
 -- Rendered into 01_tables.sql by scripts/export_d1.py; re-running it
 -- replaces the previous import.
 DROP TABLE IF EXISTS articles_body_fts;
@@ -26,6 +27,9 @@ CREATE TABLE editions (
 
 -- page_starts: JSON [[page, character offset in body], ...] so a hit can
 -- open the reader on the right page.
+-- credit (decision D): 'serial' when a serial author from the allowlist is
+-- credited (credit_names: JSON list of their names), 'individual' for any
+-- other bylined piece (never a name), NULL when no byline was found.
 CREATE TABLE articles (
   id INTEGER PRIMARY KEY,
   edition_id TEXT NOT NULL,
@@ -35,7 +39,9 @@ CREATE TABLE articles (
   start_page INTEGER,
   end_page INTEGER,
   page_starts TEXT,
-  body TEXT NOT NULL
+  body TEXT NOT NULL,
+  credit TEXT,
+  credit_names TEXT
 );
 
 -- kind: heading | author | series. article_ref points at articles.id.

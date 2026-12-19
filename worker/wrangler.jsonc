@@ -48,10 +48,19 @@
 
   // Workers Rate Limiting binding. Counters are per Cloudflare location and
   // approximate; the Worker fails open if a binding is missing or errors.
+  // Limits come from the free-plan budget (README, "Free plan limits"):
+  // RL_SEARCH is per reader (IP, IPv6 /64) in units of at most about 83 D1
+  // rows; RL_SEARCH_ALL is one shared key for every reader, checked only
+  // when a search misses the cache. A binding admits the call that crosses
+  // its limit, and one search costs up to 13 units, so a period admits up to
+  // (limit - 1 + 13) units: per location all readers together read at most
+  // (24 + 13) x 83 x 1,440 = about 4.42M D1 rows a day (of 5M), one reader
+  // at most (9 + 13) x 83 x 1,440 = about 2.63M.
   "ratelimits": [
-    { "name": "RL_PDF", "namespace_id": "1001", "simple": { "limit": 300, "period": 60 } },
-    { "name": "RL_SEARCH", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
-    { "name": "RL_SUGGEST", "namespace_id": "1003", "simple": { "limit": 120, "period": 60 } }
+    { "name": "RL_PDF", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_SEARCH", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_SUGGEST", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_SEARCH_ALL", "namespace_id": "1004", "simple": { "limit": 25, "period": 60 } }
   ],
 
   "vars": {
@@ -59,9 +68,10 @@
     // allowed to frame the site and to link to edition PDFs. Same-origin is
     // always allowed.
     "ALLOWED_ORIGINS": "",
-    // Phonetic suggestions: "off" (default), "local" (built-in word list only),
-    // or "google" (keystrokes are sent to Google Input Tools). Editor decision.
-    "SUGGEST_MODE": "off",
+    // Phonetic suggestions: "google" (default, editor's decision: the typed
+    // letters are sent from the Worker to Google Input Tools, with the local
+    // word list as fallback), "local" (local word list only) or "off".
+    "SUGGEST_MODE": "google",
     // Serve PDFs to requests that carry no Referer/Origin (typed URLs, links
     // opened from apps, download managers). Foreign referers are never served.
     "PDF_ALLOW_DIRECT": "true",

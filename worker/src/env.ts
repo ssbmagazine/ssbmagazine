@@ -8,6 +8,8 @@ export interface Env {
   RL_PDF?: RateLimit;
   RL_SEARCH?: RateLimit;
   RL_SUGGEST?: RateLimit;
+  /** One key for all readers: caps D1 reads per location (search.ts, SEARCH_ALL_KEY). */
+  RL_SEARCH_ALL?: RateLimit;
   ALLOWED_ORIGINS?: string;
   SUGGEST_MODE?: string;
   PDF_ALLOW_DIRECT?: string;
@@ -39,9 +41,13 @@ function seconds(value: string | undefined, fallback: number): number {
   return Number.isInteger(n) && n >= 0 && n <= 31_536_000 ? n : fallback;
 }
 
-/** Reads vars with safe defaults: anything unrecognised falls back to the strict setting. */
+/**
+ * Reads vars with safe defaults: anything unrecognised falls back to the
+ * strict setting. SUGGEST_MODE defaults to "google" (editor's decision); a
+ * value that is set but not recognised turns suggestions off.
+ */
 export function readConfig(env: Env): Config {
-  const mode = (env.SUGGEST_MODE ?? "off").trim().toLowerCase();
+  const mode = (env.SUGGEST_MODE ?? "").trim().toLowerCase() || "google";
   return {
     allowedOrigins: parseOriginList(env.ALLOWED_ORIGINS),
     suggestMode: mode === "local" || mode === "google" ? mode : "off",

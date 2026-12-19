@@ -17,14 +17,18 @@
  *   so operators (AND/OR/NOT/NEAR, column filters, ^, parentheses) are
  *   literal text and malformed input cannot reach the LIKE fallback path.
  *   A trailing * on a word still asks for a prefix match in unicode61 modes.
- * - No author names are returned, and the exact full-text index has no
- *   authors column (see scripts/export_d1.py: children's bylines).
+ * - Authors (decision D): a hit names only serial authors from the
+ *   export's allowlist (credit {kind: "serial", authors}); any other
+ *   bylined piece is {kind: "individual"}, with no name. The exact
+ *   full-text index has no authors column (scripts/export_d1.py).
  * - Results are paginated (limit + page, at most LIMITS.maxWindow deep) and
  *   carry the page to open.
  * - Substring search with a word under 3 letters: Python finds nothing (the
  *   trigram index cannot match it). Here short words next to longer ones
- *   are checked as plain substrings, and a query of only short words is
- *   answered from the word index as word beginnings (notice "short_terms").
+ *   are checked as plain substrings in every match of the longer words when
+ *   there are at most SHORT_TERM_CANDIDATES of them (in the scope).
+ *   Otherwise, and for a query of only short words, the search is answered
+ *   from the word index as word beginnings (notice "short_terms").
  * - Without the trigram index (a D1 without the tokenizer, or during a
  *   re-import) substring search falls back to word beginnings in the word
  *   index (notice "substring_unavailable"), not to a table scan.
@@ -35,7 +39,10 @@
  * year-major (export_d1.py) so a year or decade scope is a rowid range that
  * FTS5 applies inside the index.
  * What is left grows with how deep a page is (skipped rows are read too),
- * so paging is capped and costs rate-limit units in proportion.
+ * so paging is capped and costs rate-limit units in proportion. A short
+ * word checked in the article text reads the article of every candidate,
+ * so that is done only for a bounded number of candidates, which cost
+ * extra units.
  */
 import type { Config, Env } from "./env.ts";
 import { clientKey, errorClass, json, jsonError, methodNotAllowed, tooManyRequests, withinLimit } from "./http.ts";
@@ -82,12 +89,34 @@ const RL_PERIOD_SECONDS = 60;
  * limit), at least one. A search reads at most about 4 D1 rows per result
  * up to its page (catalogue: index, entry, edition, article; full text: 3;
  * measured on the full archive: 83 rows for page 1 of 20, 803 for the
- * deepest page), so a unit is at most about 83 rows. With 30 units a minute
- * per client IP (the binding lets the call that crosses the limit through),
- * one client searching non-stop reads at most about 3,200 rows a minute,
- * about 4.6 million a day: under the free plan's 5 million.
+ * deepest page), so a unit is at most about 80 rows.
  */
 const RL_RESULTS_PER_UNIT = 20;
+/**
+ * The shared key of RL_SEARCH_ALL: every search that misses the cache spends
+ * its units here too, whoever sends it, so two readers' keys (or an IPv6 /48
+ * of them) cannot spend more than this cap of D1 reads together. The binding
+ * still admits the call that crosses its limit (it checks the counter before
+ * adding `delta`), so the most it admits in a period is (limit − 1 +
+ * MAX_SEARCH_COST) units: wrangler.jsonc sizes RL_SEARCH_ALL from that
+ * (README, "Free plan limits budget").
+ */
+export const SEARCH_ALL_KEY = "search:all";
+/**
+ * Short words next to longer ones (substring search) are checked in the
+ * article text of every match of the longer words when there are at most
+ * this many matches (in the scope); with more, the search is answered as
+ * word beginnings. Each candidate reads at most 3 rows (counted, then the
+ * index row and the article for the check), so 25 candidates are one more
+ * unit (about 75 rows).
+ */
+export const SHORT_TERM_CANDIDATES = 75;
+const RL_CANDIDATES_PER_UNIT = 25;
+/** The most units one search costs: the deepest page and the short-word candidates (13). */
+export const MAX_SEARCH_COST =
+  Math.ceil(LIMITS.maxWindow / RL_RESULTS_PER_UNIT) + Math.ceil(SHORT_TERM_CANDIDATES / RL_CANDIDATES_PER_UNIT);
+/** D1 rows one unit reads at most (measured worst case: catalogue page 1, 83 rows). */
+export const ROWS_PER_UNIT = 83;
 /** After the trigram table is found missing, use the fallback for this long, then look again. */
 export const TRIGRAM_RETRY_MS = 60_000;
 /** Highlight markers: control characters never present in exported text. */
@@ -198,9 +227,22 @@ export function parseSearchParams(url: URL): ParseResult {
   };
 }
 
+/**
+ * How many candidates a substring search may check for short words (words
+ * under 3 letters next to longer ones), or 0 when it checks none.
+ */
+export function shortTermCandidates(params: SearchParams): number {
+  if (params.mode !== "fulltext" || params.exact) return 0;
+  const short = params.terms.filter(isShortTerm).length;
+  if (short === 0 || short === params.terms.length) return 0;
+  return SHORT_TERM_CANDIDATES;
+}
+
 /** Rate-limit units this search costs (the Workers Rate Limiting binding's `delta`). */
 export function searchCost(params: SearchParams): number {
-  return Math.max(1, Math.ceil((params.page * params.limit) / RL_RESULTS_PER_UNIT));
+  const results = Math.ceil((params.page * params.limit) / RL_RESULTS_PER_UNIT);
+  const candidates = Math.ceil(shortTermCandidates(params) / RL_CANDIDATES_PER_UNIT);
+  return Math.max(1, results + candidates);
 }
 
 /** An FTS5 string literal: the text is data, never query syntax. */
@@ -331,6 +373,9 @@ export interface EditionRef {
   title: string;
 }
 
+/** Who wrote a piece: serial authors by name, anyone else never named. */
+export type Credit = { kind: "serial"; authors: string[] } | { kind: "individual" } | null;
+
 export interface SearchHit {
   kind: CatalogKind | "article";
   edition: EditionRef;
@@ -343,6 +388,8 @@ export interface SearchHit {
   text?: string;
   series?: string | null;
   seriesNumber?: number | null;
+  /** Credit of the article (null: no byline found, or no article). */
+  credit: Credit;
   snippet: SnippetPart[];
 }
 
@@ -350,6 +397,23 @@ type Row = Record<string, unknown>;
 
 const str = (v: unknown): string => (typeof v === "string" ? v : v == null ? "" : String(v));
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+/** Reads articles.credit / credit_names; a list that cannot be read is never shown. */
+export function creditOf(row: Row): Credit {
+  if (row.credit === "serial") {
+    try {
+      const names = JSON.parse(str(row.credit_names)) as unknown;
+      if (Array.isArray(names)) {
+        const authors = names.filter((n): n is string => typeof n === "string" && n.trim() !== "");
+        if (authors.length) return { kind: "serial", authors };
+      }
+    } catch {
+      /* fall through */
+    }
+    return { kind: "individual" };
+  }
+  return row.credit === "individual" ? { kind: "individual" } : null;
+}
 
 function edition(row: Row): EditionRef {
   return {
@@ -369,17 +433,20 @@ function edition(row: Row): EditionRef {
  * SQLite filter them; measured: 60 rows read instead of 0).
  */
 function scopeFilter(params: SearchParams, rowid: string, sql: string[], binds: unknown[]): void {
+  rowidRange(params, rowid, sql, binds);
+  yearFilter(params, sql, binds);
+}
+
+function rowidRange(params: SearchParams, rowid: string, sql: string[], binds: unknown[]): void {
   if (params.yearFrom === null || params.yearTo === null) return;
-  sql.push(
-    `AND ${rowid} >= CAST(? AS INTEGER) AND ${rowid} <= CAST(? AS INTEGER)`,
-    "AND e.year >= ? AND e.year <= ?",
-  );
-  binds.push(
-    params.yearFrom * YEAR_ID_STRIDE,
-    (params.yearTo + 1) * YEAR_ID_STRIDE - 1,
-    params.yearFrom,
-    params.yearTo,
-  );
+  sql.push(`AND ${rowid} >= CAST(? AS INTEGER) AND ${rowid} <= CAST(? AS INTEGER)`);
+  binds.push(params.yearFrom * YEAR_ID_STRIDE, (params.yearTo + 1) * YEAR_ID_STRIDE - 1);
+}
+
+function yearFilter(params: SearchParams, sql: string[], binds: unknown[]): void {
+  if (params.yearFrom === null || params.yearTo === null) return;
+  sql.push("AND e.year >= ? AND e.year <= ?");
+  binds.push(params.yearFrom, params.yearTo);
 }
 
 interface QueryOutcome {
@@ -405,7 +472,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
     `SELECT c.entry_id, c.kind, c.text, c.page, c.series_number,
             highlight(${table}, 0, ?, ?) AS marked,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug,
-            a.article_id, a.title AS article_title
+            a.article_id, a.title AS article_title, a.credit, a.credit_names
        FROM ${table}
       CROSS JOIN catalog c ON c.id = ${table}.rowid
       CROSS JOIN editions e ON e.id = c.edition_id
@@ -424,6 +491,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
       page: num(row.page),
       text: str(row.text),
       seriesNumber: num(row.series_number),
+      credit: row.article_id ? creditOf(row) : null,
       snippet: snippetParts(str(row.marked)),
     }),
   );
@@ -443,11 +511,13 @@ function articleHit(row: Row, marked: string, offset: number, extraMarks: Term[]
     page: pageForOffset(row.page_starts == null ? null : str(row.page_starts), offset, startPage),
     pages: [startPage, num(row.end_page)],
     series: row.series == null ? null : str(row.series),
+    credit: creditOf(row),
     snippet: extraMarks.length ? markParts(parts, extraMarks) : parts,
   };
 }
 
 const ARTICLE_COLUMNS = `a.article_id, a.title AS article_title, a.series, a.start_page, a.end_page, a.page_starts,
+            a.credit, a.credit_names,
             instr(lower(a.body), ?) AS pos,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug`;
 
@@ -461,29 +531,114 @@ export interface FulltextPlan {
   match: string;
   /** Words that must also occur in the body (substring), checked with instr(). */
   alsoContains: Term[];
+  /** How many of the best matches are checked for alsoContains (0: none). */
+  candidates: number;
+}
+
+type Plan = FulltextPlan & { notice: string | null };
+
+/** Every word as a word beginning, in the word index. */
+function prefixPlan(params: SearchParams, notice: string): Plan {
+  return { table: "articles_fts", column: 2, tokens: 20, alsoContains: [], candidates: 0, match: prefixMatch(params.terms), notice };
 }
 
 /**
  * exact → whole words; otherwise substrings with the trigram index, short
- * words checked with instr(); only short words, or no trigram index → word
- * beginnings in the word index (with the notice to show).
+ * words next to longer ones checked with instr() (searchShortTerms); only
+ * short words, or no trigram index → word beginnings in the word index
+ * (with the notice to show).
  */
-export function planFulltext(params: SearchParams, trigram = true): FulltextPlan & { notice: string | null } {
-  const words = { table: "articles_fts" as const, column: 2, tokens: 20, alsoContains: [] as Term[] };
-  if (params.exact) return { ...words, match: wordMatch(params.terms), notice: null };
+export function planFulltext(params: SearchParams, trigram = true): Plan {
+  if (params.exact) {
+    return { table: "articles_fts", column: 2, tokens: 20, alsoContains: [], candidates: 0, match: wordMatch(params.terms), notice: null };
+  }
   const long = params.terms.filter((t) => !isShortTerm(t));
   const short = params.terms.filter(isShortTerm);
-  if (long.length === 0) return { ...words, match: prefixMatch(params.terms), notice: "short_terms" };
-  if (!trigram) return { ...words, match: prefixMatch(params.terms), notice: "substring_unavailable" };
+  if (long.length === 0) return prefixPlan(params, "short_terms");
+  if (!trigram) return prefixPlan(params, "substring_unavailable");
   const match = trigramMatch(long);
-  return { table: "articles_body_fts", column: 0, tokens: 64, match, alsoContains: short, notice: null };
+  const candidates = short.length ? shortTermCandidates(params) : 0;
+  return { table: "articles_body_fts", column: 0, tokens: 64, match, alsoContains: short, candidates, notice: null };
+}
+
+function articleHits(rows: Row[], plan: FulltextPlan): SearchHit[] {
+  return rows.map((row) => {
+    const marked = str(row.marked);
+    return articleHit(row, marked, matchOffset(marked, num(row.spos), num(row.pos)), plan.alsoContains);
+  });
+}
+
+/**
+ * Short words next to longer ones. First the matches of the longer words
+ * in the scope's rowid range are counted, up to plan.candidates + 1. When
+ * there are at most plan.candidates, every one is checked for the short
+ * words in the article text, and only the rows of the page asked for are
+ * then looked up again in the index for their snippet (rowid = hit.id): the
+ * list is complete, and the rows read stay below 3 × candidates + 3 per
+ * result however rare the short word is (D1 bills rows read). When there
+ * are more, checking all would read rows without bound and checking only
+ * the best few would leave out most results (the best-ranked matches are
+ * short texts), so `wordBeginnings` asks the caller to answer from the word
+ * index instead.
+ */
+async function searchShortTerms(
+  db: D1Database,
+  params: SearchParams,
+  plan: FulltextPlan,
+): Promise<QueryOutcome & { hits: SearchHit[]; wordBeginnings: boolean }> {
+  const fts = "articles_body_fts";
+  const countBinds: unknown[] = [plan.match];
+  const count = [`SELECT count(*) AS n FROM (SELECT 1 FROM ${fts} WHERE ${fts} MATCH ?`];
+  rowidRange(params, "rowid", count, countBinds);
+  count.push("LIMIT ?)");
+  countBinds.push(plan.candidates + 1);
+  const counted = await run(db, count.join("\n"), countBinds);
+  const matches = num(counted.rows[0]?.n) ?? 0;
+  if (matches === 0 || matches > plan.candidates) {
+    return { rows: [], rowsRead: counted.rowsRead, hits: [], wordBeginnings: matches > 0 };
+  }
+  const binds: unknown[] = [plan.match];
+  const sql = [`WITH top AS (SELECT rowid AS id, rank AS r FROM ${fts} WHERE ${fts} MATCH ?`];
+  rowidRange(params, "rowid", sql, binds);
+  sql.push(
+    `ORDER BY rank LIMIT ?),
+     hit AS (SELECT top.id, top.r FROM top CROSS JOIN articles f ON f.id = top.id WHERE 1`,
+  );
+  binds.push(plan.candidates);
+  for (const term of plan.alsoContains) {
+    sql.push("AND instr(lower(f.body), ?) > 0");
+    binds.push(asciiLower(term.text));
+  }
+  sql.push(
+    `ORDER BY top.r LIMIT ? OFFSET ?)
+     SELECT snippet(${fts}, 0, ?, ?, ?, ${plan.tokens}) AS marked,
+            instr(a.body, snippet(${fts}, 0, '', '', '', ${plan.tokens})) AS spos,
+            ${ARTICLE_COLUMNS}
+       FROM hit
+      CROSS JOIN ${fts} ON ${fts}.rowid = hit.id
+      CROSS JOIN articles a ON a.id = hit.id
+      CROSS JOIN editions e ON e.id = a.edition_id
+      WHERE ${fts} MATCH ?`,
+  );
+  binds.push(params.limit + 1, (params.page - 1) * params.limit);
+  binds.push(HL_OPEN, HL_CLOSE, ELLIPSIS, asciiLower(params.terms[0].text), plan.match);
+  yearFilter(params, sql, binds);
+  sql.push("ORDER BY hit.r");
+  const outcome = await run(db, sql.join("\n"), binds);
+  return {
+    rows: outcome.rows,
+    rowsRead: counted.rowsRead + outcome.rowsRead,
+    hits: articleHits(outcome.rows, plan),
+    wordBeginnings: false,
+  };
 }
 
 export async function searchFulltextFts(
   db: D1Database,
   params: SearchParams,
   plan: FulltextPlan = planFulltext(params),
-): Promise<QueryOutcome & { hits: SearchHit[] }> {
+): Promise<QueryOutcome & { hits: SearchHit[]; wordBeginnings: boolean }> {
+  if (plan.alsoContains.length && plan.table === "articles_body_fts") return searchShortTerms(db, params, plan);
   const { table, column, tokens } = plan;
   const binds: unknown[] = [HL_OPEN, HL_CLOSE, ELLIPSIS, asciiLower(params.terms[0].text), plan.match];
   const sql = [
@@ -495,19 +650,11 @@ export async function searchFulltextFts(
       CROSS JOIN editions e ON e.id = a.edition_id
       WHERE ${table} MATCH ?`,
   ];
-  for (const term of plan.alsoContains) {
-    sql.push("AND instr(lower(a.body), ?) > 0");
-    binds.push(asciiLower(term.text));
-  }
   scopeFilter(params, `${table}.rowid`, sql, binds);
   sql.push("ORDER BY rank");
   window(params, sql, binds);
   const outcome = await run(db, sql.join("\n"), binds);
-  const hits = outcome.rows.map((row) => {
-    const marked = str(row.marked);
-    return articleHit(row, marked, matchOffset(marked, num(row.spos), num(row.pos)), plan.alsoContains);
-  });
-  return { ...outcome, hits };
+  return { ...outcome, hits: articleHits(outcome.rows, plan), wordBeginnings: false };
 }
 
 /**
@@ -541,9 +688,15 @@ export type Engine = "fts5" | "fts5-trigram";
 
 type SearchOutcome = QueryOutcome & { hits: SearchHit[]; engine: Engine; notices: string[] };
 
-async function runPlan(db: D1Database, params: SearchParams, plan: ReturnType<typeof planFulltext>): Promise<SearchOutcome> {
+async function runPlan(db: D1Database, params: SearchParams, plan: Plan): Promise<SearchOutcome> {
   const engine: Engine = plan.table === "articles_body_fts" ? "fts5-trigram" : "fts5";
-  return { ...(await searchFulltextFts(db, params, plan)), engine, notices: plan.notice ? [plan.notice] : [] };
+  const { wordBeginnings, ...outcome } = await searchFulltextFts(db, params, plan);
+  if (wordBeginnings) {
+    // Too many matches of the longer words to check for the short ones.
+    const words = await runPlan(db, params, prefixPlan(params, "short_terms"));
+    return { ...words, rowsRead: outcome.rowsRead + words.rowsRead };
+  }
+  return { ...outcome, engine, notices: plan.notice ? [plan.notice] : [] };
 }
 
 async function runSearch(db: D1Database, params: SearchParams): Promise<SearchOutcome> {
@@ -594,6 +747,10 @@ export async function handleSearch(
   if (useCache) {
     const cached = await caches.default.match(cacheKey);
     if (cached) return cached;
+  }
+  // Only a search that reads D1 spends the shared budget.
+  if (!(await withinLimit(env.RL_SEARCH_ALL, SEARCH_ALL_KEY, searchCost(params)))) {
+    return tooManyRequests(RL_PERIOD_SECONDS);
   }
 
   let outcome: SearchOutcome;

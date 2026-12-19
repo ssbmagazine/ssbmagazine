@@ -1,16 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { parsePdfKey } from "../src/pdf.ts";
 import { etagMatches, ifRangeAllows, parseRange } from "../src/range.ts";
-import { errorClass } from "../src/http.ts";
+import { clientKey, errorClass, ipPrefix } from "../src/http.ts";
 import {
   catalogMatch,
+  creditOf,
   ftsString,
   matchOffset,
   pageForOffset,
   parseScope,
   parseSearchParams,
   planFulltext,
+  SHORT_TERM_CANDIDATES,
   searchCost,
+  shortTermCandidates,
   prefixMatch,
   snippetParts,
   tokenize,
@@ -18,6 +21,7 @@ import {
   wordMatch,
 } from "../src/search.ts";
 import { classifyRequestSource, parseOriginList, spaContentSecurityPolicy } from "../src/security.ts";
+import { LOCAL_WORDS, localCandidates, phoneticKey } from "../src/suggest.ts";
 
 describe("parseRange", () => {
   const size = 1000;
@@ -244,6 +248,17 @@ describe("search cost and paging limits", () => {
     expect(searchCost(parse("q=a&limit=50"))).toBe(3);
     expect(searchCost(parse("q=a&limit=50&page=4"))).toBe(10);
   });
+  it("charges the candidates checked for short words next to longer ones", () => {
+    // Up to 75 candidates are 3 more units, on any page.
+    expect(searchCost(parse("q=ప్రేమ+కథ&mode=fulltext"))).toBe(4);
+    expect(searchCost(parse("q=ప్రేమ+కథ&mode=fulltext&limit=50&page=4"))).toBe(10 + 3);
+    expect(searchCost(parse("q=ప్రేమ+కథ&mode=fulltext&exact=1"))).toBe(1);
+    expect(searchCost(parse("q=ప్రేమ+కథ"))).toBe(1);
+    expect(searchCost(parse("q=కథ+ఆట&mode=fulltext"))).toBe(1);
+    expect(shortTermCandidates(parse("q=ప్రేమ+కథ&mode=fulltext&limit=50&page=4"))).toBe(SHORT_TERM_CANDIDATES);
+    expect(shortTermCandidates(parse("q=కథ+ఆట&mode=fulltext"))).toBe(0);
+    expect(planFulltext(parse("q=ప్రేమ+కథ&mode=fulltext")).candidates).toBe(SHORT_TERM_CANDIDATES);
+  });
   it("plans substring searches around words too short for trigrams", () => {
     expect(planFulltext(parse("q=ప్రేమ+కథ&mode=fulltext"))).toMatchObject({
       table: "articles_body_fts",
@@ -266,6 +281,17 @@ describe("search cost and paging limits", () => {
   });
 });
 
+describe("credits (decision D)", () => {
+  it("shows serial authors by name and never a name it cannot read", () => {
+    expect(creditOf({ credit: "serial", credit_names: '["రచయిత ఒకరు"]' })).toEqual({ kind: "serial", authors: ["రచయిత ఒకరు"] });
+    expect(creditOf({ credit: "serial", credit_names: "not json" })).toEqual({ kind: "individual" });
+    expect(creditOf({ credit: "serial", credit_names: "[]" })).toEqual({ kind: "individual" });
+    expect(creditOf({ credit: "individual", credit_names: '["x"]' })).toEqual({ kind: "individual" });
+    expect(creditOf({ credit: null })).toBeNull();
+    expect(creditOf({})).toBeNull();
+  });
+});
+
 describe("match offsets", () => {
   it("uses the first highlight inside the snippet", () => {
     // snippet text starts at body offset 10 (instr 11); FTS5 added a leading ellipsis
@@ -277,6 +303,35 @@ describe("match offsets", () => {
   });
 });
 
+describe("local phonetic word list", () => {
+  it("folds spelling variants to one key", () => {
+    for (const typed of ["swami", "swamy", "svaami", "swamee", "SWAMI"]) expect(phoneticKey(typed)).toBe("svami");
+    expect(phoneticKey("shanthi")).toBe(phoneticKey("shanti"));
+    expect(phoneticKey("sathyam")).toBe(phoneticKey("satyam"));
+    expect(phoneticKey("sai")).toBe(phoneticKey("saayi"));
+    expect(phoneticKey("raamaayanam")).toBe(phoneticKey("ramayanam"));
+    expect(phoneticKey("123")).toBe("");
+  });
+
+  it("finds exact words first, then completions", () => {
+    expect(localCandidates("swamy", 5)[0]).toBe("స్వామి");
+    expect(localCandidates("raamaayanam", 5)).toEqual(["రామాయణం"]);
+    const completions = localCandidates("bomm", 5);
+    expect(completions.slice(0, 2)).toEqual(["బొమ్మ", "బొమ్మల"]);
+    expect(localCandidates("s", 3)).toHaveLength(3);
+    expect(localCandidates("vkvk", 5)).toEqual([]);
+    expect(localCandidates("", 5)).toEqual([]);
+  });
+
+  it("holds only Telugu words with Latin keys", () => {
+    expect(LOCAL_WORDS.length).toBeGreaterThan(20);
+    for (const w of LOCAL_WORDS) {
+      expect(w.key).toMatch(/^[a-z]+$/);
+      expect(w.te).toMatch(/^[\u0C00-\u0C7F\u200C\u200D ]+$/);
+    }
+  });
+});
+
 describe("error classes for logs", () => {
   it("never returns the message", () => {
     expect(errorClass(new Error('D1_ERROR: fts5: syntax error near "secret words"'))).toBe("query");
@@ -284,5 +339,32 @@ describe("error classes for logs", () => {
     expect(errorClass(new Error("D1 limit exceeded"))).toBe("limit");
     expect(errorClass(new TypeError("secret words"))).toBe("TypeError");
     expect(errorClass("secret words")).toBe("unknown");
+  });
+});
+
+describe("clientKey", () => {
+  // Documentation address ranges (RFC 5737, RFC 3849).
+  it.each([
+    ["203.0.113.7", "203.0.113.7"],
+    ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2::/64"],
+    ["2001:db8:1:2:aaaa::1", "2001:db8:1:2::/64"],
+    ["2001:0DB8:0001:0002::1", "2001:db8:1:2::/64"],
+    ["2001:db8::1", "2001:db8:0:0::/64"],
+    ["2001:db8:0:1::", "2001:db8:0:1::/64"],
+    ["2001:db8:1::6:7:8:9", "2001:db8:1:0::/64"],
+    ["::ffff:203.0.113.7", "203.0.113.7"],
+    ["fe80::1%eth0", "fe80:0:0:0::/64"],
+    ["not-an-ip", "not-an-ip"],
+  ])("keys %s as %s", (ip, key) => {
+    expect(ipPrefix(ip)).toBe(key);
+  });
+
+  it("gives one key to every address of an IPv6 /64, and a local key without the header", () => {
+    const key = (ip?: string) =>
+      clientKey(new Request("https://example.org/api/search", ip ? { headers: { "CF-Connecting-IP": ip } } : {}));
+    expect(key("2001:db8:1:2::5")).toBe(key("2001:db8:1:2:ffff:ffff:ffff:ffff"));
+    expect(key("2001:db8:1:3::5")).not.toBe(key("2001:db8:1:2::5"));
+    expect(key("203.0.113.7")).not.toBe(key("203.0.113.8"));
+    expect(key()).toBe("local");
   });
 });

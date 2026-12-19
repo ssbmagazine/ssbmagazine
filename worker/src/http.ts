@@ -27,11 +27,38 @@ export function tooManyRequests(periodSeconds: number): Response {
 }
 
 /**
- * Rate-limit key for the caller. Cloudflare sets CF-Connecting-IP at the
- * edge (clients cannot override it there); local dev has no such header.
+ * Rate-limit key for the caller: the IPv4 address, or the /64 network of an
+ * IPv6 address (ipPrefix). One subscriber usually holds a whole IPv6 /64, so
+ * a key on the full address could be dodged by rotating through it.
+ * Cloudflare sets CF-Connecting-IP at the edge (clients cannot override it
+ * there); local dev has no such header.
  */
 export function clientKey(request: Request): string {
-  return request.headers.get("CF-Connecting-IP") ?? "local";
+  const ip = request.headers.get("CF-Connecting-IP");
+  return ip ? ipPrefix(ip) : "local";
+}
+
+/**
+ * An IPv4 address as it is (an IPv4-mapped IPv6 address as its IPv4
+ * address); an IPv6 address as its first four hextets, the /64
+ * ("2001:db8:1:2::/64"). Anything else is returned unchanged.
+ */
+export function ipPrefix(ip: string): string {
+  const addr = ip.trim().toLowerCase().split("%")[0];
+  if (!addr.includes(":")) return addr;
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(addr);
+  if (mapped) return mapped[1];
+  const halves = addr.split("::");
+  if (halves.length > 2) return addr;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  // An embedded IPv4 address at the end takes two hextets.
+  const tailGroups = tail.length + (tail.some((g) => g.includes(".")) ? 1 : 0);
+  const zeros = halves.length === 2 ? 8 - head.length - tailGroups : 0;
+  if (zeros < 0) return addr;
+  const groups = [...head, ...Array<string>(zeros).fill("0"), ...tail].slice(0, 4);
+  if (groups.length < 4 || !groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return addr;
+  return `${groups.map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
 }
 
 /**

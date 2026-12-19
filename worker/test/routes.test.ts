@@ -1,5 +1,14 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { call, callWith, sameOrigin, seedBucket, seedDatabase } from "./helpers.ts";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  GOOGLE_BACKOFF_MS,
+  GOOGLE_TIMEOUT_MS,
+  GOOGLE_USER_AGENT,
+  SUGGEST_CACHE_SECONDS,
+  resetSuggestState,
+} from "../src/suggest.ts";
+import words from "../src/suggest-words.json";
+import { readConfig, type Env } from "../src/env.ts";
+import { ORIGIN, call, callWith, sameOrigin, seedBucket, seedDatabase } from "./helpers.ts";
 
 beforeAll(async () => {
   await seedDatabase();
@@ -84,7 +93,7 @@ describe("same-origin API", () => {
 describe("/api/health", () => {
   it("is cheap by default and checks D1 on ?deep=1", async () => {
     const shallow = (await (await call("/api/health")).json()) as Record<string, unknown>;
-    expect(shallow).toEqual({ ok: true, service: "ssbmagazine", dataVersion: "test", suggest: "off" });
+    expect(shallow).toEqual({ ok: true, service: "ssbmagazine", dataVersion: "test", suggest: "google" });
     const deep = (await (await call("/api/health?deep=1")).json()) as { d1: Record<string, string> };
     // Counts and the data version only; export details (hashes, dates, policies) stay private.
     expect(deep.d1).toEqual({ ok: true, data_version: "test", editions: "4", articles: "4", catalog: "7" });
@@ -98,78 +107,184 @@ describe("/api/health", () => {
 });
 
 describe("/api/suggest", () => {
-  const googleReply = (candidates: unknown[]) =>
-    new Response(JSON.stringify(["SUCCESS", [["swami", candidates, [], {}]]]), {
+  interface SuggestBody {
+    q: string;
+    suggestions: { value: string; label: string; kind: string }[];
+    source: string;
+  }
+  const googleReply = (candidates: unknown[], word = "x") =>
+    new Response(JSON.stringify(["SUCCESS", [[word, candidates, [], {}]]]), {
       headers: { "Content-Type": "application/json" },
     });
+  let fetchSpy: ReturnType<typeof vi.spyOn<typeof globalThis, "fetch">>;
+  let word = 0;
+  /** A fresh made-up word per call, so the edge cache never answers for another test. */
+  const fresh = (stem: string) => `${stem}${"abcdefghij"[word++ % 10]}${"klmnopqrst"[Math.floor(word / 10) % 10]}`;
 
-  it("is off by default and contacts nobody", async () => {
-    const spy = vi.spyOn(globalThis, "fetch");
-    const res = await call("/api/suggest?q=swami", { headers: sameOrigin });
+  beforeEach(() => {
+    resetSuggestState();
+    // Nothing may reach the network: a test that forgets to mock gets an error.
+    fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("network disabled in tests"));
+  });
+
+  it("is on by default (google) and reports it", async () => {
+    const health = (await (await call("/api/health")).json()) as { suggest: string };
+    expect(health.suggest).toBe("google");
+    expect(readConfig({} as Env).suggestMode).toBe("google");
+    expect(readConfig({ SUGGEST_MODE: " " } as Env).suggestMode).toBe("google");
+    fetchSpy.mockResolvedValue(googleReply(["స్వామి"]));
+    const res = await callWith({}, `/api/suggest?q=${fresh("swami")}`, { headers: sameOrigin });
+    expect(res.status).toBe(200);
+    expect(((await res.json()) as SuggestBody).source).toBe("google");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("cannot reach the network from tests (outboundService answers 599)", async () => {
+    vi.restoreAllMocks();
+    const res = await fetch("https://inputtools.google.com/request?text=a");
+    expect(res.status).toBe(599);
+  });
+
+  it("off mode answers 404 and contacts nobody", async () => {
+    const res = await callWith({ SUGGEST_MODE: "off" }, "/api/suggest?q=swami", { headers: sameOrigin });
     expect(res.status).toBe(404);
     expect(((await res.json()) as { error: string }).error).toBe("suggest_disabled");
-    expect(spy).not.toHaveBeenCalled();
+    // An unrecognised value is "off" too.
+    expect((await callWith({ SUGGEST_MODE: "yes" }, "/api/suggest?q=swami", { headers: sameOrigin })).status).toBe(404);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("local mode uses the built-in list only", async () => {
-    const spy = vi.spyOn(globalThis, "fetch");
-    const res = await callWith({ SUGGEST_MODE: "local" }, "/api/suggest?q=swami", { headers: sameOrigin });
+  it("local mode uses the local word list only", async () => {
+    const res = await callWith({ SUGGEST_MODE: "local" }, "/api/suggest?q=swamy", { headers: sameOrigin });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { suggestions: { value: string; kind: string }[]; source: string };
+    const body = (await res.json()) as SuggestBody;
     expect(body.source).toBe("local");
-    expect(body.suggestions).toEqual([
-      { value: "స్వామి", label: "స్వామి", kind: "local" },
-      { value: "swami", label: "swami", kind: "latin" },
-    ]);
-    expect(spy).not.toHaveBeenCalled();
+    expect(body.suggestions[0]).toEqual({ value: "స్వామి", label: "స్వామి", kind: "local" });
+    expect(body.suggestions.at(-1)).toEqual({ value: "swamy", label: "swamy", kind: "latin" });
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("google mode asks Input Tools without the reader's IP or headers, and filters the reply", async () => {
-    const spy = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValue(googleReply(["స్వామి", "స్వామీ", "<script>", "swami", 42]));
-    const res = await callWith({ SUGGEST_MODE: "google" }, "/api/suggest?q=swamiz&num=3", {
-      headers: { ...sameOrigin, "User-Agent": "reader-browser", Cookie: "a=b" },
+  it("asks Input Tools with only the typed letters: no reader headers, a generic User-Agent", async () => {
+    fetchSpy.mockResolvedValue(googleReply(["స్వామి", "స్వామీ", "<script>", "swami", 42]));
+    const q = fresh("swami");
+    const res = await callWith({}, `/api/suggest?q=${q}&num=3`, {
+      headers: { ...sameOrigin, "User-Agent": "reader-browser", Cookie: "a=b", "Accept-Language": "te-IN" },
       ip: "203.0.113.7",
     });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { suggestions: { value: string; kind: string }[]; source: string };
+    const body = (await res.json()) as SuggestBody;
     expect(body.source).toBe("google");
-    expect(body.suggestions.map((s) => s.value)).toEqual(["స్వామి", "స్వామీ", "swamiz"]);
-    expect(spy).toHaveBeenCalledTimes(1);
-    const [target, init] = spy.mock.calls[0];
+    expect(body.suggestions.map((s) => s.value)).toEqual(["స్వామి", "స్వామీ", q]);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [target, init] = fetchSpy.mock.calls[0];
     const sent = new URL(String(target));
-    expect(sent.origin).toBe("https://inputtools.google.com");
-    expect(sent.searchParams.get("text")).toBe("swamiz");
-    expect(sent.searchParams.get("itc")).toBe("te-t-i0-und");
+    expect(sent.origin + sent.pathname).toBe("https://inputtools.google.com/request");
+    expect(Object.fromEntries(sent.searchParams)).toEqual({
+      text: q,
+      itc: "te-t-i0-und",
+      num: "3",
+      cp: "0",
+      cs: "1",
+      ie: "utf-8",
+      oe: "utf-8",
+    });
     const sentHeaders = new Headers(init?.headers);
-    expect(sentHeaders.get("User-Agent")).toBe("ssbm-search/1.0");
-    expect(sentHeaders.has("Cookie")).toBe(false);
-    expect(sentHeaders.has("CF-Connecting-IP")).toBe(false);
-    expect(sentHeaders.has("X-Forwarded-For")).toBe(false);
+    expect([...sentHeaders.keys()].sort()).toEqual(["accept", "user-agent"]);
+    expect(sentHeaders.get("User-Agent")).toBe(GOOGLE_USER_AGENT);
+    expect(init?.redirect).toBe("manual");
+    expect(init?.signal).toBeInstanceOf(AbortSignal);
   });
 
-  it("falls back to the local list when Google fails", async () => {
-    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("network down"));
-    const res = await callWith({ SUGGEST_MODE: "google" }, "/api/suggest?q=prema", { headers: sameOrigin });
-    const body = (await res.json()) as { suggestions: { value: string; kind: string }[]; source: string };
+  it("caches good answers at the edge for a week, keyed on the lower-cased letters", async () => {
+    fetchSpy.mockResolvedValue(googleReply(["గోవిందం"]));
+    const q = fresh("govindam");
+    const first = await callWith({}, `/api/suggest?q=${q.toUpperCase()}`, { headers: sameOrigin });
+    expect(((await first.json()) as SuggestBody).q).toBe(q);
+    expect(first.headers.get("Cache-Control")).toBe("public, max-age=86400");
+    const second = await callWith({}, `/api/suggest?q=${q}`, { headers: sameOrigin });
+    expect(((await second.json()) as SuggestBody).suggestions[0].value).toBe("గోవిందం");
+    expect(second.headers.get("Cache-Control")).toBe("public, max-age=86400");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const stored = await caches.default.match(`${ORIGIN}/api/suggest?mode=google&w=${words.version}&num=5&q=${q}`);
+    expect(stored?.headers.get("Cache-Control")).toBe(`public, max-age=${SUGGEST_CACHE_SECONDS}`);
+    expect(SUGGEST_CACHE_SECONDS).toBe(7 * 86_400);
+  });
+
+  it.each([
+    ["a network error", () => Promise.reject(new TypeError("fetch failed"))],
+    ["a 503", () => Promise.resolve(new Response("busy", { status: 503 }))],
+    ["a redirect", () => Promise.resolve(new Response(null, { status: 302, headers: { Location: "https://example.com/" } }))],
+    ["an HTML page", () => Promise.resolve(new Response("<html>consent</html>", { status: 200 }))],
+    ["a FAILED reply", () => Promise.resolve(new Response(JSON.stringify(["FAILED_TO_PROCESS", []])))],
+    ["an unexpected shape", () => Promise.resolve(new Response(JSON.stringify(["SUCCESS", [["prema", "not a list"]]])))],
+  ])("falls back to the local list on %s, and does not cache it", async (_, reply) => {
+    fetchSpy.mockImplementation(reply as () => Promise<Response>);
+    const res = await callWith({}, "/api/suggest?q=prema", { headers: sameOrigin });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as SuggestBody;
     expect(body.source).toBe("local-fallback");
     expect(body.suggestions[0]).toEqual({ value: "ప్రేమ", label: "ప్రేమ", kind: "local" });
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
-  it("echoes and caches the lower-cased query", async () => {
+  it(`gives up on a slow answer after ${GOOGLE_TIMEOUT_MS} ms`, async () => {
+    fetchSpy.mockImplementation(
+      (_input, init) =>
+        new Promise((_resolve, reject) => {
+          const signal = init?.signal as AbortSignal;
+          signal.addEventListener("abort", () => reject(signal.reason));
+        }),
+    );
+    const started = Date.now();
+    const res = await callWith({}, "/api/suggest?q=prema", { headers: sameOrigin });
+    const elapsed = Date.now() - started;
+    expect(((await res.json()) as SuggestBody).source).toBe("local-fallback");
+    expect(elapsed).toBeGreaterThanOrEqual(GOOGLE_TIMEOUT_MS - 100);
+    expect(elapsed).toBeLessThan(GOOGLE_TIMEOUT_MS + 1500);
+  });
+
+  it("leaves Google alone for a while after a failure", async () => {
+    let now = 5_000_000;
+    resetSuggestState(() => now);
+    fetchSpy.mockRejectedValueOnce(new TypeError("fetch failed"));
+    expect(((await (await callWith({}, "/api/suggest?q=prema", { headers: sameOrigin })).json()) as SuggestBody).source).toBe(
+      "local-fallback",
+    );
+    now += 1_000;
+    const during = (await (await callWith({}, "/api/suggest?q=sathyam", { headers: sameOrigin })).json()) as SuggestBody;
+    expect(during.source).toBe("local-fallback");
+    expect(during.suggestions[0].value).toBe("సత్యం");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    now += GOOGLE_BACKOFF_MS;
+    fetchSpy.mockResolvedValue(googleReply(["సత్యం"]));
+    const q = fresh("sathyam");
+    expect(((await (await callWith({}, `/api/suggest?q=${q}`, { headers: sameOrigin })).json()) as SuggestBody).source).toBe("google");
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("fills in from the local list when Google has no candidates", async () => {
+    fetchSpy.mockResolvedValue(googleReply([]));
+    const res = await callWith({}, "/api/suggest?q=ramayanam", { headers: sameOrigin });
+    const body = (await res.json()) as SuggestBody;
+    expect(body.source).toBe("google");
+    expect(body.suggestions[0]).toEqual({ value: "రామాయణం", label: "రామాయణం", kind: "local" });
+  });
+
+  it("echoes the lower-cased query", async () => {
     const res = await callWith({ SUGGEST_MODE: "local" }, "/api/suggest?q=SwAmI", { headers: sameOrigin });
-    const body = (await res.json()) as { q: string; suggestions: { value: string; kind: string }[] };
+    const body = (await res.json()) as SuggestBody;
     expect(body.q).toBe("swami");
     expect(body.suggestions.at(-1)).toEqual({ value: "swami", label: "swami", kind: "latin" });
   });
 
-  it("validates input strictly", async () => {
-    for (const q of ["", "స్వామి", "a b", "x".repeat(33), "a1", "<script>"]) {
-      const res = await callWith({ SUGGEST_MODE: "local" }, `/api/suggest?q=${encodeURIComponent(q)}`, { headers: sameOrigin });
+  it("validates input strictly: 1 to 40 Latin letters", async () => {
+    for (const q of ["", "స్వామి", "a b", "x".repeat(41), "a1", "<script>", "é"]) {
+      const res = await callWith({}, `/api/suggest?q=${encodeURIComponent(q)}`, { headers: sameOrigin });
       expect(res.status, q).toBe(400);
     }
+    fetchSpy.mockResolvedValue(googleReply([]));
+    expect((await callWith({}, `/api/suggest?q=${"x".repeat(40)}`, { headers: sameOrigin })).status).toBe(200);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
   it("rate-limits per IP (test limit: 3 per minute)", async () => {

@@ -8,10 +8,12 @@
     "build:site": "node scripts/build-site.mjs",
     "dev": "wrangler dev",
     "test": "vitest run",
+    "test:py": "python3 -B -m unittest discover -s scripts/tests",
     "typecheck": "tsc --noEmit",
     "d1:export": "python3 scripts/export_d1.py ../../ssbm-extraction-index-search/ssbm_archive.db",
     "d1:load:local": "node scripts/load-d1.mjs",
     "r2:seed:local": "node scripts/seed-local-r2.mjs",
+    "suggest:words": "python3 scripts/suggest_words.py",
     "parity": "python3 scripts/parity.py ../../ssbm-extraction-index-search/ssbm_archive.db"
   },
   "devDependencies": {
