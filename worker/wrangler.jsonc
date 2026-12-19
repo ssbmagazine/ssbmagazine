@@ -42,7 +42,7 @@
       "binding": "DB",
       "database_name": "ssbmagazine-search",
       // Placeholder: local dev and tests accept any value.
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "9ad9f82d-f2b3-47c6-ada7-087824904f3c"
     }
   ],
 
