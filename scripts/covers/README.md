@@ -38,16 +38,29 @@ Source files (archive data, edition PDFs) are only read, never written.
 | --- | --- |
 | `page1` | the edition PDF opens with its own cover; cropped to the artwork, without the white page margin |
 | `original` | a separate genuine cover of the same month exists (see `sources.json`) |
-| `adapted` | no cover of its own survives: the cover from the same design cycle and the nearest month is used, and its month line is re-set |
+| `adapted` | no cover of its own survives: a cover chosen in the order below is used, and its month line is re-set. Thumbnail only: adapted covers are never put into the edition PDFs |
 
 A design cycle runs from November to the next October: covers changed for the
-birthday edition in November. Ties go to the same calendar year, then to the
-better source (vector PDF before scan before photo). If a cycle has no usable
-cover, the nearest cycle is used, with `confidence: low` (`medium` when the
-same design is attested both before and after the gap). `cycle_sources` in
-`sources.json` overrides that choice where the evidence points elsewhere; the
-reason is copied into the manifest notes. One-off specials (`special_only`)
-and black-plate press copies (`greyscale`) are never borrowed.
+birthday edition in November. For an edition without a genuine colour cover of
+its own, the editor's order is:
+
+1. a cover of the **same design cycle**, nearest month (no `rule` in the
+   manifest).
+   Ties go to the same calendar year, then to the better source (vector PDF
+   before scan before photo);
+2. if the cycle's own cover survives only as a black-plate press copy or a
+   special, the **same design** from the nearest cycle that has it in colour
+   (`rule: attested-design`, `confidence: medium`). Example: cycle 2010 (Nov
+   2010 to Oct 2011) has the Oct 2011 black plate (`2011-10-grey`), which
+   shows the sky design of the 2012 sheets;
+3. otherwise the **latest design from before** the cycle (`rule:
+   earlier-design`, `confidence: low`). A later design is never used: the build
+   stops instead and asks for a source.
+
+`cycle_sources` in `sources.json` overrides that choice where a person decided
+otherwise from the evidence; the reason is copied into the manifest notes.
+One-off specials (`special_only`) and black-plate press copies (`greyscale`)
+are never borrowed as images; they only attest a design.
 
 The new month uses the spelling the edition itself prints on its title line,
 for example ఏప్రియల్, జులై, ఆగష్టు, డిశంబర్ or డిసెంబరు (`config.MONTH_VARIANTS`

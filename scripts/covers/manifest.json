@@ -1,8 +1,8 @@
 {
- "_about": "Provenance of the edition cover thumbnails (public/covers). Internal record: never shown on the site. status: page1 = the edition PDF's own first page is its cover; original = a separate genuine cover of that month; adapted = no cover of its own survives, so the most likely cover (same design cycle, nearest month) was borrowed and its printed month and year re-set. Paths are relative to the handoff package root. Rebuild with scripts/covers/build.py.",
+ "_about": "Provenance of the edition cover thumbnails (public/covers). Internal record: never shown on the site. status: page1 = the edition PDF's own first page is its cover; original = a separate genuine cover of that month; adapted = no cover of its own survives, so the most likely cover was borrowed and its printed month and year re-set: same design cycle (nearest month); else the design a genuine press copy or special of that cycle shows; else the latest design from before the cycle, never a later one (rule: same-cycle / attested-design / earlier-design). Paths are relative to the handoff package root. Rebuild with scripts/covers/build.py.",
  "counts": {
-  "original": 34,
-  "adapted": 87,
+  "original": 35,
+  "adapted": 95,
   "page1": 35
  },
  "anchors": {
@@ -1019,9 +1019,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2003-12",
@@ -1070,9 +1071,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-01",
@@ -1121,9 +1123,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-02",
@@ -1172,9 +1175,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-03",
@@ -1223,9 +1227,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-04",
@@ -1274,9 +1279,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-05",
@@ -1325,9 +1331,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-06",
@@ -1376,9 +1383,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-07",
@@ -1427,9 +1435,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-08",
@@ -1478,9 +1487,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-09",
@@ -1529,9 +1539,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-10",
@@ -1580,9 +1591,10 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); the latest design before it is used (cycle 2002)",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-11",
@@ -1631,10 +1643,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2004-12",
@@ -1683,10 +1696,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-01",
@@ -1735,10 +1749,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-02",
@@ -1787,10 +1802,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-03",
@@ -1839,10 +1855,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-04",
@@ -1891,10 +1908,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-05",
@@ -1943,10 +1961,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-06",
@@ -1995,10 +2014,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-07",
@@ -2047,10 +2067,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-08",
@@ -2099,10 +2120,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-09",
@@ -2151,10 +2173,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-10",
@@ -2203,10 +2226,11 @@
    },
    "confidence": "low",
    "notes": [
-    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); the latest design before it is used (cycle 2002)",
     "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
     "other printed details (price, volume) are as on the 2002 source"
-   ]
+   ],
+   "rule": "earlier-design"
   },
   {
    "id": "2005-11",
@@ -3349,6 +3373,322 @@
    "notes": []
   },
   {
+   "id": "2008-01",
+   "thumbnail": "covers/2008/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2008-02",
+   "thumbnail": "covers/2008/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "ఫిబ్రవరి 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.62,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2008-03",
+   "thumbnail": "covers/2008/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "మార్చి 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.62,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2008-04",
+   "thumbnail": "covers/2008/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "ఏప్రియల్ 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.62,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-05",
+   "thumbnail": "covers/2008/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "మే 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.62,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-06",
+   "thumbnail": "covers/2008/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "జూన్ 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-07",
+   "thumbnail": "covers/2008/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "జూలై 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
    "id": "2008-08",
    "thumbnail": "covers/2008/08.jpg",
    "status": "adapted",
@@ -3569,6 +3909,59 @@
    "notes": []
   },
   {
+   "id": "2011-01",
+   "thumbnail": "covers/2011/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "జనవరి 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     619.69,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ],
+   "rule": "attested-design"
+  },
+  {
    "id": "2011-02",
    "thumbnail": "covers/2011/02.jpg",
    "status": "adapted",
@@ -3615,10 +4008,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-03",
@@ -3667,10 +4061,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-04",
@@ -3719,10 +4114,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-05",
@@ -3799,10 +4195,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-07",
@@ -3851,10 +4248,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-08",
@@ -3903,10 +4301,11 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-09",
@@ -3955,10 +4354,73 @@
    },
    "confidence": "medium",
    "notes": [
-    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
     "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
     "other printed details (price, volume) are as on the 2012 source"
-   ]
+   ],
+   "rule": "attested-design"
+  },
+  {
+   "id": "2011-10",
+   "thumbnail": "covers/2011/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "అక్టోబర్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     617.25,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "only a black-plate press copy of the real cover survives; it confirms the printed month line but has no colour, so a neighbouring colour cover was used",
+    "no colour cover survives from design cycle 2010 (Nov 2010 to Oct 2011), but 2011-10-grey shows the 'sky' design in it; the colour cover of that design comes from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/extracted/attachments_2011_09_26/BALAVIKAS_TITLE - Oct_2011.pdf",
+     "page": 1,
+     "type": "printer-sheet",
+     "colour": false
+    }
+   ],
+   "rule": "attested-design"
   },
   {
    "id": "2011-11",
@@ -6381,6 +6843,14 @@
    "in_edition_pdf": false
   },
   {
+   "edition": "2008-01",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
    "edition": "2008-11",
    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
    "page": 1,
@@ -6394,6 +6864,14 @@
    "page": 1,
    "type": "printer-sheet",
    "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2011-10",
+   "file": "08_Archive_Data/sources/inbox/2026-12-19/extracted/attachments_2011_09_26/BALAVIKAS_TITLE - Oct_2011.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": false,
    "in_edition_pdf": false
   },
   {
@@ -6643,7 +7121,7 @@
    "borrowed_from": [
     "2002-11-scan"
    ],
-   "why": "nearest cycle with a regular cover"
+   "why": "latest design before this cycle"
   },
   {
    "cycle": 2004,
@@ -6672,6 +7150,7 @@
    "cycle": 2010,
    "span": "Nov 2010 to Oct 2011",
    "editions": [
+    "2011-01",
     "2011-02",
     "2011-03",
     "2011-04",
@@ -6679,15 +7158,17 @@
     "2011-06",
     "2011-07",
     "2011-08",
-    "2011-09"
+    "2011-09",
+    "2011-10"
    ],
    "only_special_or_greyscale": [
-    "2011-05-sheet"
+    "2011-05-sheet",
+    "2011-10-grey"
    ],
    "borrowed_from": [
     "2012-05-sheet"
    ],
-   "why": "nearest cycle with a regular cover"
+   "why": "design attested in this cycle by 2011-05-special: 2011-05-sheet; sky: 2011-10-grey"
   }
  ],
  "references": [
