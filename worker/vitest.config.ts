@@ -27,6 +27,7 @@ export default defineConfig({
           RL_SUGGEST: { namespace_id: "1003", simple: { limit: 3, period: 60 } },
           // Shared by every test request: high enough not to get in their way.
           RL_SEARCH_ALL: { namespace_id: "1004", simple: { limit: 100000, period: 60 } },
+          RL_ARTICLE: { namespace_id: "1005", simple: { limit: 3, period: 60 } },
         },
       },
     }),

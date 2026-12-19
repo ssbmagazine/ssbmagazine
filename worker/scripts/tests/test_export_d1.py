@@ -457,7 +457,8 @@ class BylinePosition(unittest.TestCase):
 
 
 def make_source(path: Path, articles: list[dict], catalog: list[tuple] = ()) -> None:
-    """A tiny ssbm_archive.db with the tables export_d1.py reads."""
+    """A tiny ssbm_archive.db with the tables export_d1.py reads (pages: "start"
+    and "end", default 1)."""
     conn = sqlite3.connect(path)
     conn.executescript(
         """
@@ -475,8 +476,9 @@ def make_source(path: Path, articles: list[dict], catalog: list[tuple] = ()) -> 
         conn.execute("INSERT INTO editions VALUES (?, ?, ?, ?, ?)", (eid, f"SSBM {eid}", f"{eid}.pdf", int(year), int(month)))
     for a in articles:
         conn.execute(
-            "INSERT INTO articles VALUES (?, ?, ?, NULL, 1, 1, ?, ?)",
-            (a["id"], a["edition"], a.get("title", "శీర్షిక"), a["body"], json.dumps(a.get("authors", []), ensure_ascii=False)),
+            "INSERT INTO articles VALUES (?, ?, ?, NULL, ?, ?, ?, ?)",
+            (a["id"], a["edition"], a.get("title", "శీర్షిక"), a.get("start", 1), a.get("end", a.get("start", 1)),
+             a["body"], json.dumps(a.get("authors", []), ensure_ascii=False)),
         )
     for row in catalog:
         conn.execute("INSERT INTO catalog_entries VALUES (?, ?, ?, ?, ?, ?, NULL)", row)

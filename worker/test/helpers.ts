@@ -34,6 +34,8 @@ async function runAll(db: D1Database, sql: string): Promise<void> {
 
 const PAGE3 = "స్వామి ప్రేమ గురించి ఒక చిన్న కథ. ఇది మూడవ పుట.\n\n";
 const PAGE4 = "నాల్గవ పుట: సత్యం ధర్మం శాంతి. అందరినీ ప్రేమించండి.";
+/** The readable fixture article's paragraphs: prose, then two verse lines. */
+export const VIEW_PARAGRAPHS = ["స్వామి ప్రేమ గురించి ఒక చిన్న కథ. ఇది మూడవ పుట.", "సత్యం ధర్మం\nశాంతి ప్రేమ"] as const;
 
 /** Row ids are year-major, as scripts/export_d1.py writes them (YEAR_ID_STRIDE). */
 export const rid = (year: number, n: number): number => year * 100_000 + n;
@@ -46,12 +48,25 @@ export const FIXTURE = {
     ["2020-special-gurutarangini", 2020, null, "special-gurutarangini", "Special 2020"],
   ],
   // credit / credit_names (decision D): a made-up serial author, an unnamed
-  // individual contribution, and two pieces without a byline.
+  // individual contribution, and two pieces without a byline. The last
+  // column is readable (the article view shows the first one as text).
   articles: [
-    [rid(2002, 1), "2002-01", "01_prema", "ప్రేమ కథ", "స్వామి కథ", 3, 4, JSON.stringify([[3, 0], [4, PAGE3.length]]), PAGE3 + PAGE4, "serial", JSON.stringify(["రచయిత ఒకరు"])],
-    [rid(2002, 2), "2002-02", "02_satyam", "సత్యం", null, 5, 5, JSON.stringify([[5, 0]]), "సత్యమే దైవం. Sai said satyam is god.", "individual", null],
-    [rid(2013, 1), "2013-05", "03_dharmam", "ధర్మం", null, 7, 8, JSON.stringify([[7, 0]]), "ధర్మం గురించి. స్వామి మాటలు విందాం.", null, null],
-    [rid(2020, 1), "2020-special-gurutarangini", "04_shanti", "శాంతి", null, 2, 2, null, "శాంతి మంత్రం. ప్రేమ ప్రేమ ప్రేమ.", null, null],
+    [rid(2002, 1), "2002-01", "01_prema", "ప్రేమ కథ", "స్వామి కథ", 3, 4, JSON.stringify([[3, 0], [4, PAGE3.length]]), PAGE3 + PAGE4, "serial", JSON.stringify(["రచయిత ఒకరు"]), 1],
+    [rid(2002, 2), "2002-02", "02_satyam", "సత్యం", null, 5, 5, JSON.stringify([[5, 0]]), "సత్యమే దైవం. Sai said satyam is god.", "individual", null, 0],
+    [rid(2013, 1), "2013-05", "03_dharmam", "ధర్మం", null, 7, 8, JSON.stringify([[7, 0]]), "ధర్మం గురించి. స్వామి మాటలు విందాం.", null, null, 0],
+    [rid(2020, 1), "2020-special-gurutarangini", "04_shanti", "శాంతి", null, 2, 2, null, "శాంతి మంత్రం. ప్రేమ ప్రేమ ప్రేమ.", null, null, 0],
+  ],
+  // article_view (GET /api/article/:id), with public ids as the export makes
+  // them: id, edition, page, page_end, title, series id, name, gloss, credit,
+  // credit_names, readable, reason, paragraphs (JSON list).
+  views: [
+    ["2002-01-a01", "2002-01", 3, 4, "ప్రేమ కథ", "swami-katha", "స్వామి కథ", "Stories of Swami", "serial",
+      JSON.stringify(["రచయిత ఒకరు"]), 1, null, JSON.stringify([VIEW_PARAGRAPHS[0], VIEW_PARAGRAPHS[1]])],
+    ["2002-02-a01", "2002-02", 5, null, null, null, null, null, "individual", null, 0, "withheld", null],
+    ["2013-05-a01", "2013-05", 7, 8, "ధర్మం", "swami-sandesam", "స్వామి సందేశం", null, null, null, 0, "low_quality", null],
+    ["2013-05-a02", "2013-05", 9, 9, "పాడైన వరుస", null, null, null, null, null, 1, null, "not a list"],
+    ["2020-special-gurutarangini-a100", "2020-special-gurutarangini", 2, 2, "శాంతి", null, null, null, null, null, 0,
+      "no_text", null],
   ],
   catalog: [
     [rid(2002, 1), "2002-01-cat-0001", "2002-01", rid(2002, 1), "heading", "ప్రేమ కథ", 3, null],
@@ -75,9 +90,18 @@ export async function seedDatabase(db: D1Database = env.DB): Promise<void> {
     batch.push(
       db
         .prepare(
-          "INSERT INTO articles (id, edition_id, article_id, title, series, start_page, end_page, page_starts, body, credit, credit_names) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          "INSERT INTO articles (id, edition_id, article_id, title, series, start_page, end_page, page_starts, body, credit, credit_names, readable) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(...a),
+    );
+  }
+  for (const v of FIXTURE.views) {
+    batch.push(
+      db
+        .prepare(
+          "INSERT INTO article_view (id, edition_id, page, page_end, title, series_id, series_name, series_gloss, credit, credit_names, readable, reason, paragraphs) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(...v),
     );
   }
   for (const c of FIXTURE.catalog) {

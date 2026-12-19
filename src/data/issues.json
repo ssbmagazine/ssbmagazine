@@ -669,7 +669,8 @@
     },
     "pdf": "issues/2006/01.pdf",
     "cover": "covers/2006/01.jpg",
-    "pageCount": 27
+    "pageCount": 27,
+    "pageOffset": 2
   },
   {
     "id": "2006-02",
@@ -739,7 +740,8 @@
     },
     "pdf": "issues/2006/06.pdf",
     "cover": "covers/2006/06.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2006-07",
@@ -823,7 +825,8 @@
     },
     "pdf": "issues/2006/12.pdf",
     "cover": "covers/2006/12.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2007-01",
@@ -991,6 +994,106 @@
     },
     "pdf": "issues/2007/12.pdf",
     "cover": "covers/2007/12.jpg",
+    "pageCount": 24,
+    "pageOffset": 2
+  },
+  {
+    "id": "2008-01",
+    "year": 2008,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2008",
+      "en": "January 2008"
+    },
+    "pdf": "issues/2008/01.pdf",
+    "cover": "covers/2008/01.jpg",
+    "pageCount": 24,
+    "pageOffset": 2
+  },
+  {
+    "id": "2008-02",
+    "year": 2008,
+    "month": 2,
+    "type": "monthly",
+    "slug": "02",
+    "title": {
+      "te": "ఫిబ్రవరి 2008",
+      "en": "February 2008"
+    },
+    "pdf": "issues/2008/02.pdf",
+    "cover": "covers/2008/02.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-03",
+    "year": 2008,
+    "month": 3,
+    "type": "monthly",
+    "slug": "03",
+    "title": {
+      "te": "మార్చి 2008",
+      "en": "March 2008"
+    },
+    "pdf": "issues/2008/03.pdf",
+    "cover": "covers/2008/03.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-04",
+    "year": 2008,
+    "month": 4,
+    "type": "monthly",
+    "slug": "04",
+    "title": {
+      "te": "ఏప్రిల్ 2008",
+      "en": "April 2008"
+    },
+    "pdf": "issues/2008/04.pdf",
+    "cover": "covers/2008/04.jpg",
+    "pageCount": 25
+  },
+  {
+    "id": "2008-05",
+    "year": 2008,
+    "month": 5,
+    "type": "monthly",
+    "slug": "05",
+    "title": {
+      "te": "మే 2008",
+      "en": "May 2008"
+    },
+    "pdf": "issues/2008/05.pdf",
+    "cover": "covers/2008/05.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-06",
+    "year": 2008,
+    "month": 6,
+    "type": "monthly",
+    "slug": "06",
+    "title": {
+      "te": "జూన్ 2008",
+      "en": "June 2008"
+    },
+    "pdf": "issues/2008/06.pdf",
+    "cover": "covers/2008/06.jpg",
+    "pageCount": 24
+  },
+  {
+    "id": "2008-07",
+    "year": 2008,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2008",
+      "en": "July 2008"
+    },
+    "pdf": "issues/2008/07.pdf",
+    "cover": "covers/2008/07.jpg",
     "pageCount": 24
   },
   {
@@ -1047,7 +1150,8 @@
     },
     "pdf": "issues/2008/11.pdf",
     "cover": "covers/2008/11.jpg",
-    "pageCount": 40
+    "pageCount": 40,
+    "pageOffset": 2
   },
   {
     "id": "2008-12",
@@ -1062,6 +1166,20 @@
     "pdf": "issues/2008/12.pdf",
     "cover": "covers/2008/12.jpg",
     "pageCount": 24
+  },
+  {
+    "id": "2011-01",
+    "year": 2011,
+    "month": 1,
+    "type": "monthly",
+    "slug": "01",
+    "title": {
+      "te": "జనవరి 2011",
+      "en": "January 2011"
+    },
+    "pdf": "issues/2011/01.pdf",
+    "cover": "covers/2011/01.jpg",
+    "pageCount": 25
   },
   {
     "id": "2011-02",
@@ -1117,7 +1235,8 @@
     },
     "pdf": "issues/2011/05.pdf",
     "cover": "covers/2011/05.jpg",
-    "pageCount": 33
+    "pageCount": 33,
+    "pageOffset": 2
   },
   {
     "id": "2011-06",
@@ -1174,6 +1293,20 @@
     "pdf": "issues/2011/09.pdf",
     "cover": "covers/2011/09.jpg",
     "pageCount": 25
+  },
+  {
+    "id": "2011-10",
+    "year": 2011,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2011",
+      "en": "October 2011"
+    },
+    "pdf": "issues/2011/10.pdf",
+    "cover": "covers/2011/10.jpg",
+    "pageCount": 24
   },
   {
     "id": "2011-11",
@@ -1271,7 +1404,8 @@
     },
     "pdf": "issues/2012/05.pdf",
     "cover": "covers/2012/05.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2012-06",
@@ -1285,7 +1419,8 @@
     },
     "pdf": "issues/2012/06.pdf",
     "cover": "covers/2012/06.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2012-07",
@@ -1299,7 +1434,8 @@
     },
     "pdf": "issues/2012/07.pdf",
     "cover": "covers/2012/07.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2012-08",
@@ -1313,7 +1449,8 @@
     },
     "pdf": "issues/2012/08.pdf",
     "cover": "covers/2012/08.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2012-09",
@@ -1327,7 +1464,8 @@
     },
     "pdf": "issues/2012/09.pdf",
     "cover": "covers/2012/09.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2012-10",
@@ -1341,7 +1479,8 @@
     },
     "pdf": "issues/2012/10.pdf",
     "cover": "covers/2012/10.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2012-11",
@@ -1355,7 +1494,8 @@
     },
     "pdf": "issues/2012/11.pdf",
     "cover": "covers/2012/11.jpg",
-    "pageCount": 32
+    "pageCount": 32,
+    "pageOffset": 2
   },
   {
     "id": "2012-12",
@@ -1383,7 +1523,8 @@
     },
     "pdf": "issues/2013/01.pdf",
     "cover": "covers/2013/01.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2013-02",
@@ -1397,7 +1538,8 @@
     },
     "pdf": "issues/2013/02.pdf",
     "cover": "covers/2013/02.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2013-03",
@@ -1411,7 +1553,8 @@
     },
     "pdf": "issues/2013/03.pdf",
     "cover": "covers/2013/03.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2013-04",
@@ -1453,7 +1596,8 @@
     },
     "pdf": "issues/2013/06.pdf",
     "cover": "covers/2013/06.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2013-07",
@@ -1467,7 +1611,8 @@
     },
     "pdf": "issues/2013/07.pdf",
     "cover": "covers/2013/07.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2013-08",
@@ -1481,7 +1626,8 @@
     },
     "pdf": "issues/2013/08.pdf",
     "cover": "covers/2013/08.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2013-09",
@@ -1495,7 +1641,8 @@
     },
     "pdf": "issues/2013/09.pdf",
     "cover": "covers/2013/09.jpg",
-    "pageCount": 26
+    "pageCount": 26,
+    "pageOffset": 2
   },
   {
     "id": "2013-10",
@@ -1509,7 +1656,8 @@
     },
     "pdf": "issues/2013/10.pdf",
     "cover": "covers/2013/10.jpg",
-    "pageCount": 26
+    "pageCount": 26,
+    "pageOffset": 2
   },
   {
     "id": "2013-11",
@@ -1523,7 +1671,8 @@
     },
     "pdf": "issues/2013/11.pdf",
     "cover": "covers/2013/11.jpg",
-    "pageCount": 33
+    "pageCount": 33,
+    "pageOffset": 2
   },
   {
     "id": "2013-12",
@@ -1551,7 +1700,8 @@
     },
     "pdf": "issues/2014/01.pdf",
     "cover": "covers/2014/01.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2014-11",
@@ -1579,7 +1729,8 @@
     },
     "pdf": "issues/2016/01.pdf",
     "cover": "covers/2016/01.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2016-02",
@@ -1593,7 +1744,8 @@
     },
     "pdf": "issues/2016/02.pdf",
     "cover": "covers/2016/02.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2016-03",
@@ -1607,7 +1759,8 @@
     },
     "pdf": "issues/2016/03.pdf",
     "cover": "covers/2016/03.jpg",
-    "pageCount": 26
+    "pageCount": 26,
+    "pageOffset": 2
   },
   {
     "id": "2020-01",
@@ -1621,7 +1774,8 @@
     },
     "pdf": "issues/2020/01.pdf",
     "cover": "covers/2020/01.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2020-02",
@@ -1635,7 +1789,8 @@
     },
     "pdf": "issues/2020/02.pdf",
     "cover": "covers/2020/02.jpg",
-    "pageCount": 25
+    "pageCount": 25,
+    "pageOffset": 2
   },
   {
     "id": "2020-03",
@@ -1803,7 +1958,8 @@
     },
     "pdf": "issues/2023/07.pdf",
     "cover": "covers/2023/07.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": -2
   },
   {
     "id": "2023-08",
@@ -1957,7 +2113,8 @@
     },
     "pdf": "issues/2025/03.pdf",
     "cover": "covers/2025/03.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2025-04",

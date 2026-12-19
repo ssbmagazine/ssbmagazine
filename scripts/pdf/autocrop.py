@@ -594,20 +594,26 @@ def orient_document(doc: pymupdf.Document, override: dict | None = None) -> dict
     """Make every page read upright, in memory. Returns what was done.
 
     overrides: {"orientation": false} disables the automatic fix for the
-    edition; {"pages": {"7": {"rotate": 90}}} sets a page's /Rotate first
-    (for sideways layouts a person decided to turn).
+    edition, {"pages": {"1": {"orientation": false}}} for one page (jacket
+    pages get it: they are cut upright from their own source, and with little
+    text they would otherwise follow the majority of a mirrored master);
+    {"pages": {"7": {"rotate": 90}}} sets a page's /Rotate first (for
+    sideways layouts a person decided to turn).
     """
     override = override or {}
     forced = {}
+    keep = set()
     for key, po in override.get("pages", {}).items():
         if "rotate" in po:
             i = int(key) - 1
             doc[i].set_rotation(int(po["rotate"]) % 360)
             forced[i] = int(po["rotate"]) % 360
+        if po.get("orientation") is False:
+            keep.add(int(key) - 1)
     fixes, sideways = plan_orientation(doc)
     if override.get("orientation") is False:
         fixes = {}
-    fixes = {i: f for i, f in fixes.items() if i not in forced}
+    fixes = {i: f for i, f in fixes.items() if i not in forced and i not in keep}
     reverted = apply_orientation(doc, fixes) if fixes else []
     return {
         "fixed": {i: fixes[i] for i in fixes if i not in reverted},

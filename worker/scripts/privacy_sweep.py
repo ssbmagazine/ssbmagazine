@@ -6,7 +6,7 @@ script checks the result a second way, with its own reference sets and its
 own patterns, and shares no code with the exporter. It loads the export's
 01_tables.sql and 02_data.sql into an in-memory SQLite database and looks
 in every exported text (titles, series, bodies, credit names, catalogue
-entries) for:
+entries, and the article view's titles, series and paragraphs) for:
 
   child_names     names the catalogue review lists with child markers
                   (catalogue/out/authors_review.csv, local only), outside
@@ -29,7 +29,8 @@ entries) for:
   child_lists     a list of rare words closed by "మొదలైన ... పిల్లలు"
                   (the closer a word of its own: not "అటువంటి")
   parent_pieces   a piece signed by a parent ("<name>, పేరెంట్, <town>",
-                  read in the source) whose text is exported
+                  read in the source) whose text is exported (body or
+                  article view paragraphs)
   bylines         a name from the catalogue's review list (people it does
                   not name, catalogue/out/authors_review.csv; not its
                   committees, trusts and the Guru mantra) where a byline
@@ -198,7 +199,33 @@ def export_docs(db: sqlite3.Connection) -> list[tuple[str, str]]:
         "SELECT (SELECT article_id FROM articles a WHERE a.id = c.article_ref), c.edition_id, c.text FROM catalog c"
     ):
         docs.append((ref or eid, text))
+    for aid, title, series, gloss, names, paragraphs in view_rows(db):
+        docs += [(aid, title or ""), (aid, series or ""), (aid, gloss or ""), (aid, names or ""),
+                 (aid, view_text(paragraphs))]
     return docs
+
+
+def view_rows(db: sqlite3.Connection) -> list[tuple]:
+    """The article view's rows (article_view; none in an older export)."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'article_view'").fetchone():
+        return []
+    return db.execute(
+        "SELECT id, title, series_name, series_gloss, credit_names, paragraphs FROM article_view"
+    ).fetchall()
+
+
+def view_text(paragraphs: str | None) -> str:
+    """The article view's paragraphs (a JSON list) as one text; anything
+    that is not a list of strings is swept as it is."""
+    if not paragraphs:
+        return ""
+    try:
+        items = json.loads(paragraphs)
+    except ValueError:
+        return paragraphs
+    if not isinstance(items, list):
+        return paragraphs
+    return "\n\n".join(p if isinstance(p, str) else json.dumps(p, ensure_ascii=False) for p in items)
 
 
 def word_articles(source: sqlite3.Connection) -> collections.Counter:
@@ -525,8 +552,9 @@ def sweep(source_path: Path, export_dir: Path, local_path: Path | None, review_c
     if parents:
         ids = export_ids(source)
         bodies = dict(db.execute("SELECT article_id, body FROM articles"))
+        shown = {row[0]: view_text(row[5]) for row in view_rows(db)}
         for key in parents:
-            if (bodies.get(ids.get(key)) or "").strip():
+            if (bodies.get(ids.get(key)) or "").strip() or shown.get(ids.get(key), "").strip():
                 articles["parent_pieces"].add(ids[key])
 
     manifest_path = export_dir / "manifest.json"

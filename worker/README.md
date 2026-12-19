@@ -7,6 +7,7 @@ One Worker on Cloudflare's free plan serves the whole archive:
 | everything else | Workers Static Assets | The built SPA. Unknown paths get `index.html` (SPA fallback). Security headers come from the generated `_headers` file. These requests do not run the Worker and are not counted as Worker requests. |
 | `GET/HEAD /pdf/issues/YYYY/<slug>.pdf` | `src/pdf.ts` | Streams an edition PDF from the private R2 bucket. Supports single byte ranges (206/416), `If-None-Match` (304), `If-Range`, HEAD and long caching. Only keys of the form `issues/YYYY/MM.pdf` or `issues/YYYY/special-<name>.pdf` are accepted. Requests from other websites are refused (light hotlink protection). |
 | `GET /api/search` | `src/search.ts` | Catalogue and full-text search from D1. A port of `db_manager.py` / `search_ui.py` in `ssbm-extraction-index-search`. |
+| `GET /api/article/:id` | `src/article.ts` | One article for the site's article view: its metadata and, only when the text is reliably the piece's own and clean, its paragraphs (see "Article view"). One D1 row per request. |
 | `GET /api/suggest` | `src/suggest.ts` | Phonetic typing suggestions (Latin letters to Telugu), from Google Input Tools through the Worker, with a local word list as fallback (see "Phonetic typing"). |
 | `GET /api/health` | `src/index.ts` | `{"ok":true,...}`. With `?deep=1` it also queries D1 and returns the data version and the edition, article and catalogue counts (nothing else from the export). |
 
@@ -69,7 +70,7 @@ The GitHub Pages build is unchanged. `vite.config.ts` uses base `/ssbmagazine/` 
 
 | File | Contents |
 | --- | --- |
-| `01_tables.sql` | drop and re-create `meta`, `editions`, `articles`, `catalog` |
+| `01_tables.sql` | drop and re-create `meta`, `editions`, `articles`, `catalog`, `article_view` |
 | `02_data.sql` | rows as multi-row INSERTs, each statement under 90 KB (D1's limit is 100 KB); long bodies are appended in chunks |
 | `03_fts.sql` | FTS5 `unicode61` indexes (whole words, Telugu letters kept together), then `rebuild` |
 | `04_fts_trigram.sql` | FTS5 `trigram` index over article bodies (substring search), then `rebuild` |
@@ -78,9 +79,9 @@ The GitHub Pages build is unchanged. `vite.config.ts` uses base `/ssbmagazine/` 
 | `review.html` | the same list with the source lines, for that person to read (local only: it holds source text; the folder is git-ignored) |
 | `sweep.json` | the result of `scripts/privacy_sweep.py`: counts and article ids only |
 
-Only what `/api/search` needs is exported: editions, article titles, series, page ranges, bodies and catalogue entries. File paths, page layouts, QA data and author lists are never exported. Editions that are not in the site's catalogue (`src/data/issues.json`) are skipped.
+Only what `/api/search` and `/api/article/:id` need is exported: editions, article titles, series, page ranges, bodies, catalogue entries and the article view (`article_view`: per article its metadata, whether its text is shown, and the paragraphs that are). File paths, page layouts, QA data and author lists are never exported. Editions that are not in the site's catalogue (`src/data/issues.json`) are skipped.
 
-Article ids are opaque (`2003-05-a07`); the source ids are built from titles and are not exported. Row ids are year-major (`year × 100000 + n`), so the Worker can turn a year or decade scope into a row-id range that FTS5 applies inside the index (see "Free plan limits budget").
+Article ids are opaque (`2003-05-a07`); the source ids are built from titles and are not exported. The rule is `public_article_ids()` in `export_d1.py`, the one place that defines it: per edition, the articles are counted from `01` (at least two digits; `a100` exists) in the order of the source's `articles_body_fts` rowid, then `articles.rowid`. The search repo's catalogue copies the rule for its `aid` field (`catalogue/build_catalogue.py`, `export_article_ids`; its tests check the two agree on the real index), so the site's catalogue page can link to `/api/article/<aid>`. The ids are positional: when the indexer re-indexes an edition (it deletes and re-inserts its articles), that edition's ids can change, so a link to an article holds for one `data_version`; regenerate the catalogue and the export from the same database. Row ids are year-major (`year × 100000 + n`), so the Worker can turn a year or decade scope into a row-id range that FTS5 applies inside the index (see "Free plan limits budget").
 
 **Privacy defaults.** Children's names must not appear in public output, and only **serial authors** are named (editor's decision D): adults who write a recurring column or series. Every other bylined piece is shown without a name, as an individual contribution. When in doubt, nobody is named. The rules below remove names by pattern; they cannot promise that nothing is missed, so whatever stays uncertain is dropped rather than listed (see "Withheld by default"). By default:
 
@@ -194,11 +195,56 @@ Response: `{query, page, limit, hasMore, engine, notices, results[]}`. `hasMore`
 - `notices` may contain:
   - `short_terms`: a substring search with words under 3 letters (too short for the trigram index) was answered from the word index, as word beginnings. That happens when every word is short, or when the longer words match more than 75 articles in the scope. With at most 75, each of them is checked for the short words as plain substrings, and the answer has no notice.
   - `substring_unavailable`: the trigram index is missing (a D1 without the tokenizer, or an import in progress), so the substring search was answered as word beginnings. The Worker looks for the index again after 60 seconds. These answers are not cached.
-- Each result has `kind` (`heading`/`author`/`series`/`article`), `edition {id, year, month, slug, title}`, `article {id, title}` or null, `page` (the reader page to open, 1-based, when known; for full text, the page of the highlighted passage), and `snippet` (a list of `{text, match}` parts; render `match: true` parts highlighted, and never as HTML).
+- Each result has `kind` (`heading`/`author`/`series`/`article`), `edition {id, year, month, slug, title}`, `article {id, title, readable}` or null (`id` is the public article id for `/api/article/:id`; `readable` is true when the article view shows the piece as text), `page` (the reader page to open, 1-based, when known; for full text, the page of the highlighted passage), and `snippet` (a list of `{text, match}` parts; render `match: true` parts highlighted, and never as HTML).
 - Each result also has `credit`: `{"kind": "serial", "authors": [...]}` (named serial authors), `{"kind": "individual"}` (someone wrote it; not named: show the site's label for individual contributions, never a name) or `null` (no byline known, or no article).
 - Catalogue results also carry `text`, `series` and `seriesNumber`. Full-text results carry `pages: [first, last]`.
 
 Successful responses are cached at the edge for `SEARCH_CACHE_SECONDS` (Cache API; custom domain only, see "Limits").
+
+### Article view
+
+`GET /api/article/:id` (`src/article.ts`) answers for one article, by its public id (`2003-05-a07`, `2020-special-gurutarangini-a100`):
+
+```json
+{"id": "2003-05-a07", "edition": "2003-05", "page": 12, "pageEnd": 13,
+ "title": "…", "series": {"id": "…", "name": "…", "gloss": "…"} | null,
+ "author": "…" | null, "credit": {"kind": "serial", "authors": ["…"]} | {"kind": "individual"} | null,
+ "readable": true, "reason": null, "paragraphs": ["…", "…"]}
+```
+
+- `edition` is the `issues.json` id; `page` is the first page of the piece in the master PDF (1-based), `pageEnd` its last page or null; the site opens the reader there ("see the original publication").
+- `title` is null when it is withheld. `author` names only a serial author (as in search; several are joined with `, `); `credit` is the same object search results carry.
+- `readable: false` comes with `reason` `withheld` (privacy rules), `low_quality` (the text cannot be shown reliably) or `no_text` (too short or empty), and `paragraphs` is `[]`. Only `readable: true` has paragraphs. A `\n` inside a paragraph keeps verse and list lines apart: render paragraphs with `white-space: pre-line`, never as HTML.
+- The id must look like one the export makes (edition id, `-a`, two or three digits); anything else gets `404 {"error":"not_found"}` without touching D1, and so does a well-formed id the export does not have. `405` for anything but GET, `429 rate_limited` past the per-client limit (`RL_ARTICLE`, 60 a minute), `503 article_unavailable` when D1 fails (the log gets the error class only), `403` from other sites like every `/api/*` route.
+- One primary-key read of `article_view`: **1 D1 row per request** (*measured* on local `wrangler dev` with the full export, readable, withheld, low-quality and no-text ids alike). Answers (404s included) are cached at the edge for `ARTICLE_CACHE_SECONDS` (default 300), keyed on the id and `DATA_VERSION`, and browsers keep them as long.
+
+**When the text is shown.** The index cuts articles by page: a body is every block of the pages from the contents page's start page to the next entry's. So pieces that share a page share a body, a piece that runs on leaves its tail at the top of the next piece's body, and a page can carry other things (a puzzle's answers, a notice, a filler poem). `export_d1.py` therefore shows a piece's text only when every check below passes; each failing check is recorded, and the first reason with a failing check wins (`withheld`, then `no_text`, then `low_quality`). The thresholds come from the distribution over the whole archive, written to `manifest.json` (`article_view.distribution`) at every export.
+
+| Check | Reason | Rule |
+| --- | --- | --- |
+| `front_matter`, `withheld_piece` | withheld | the edition's front matter, or a piece the privacy rules withhold (children's, readers', competition and parent-signed pieces) |
+| `scrub_dropped` | withheld | the privacy scrub kept less than 80% of the piece's characters (`READ_MIN_KEPT`; archive: 131 pieces below 0.8, 14 below 0.5, a cut-up text) |
+| `scrub_blanked` | withheld | more than 3 names blanked (`…`) in the piece (`READ_MAX_BLANKS`; archive: 1,872 pieces with none, 392 with one, 115 two, 54 three, 91 more) |
+| `privacy_recheck` | withheld | the export's own privacy checks run again on the shown text (lines joined, words a line break cut rejoined) and find something |
+| `short` | no_text | under 200 characters shown, two or three sentences (`READ_MIN_CHARS`; archive: 75 pieces under 100 characters, mostly captions and drawings' labels, 21 from 100 to 199, then 21 from 200 to 249, 24 to 299, 71 to 399) |
+| `edition_degraded`, `edition_not_in_report`, `no_quality_report` | low_quality | the edition is not `indexed-good` in the search repo's `archive/quality_report.json` (`--quality-report`; without the report nothing is shown) |
+| `needs_review` | low_quality | the indexer flagged the piece's text (`unmapped_glyph`, `glyph_split_matra`, `layout_gap`, `toc_mismatch`) |
+| `shared_pages` | low_quality | the piece shares its pages with others and not every heading of them is found on a line of its own (then each piece runs from its heading to the next one's), or its page range overlaps another's |
+| `no_heading` | low_quality | the title is not found where the piece starts: within 120 letters of the body's start or opening a heading line (compared on letters only, vowel length, ఱ/ర and థ/ధ folded; a heading line may differ by a letter, difflib ratio 0.8) |
+| `runs_on` | low_quality | the next page does not open with the next piece's heading (or a short label over it): this piece's tail is up there, and maybe more |
+| `ends_open` | low_quality | the shown text stops mid-sentence (no sentence end, closing bracket or quote, `సమాప్తం`, a short `- sign-off`, verse or list): the rest is printed elsewhere |
+| `continued_inside` | low_quality | the piece before (on the previous page) stops mid-sentence, so its tail may sit on this piece's pages |
+| `other_answers` | low_quality | a short line about a puzzle's answers (`జవాబులు 13వ పేజిలో`, `... జవాబులు`) in a piece that is not itself a quiz or puzzle |
+| `magazine_notice` | low_quality | a subscription or payment notice of the magazine (`చందా`, `subscription`, `money order`) |
+| `garbled` | low_quality | more than 1 decoding slip, or more than 0.5 per 1,000 Telugu letters (`READ_MAX_GARBLES`, `READ_MAX_GARBLE_RATE`): a leftover glyph byte, control or private-use character, or Latin letter inside a Telugu word, a ళ-vattu or tripled consonant the font decoder made, a vowel sign without its consonant. Archive: 2,379 pieces with none, 125 with one, 20 with more |
+
+The shown text is the piece's own part of its scrubbed body (the privacy scrub runs first, unchanged; the text is never taken from anywhere else), from its heading to the next piece's heading. Paragraphs are the blank-line blocks; a block's lines are joined with a space, and without one where a line break cut a word (the next line opens with a vowel sign, or the two halves make a word the archive has whole while one half is not a word; a hyphen there goes). Verse and lists keep their lines. Page numbers, month-and-year footers, ornament letters and the edition's running heads (a short line on at least 3 of its page ranges and at least a quarter of them) are left out, and so is a first line that only repeats the title.
+
+Over the full archive (156 editions, 3,108 articles, *measured*): **767 readable**, 794 withheld, 1,464 low quality, 83 no text. The low-quality pieces mostly fail on how the index cut the pages (only check: `runs_on` 524, `no_heading` 245, `continued_inside` 112, `ends_open` 63, `shared_pages` 57, `other_answers` 44, `magazine_notice` 35), rarely on decoding (`garbled` 25, degraded editions 11, review flags 5). The rules are deliberately strict: a piece that is not shown still opens in the PDF, while a wrong text shown as an article would mislead. Better segmentation in the indexer (cutting at headings rather than pages) is what would raise the count.
+
+Options: `--quality-report PATH` (default `<search repo>/archive/quality_report.json`), `--catalogue-json PATH` (the catalogue whose series the view names; default `--authors-allowlist` when it is a `.json`, else `<search repo>/catalogue/out/catalogue.json`). The manifest's `article_view` holds the rules, counts per reason and check, `only_check` (pieces held back by that check alone) and the distributions.
+
+**Deploy order.** The Worker now reads `articles.readable` (search) and `article_view` (article view): load the new export into D1 first, then deploy the Worker. The old Worker works with the new database, the new Worker does not work with the old one (search would answer 503).
 
 `GET /api/suggest?q=<1 to 40 Latin letters>&num=<1-8>` returns `{q, suggestions: [{value, label, kind}], source}`, and 404 `suggest_disabled` when `SUGGEST_MODE` is `off`. `source` is `google`, `local` or `local-fallback` (Google failed; see "Phonetic typing").
 
@@ -216,9 +262,9 @@ The local word list is a small hand-made list plus the words of the catalogue's 
 ## Tests and parity check
 
 ```sh
-npm test            # vitest inside workerd: ranges, keys, hotlinking, rate limits, headers, search modes, injection, suggest
+npm test            # vitest inside workerd: ranges, keys, hotlinking, rate limits, headers, search modes, injection, suggest, article view
 npm run typecheck   # tsc --noEmit
-npm run test:py     # Python tests: privacy scrub, withheld pieces, serial-author allowlist, credits, the load gates, word list
+npm run test:py     # Python tests: privacy scrub, withheld pieces, serial-author allowlist, credits, the load gates, word list, article view
 ```
 
 The tests use synthetic fixtures (made-up names, generic places) and do not need `.site-dist`, a D1 export or a Cloudflare account. They include D1 rows-read checks for scopes, the catalogue kind filter, deep pages and short words next to longer ones.
@@ -272,7 +318,7 @@ These steps need a Cloudflare account (the free plan is enough). Replace `<ACCOU
      --command "SELECT count(*) AS n FROM articles_body_fts WHERE articles_body_fts MATCH '\"సాయి\"'"
    ```
    A number (even 0) means it works. If the trigram tokenizer is missing, re-export with `--no-trigram` and load again. Without the index, substring searches are answered as word beginnings (notice `substring_unavailable`).
-8. **Set `DATA_VERSION`** in `wrangler.jsonc` to `meta.data_version` from `.d1-export/manifest.json`.
+8. **Set `DATA_VERSION`** in `wrangler.jsonc` to `meta.data_version` from `.d1-export/manifest.json`. Load the export (step 6) before deploying a Worker that needs its tables (see "Article view", deploy order).
 9. **Deploy:** `npx wrangler deploy`. The build command runs first. Wrangler prints the `https://ssbmagazine.<subdomain>.workers.dev` address.
 10. **Smoke test:**
     - `https://…/api/health?deep=1` returns `"ok":true`;
@@ -295,10 +341,11 @@ Later updates:
 | `PDF_ALLOW_DIRECT` | `true` | Serve PDFs to requests with no `Referer`/`Origin`: typed or bookmarked addresses, links opened from apps. Requests from other websites are refused either way. |
 | `PDF_CACHE_SECONDS` | `86400` | Browser cache lifetime for PDFs (`Cache-Control: public, max-age`). The Worker does not keep PDFs in an edge cache: every PDF request that reaches it reads R2. |
 | `SEARCH_CACHE_SECONDS` | `300` | Edge cache lifetime for search responses (Cache API; 0 turns caching off). |
-| `DATA_VERSION` | `dev` | Part of the search cache key; set it after every import. |
-| `DEBUG_METRICS` | `false` | Adds D1 rows-read figures to search responses. Keep it off in production. |
+| `ARTICLE_CACHE_SECONDS` | `300` | Edge and browser cache lifetime for `/api/article/:id` answers (0 turns caching off). Article ids are positional, so keep it short. |
+| `DATA_VERSION` | `dev` | Part of the search and article cache keys; set it after every import. |
+| `DEBUG_METRICS` | `false` | Adds D1 rows-read figures to search and article responses (and turns their edge cache off). Keep it off in production. |
 
-Rate limits per client, per 60 seconds: PDFs 60 requests, search 10 units, suggest 60 requests. A client is an IPv4 address or an IPv6 /64 network (one subscriber usually holds a whole /64, so the full IPv6 address would let one client rotate keys). A search costs one unit per 20 results up to the page asked for (`page × limit`), at least one: page 1 of 20 costs 1, page 4 of 50 costs 10, because deeper pages read more D1 rows. A substring search with short words next to longer ones costs 3 more units (up to 75 candidates checked): page 1 of 20 costs 4. On top of that, every search that misses the edge cache spends its units on one key shared by all readers (`RL_SEARCH_ALL`, 25 units a minute): that caps the D1 rows all readers together can read, whatever addresses they use. Cloudflare keeps these counters per location, and they are approximate; the call that crosses the limit is still allowed, so a key can end a minute at its limit − 1 plus the dearest search (13 units: page 10 of 20, plus 3 for short words; `MAX_SEARCH_COST` in `src/search.ts`). The shared key has a price: a few busy clients (two or three at the per-client limit) can spend it, and then every reader's uncached searches get 429 until the minute ends; cached searches, pages and PDFs keep working. That is the trade for a D1 budget no set of addresses can exhaust. People behind one shared address (a school network, a mobile carrier) share one budget, so raise the per-client search limit if classrooms are expected (the shared cap still protects D1).
+Rate limits per client, per 60 seconds: PDFs 60 requests, search 10 units, suggest 60 requests, articles 60 requests (`RL_ARTICLE`; an article is one D1 row, so no shared cap is needed: 60 a minute is at most 86,400 rows a day per client). A client is an IPv4 address or an IPv6 /64 network (one subscriber usually holds a whole /64, so the full IPv6 address would let one client rotate keys). A search costs one unit per 20 results up to the page asked for (`page × limit`), at least one: page 1 of 20 costs 1, page 4 of 50 costs 10, because deeper pages read more D1 rows. A substring search with short words next to longer ones costs 3 more units (up to 75 candidates checked): page 1 of 20 costs 4. On top of that, every search that misses the edge cache spends its units on one key shared by all readers (`RL_SEARCH_ALL`, 25 units a minute): that caps the D1 rows all readers together can read, whatever addresses they use. Cloudflare keeps these counters per location, and they are approximate; the call that crosses the limit is still allowed, so a key can end a minute at its limit − 1 plus the dearest search (13 units: page 10 of 20, plus 3 for short words; `MAX_SEARCH_COST` in `src/search.ts`). The shared key has a price: a few busy clients (two or three at the per-client limit) can spend it, and then every reader's uncached searches get 429 until the minute ends; cached searches, pages and PDFs keep working. That is the trade for a D1 budget no set of addresses can exhaust. People behind one shared address (a school network, a mobile carrier) share one budget, so raise the per-client search limit if classrooms are expected (the shared cap still protects D1).
 
 ### Logs
 
@@ -310,14 +357,14 @@ Figures marked *measured* come from local runs (Miniflare/workerd) on a snapshot
 
 | Limit (free plan) | Budget here |
 | --- | --- |
-| Workers: 100,000 requests/day | Only `/api/*` and `/pdf/*` run the Worker; pages, scripts, images and fonts are static assets and do not count. Opening an edition took 2 PDF requests in a headless browser (one 200, one 206 range). One search is one request. |
+| Workers: 100,000 requests/day | Only `/api/*` and `/pdf/*` run the Worker; pages, scripts, images and fonts are static assets and do not count. Opening an edition took 2 PDF requests in a headless browser (one 200, one 206 range). One search is one request, and so is one article view. |
 | Workers: 10 ms CPU per request | The handlers mostly wait on D1/R2 (waiting is not CPU time) and stream PDF bodies without reading them. Not measured on Cloudflare. |
 | Workers: 3 MB script (compressed) | about 11 KB gzipped (*measured*, local esbuild bundle, not minified). |
 | Static assets: 20,000 files, 25 MiB per file | 258 files, 35.5 MB (*measured*); PDFs are kept out of the asset upload. |
-| D1: 500 MB per database | 40.4 MB as a SQLite file (*measured*, `--check-db`). |
-| D1: 5 million rows read/day | Searches without short words (*measured*, 770 search shapes): page 1 reads at most 83 rows (catalogue) or 62 (full text); a scope or kind with no matches reads 0; the deepest page allowed (results 181 to 200) reads at most 803. These queries start from the FTS5 index, a scope is a row-id range inside the index and the kind is an indexed column, so they read no rows they then throw away: at least 60,000 page-1 searches a day. Short words (under 3 letters) next to longer ones (*measured*) cost 4 rate-limit units on page 1: a count of at most 76 rows, then either up to 75 candidates checked for the short words, dropping those without them (page 1 reads about 150 to 250 rows, so about 20,000 such searches a day), or word beginnings (75 to 137 rows on page 1); the worst cases of the previous version (`సాయి zq` 3,478 rows, `ంది zq` 5,482) now read 75. A rate-limit unit is at most about 83 rows (catalogue page 1, the measured worst case per unit). Repeated searches are served from the edge cache on a custom domain. |
-| D1: 100,000 rows written/day | One full import writes at least 36,500 rows (*measured*: rows in all tables after the import, FTS5 shadow tables included; FTS5 may write and delete more while it builds). About two full imports a day. Searches write nothing. |
-| D1: 100 KB per statement, 50 queries per request | 163 statements, the largest 89,996 bytes (*measured*); a search runs 1 query (2 when the trigram index is missing, or for a substring search with short words next to longer ones). |
+| D1: 500 MB per database | 45.4 MB as a SQLite file (*measured*, `--check-db`; 40.4 MB before the article view). |
+| D1: 5 million rows read/day | Searches without short words (*measured*, 770 search shapes): page 1 reads at most 83 rows (catalogue) or 62 (full text); a scope or kind with no matches reads 0; the deepest page allowed (results 181 to 200) reads at most 803. These queries start from the FTS5 index, a scope is a row-id range inside the index and the kind is an indexed column, so they read no rows they then throw away: at least 60,000 page-1 searches a day. Short words (under 3 letters) next to longer ones (*measured*) cost 4 rate-limit units on page 1: a count of at most 76 rows, then either up to 75 candidates checked for the short words, dropping those without them (page 1 reads about 150 to 250 rows, so about 20,000 such searches a day), or word beginnings (75 to 137 rows on page 1); the worst cases of the previous version (`సాయి zq` 3,478 rows, `ంది zq` 5,482) now read 75. A rate-limit unit is at most about 83 rows (catalogue page 1, the measured worst case per unit). Repeated searches are served from the edge cache on a custom domain. An article view reads 1 row (*measured*), whatever the article. |
+| D1: 100,000 rows written/day | One full import writes at least 39,700 rows (*measured*: 39,696 rows in all tables after the import, FTS5 shadow tables included, of which 3,108 are `article_view`, one per article, written by plain INSERTs; FTS5 may write and delete more while it builds). About two full imports a day (2 × 39,700 = 79,400). Searches and article views write nothing. |
+| D1: 100 KB per statement, 50 queries per request | 210 statements (17.7 MB of SQL), the largest 89,996 bytes (*measured*); an article view runs 1 query; a search runs 1 query (2 when the trigram index is missing, or for a substring search with short words next to longer ones). |
 | R2: 10 GB-month storage | Web copies about 200 MB for all 156 editions (only they are uploaded; the 790 MB of masters stay local). |
 | R2: 10 million Class B (read) ops/month | A plain PDF download is 1 op; a range or conditional request is 2 (head + get). |
 | R2: 1 million Class A (write) ops/month | 1 per uploaded PDF. |
@@ -347,7 +394,8 @@ The Cache API (search response cache) works on a custom domain. On `*.workers.de
 - Results carry the notice `substring_unavailable`: the trigram table is missing (`--no-trigram`, step 7 failed, or an import is running). Search still works, but finds only word beginnings.
 - Catalogue searches with a `kind` fail (503) after deploying: the database still holds an older export without `catalog_kind_fts`. Load the current export.
 - `load-d1.mjs --remote` refuses the export: read its message. It refuses local-only exports, files changed after the export, an export made without `catalogue/authors.local.json`, a missing, stale, older or non-empty `sweep.json`, a running-text policy that differs from `series.json`, and open review items without `--reviewed=<data_version>` of this export (or a matching `reviewed.json`).
-- Every search returns 503 after deploying: the database may still hold an export without the `credit` columns. Load the current export.
+- Every search returns 503 after deploying: the database may still hold an export without the `credit` columns or `articles.readable`. Load the current export.
+- `/api/article/:id` returns `503 article_unavailable`: the database holds an export without `article_view`. Load the current export. Every article is `readable: false` with `low_quality`: the export was made without `archive/quality_report.json` (see the export's warning).
 - `wrangler dev` does not reload after edits: check `build.watch_dir` in `wrangler.jsonc`.
 - A PDF returns 404: the key must be `issues/YYYY/MM.pdf` or `issues/YYYY/special-<name>.pdf`, and the object must exist in R2 (locally: `npm run r2:seed:local`).
 - A PDF returns 403 `forbidden` (or a navigation is redirected to the edition's reader page): the request came from another website. Add that site to `ALLOWED_ORIGINS` if it should be allowed.

@@ -17,6 +17,7 @@
   }
  },
  "editions": {
+  "2011-01": {"pages": {"1": {"mode": "template", "why": "red printer notes above the page frame (a header line and a greetings oval) are cropped off; the edition's usual window holds the whole frame"}}},
   "2023-01": {"pages": {"2": {"mode": "art"}}},
   "2024-10": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}},
   "2025-06": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}},
