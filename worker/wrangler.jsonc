@@ -78,7 +78,7 @@
     "PDF_CACHE_SECONDS": "86400",
     "SEARCH_CACHE_SECONDS": "300",
     // Bump after re-importing D1 so cached search responses are not reused.
-    "DATA_VERSION": "dev",
+    "DATA_VERSION": "ac73a2a8faec",
     // "true" adds D1 rows-read figures to search responses (local only).
     "DEBUG_METRICS": "false"
   },
