@@ -2,8 +2,10 @@
 """Build web copies of edition PDFs: crop -> compress -> verify -> QA.
 
 Reads the edition list from src/data/issues.json and the masters from
-public/issues/ (never modified). Writes public/issues-web/YYYY/<slug>.pdf
-plus reports under scripts/pdf/output/. Idempotent: an edition is skipped
+public/issues/ (never modified). Editions listed in jackets.json first get
+their cover jacket added, or leading/trailing master pages left out
+(jackets.py). Writes public/issues-web/YYYY/<slug>.pdf plus reports under
+scripts/pdf/output/. Idempotent: an edition is skipped
 when its web copy exists and nothing that affects it has changed (master
 file, pipeline settings, its overrides); use --force to rebuild. An edition
 last built with --no-qa is rebuilt by the next run without --no-qa, so its
@@ -38,6 +40,7 @@ sys.path.insert(0, str(HERE))
 
 import autocrop  # noqa: E402
 import compress_web  # noqa: E402
+import jackets  # noqa: E402
 import qa_sheets  # noqa: E402
 import verify  # noqa: E402
 
@@ -113,7 +116,7 @@ def load_overrides() -> dict:
 
 def _code_hash() -> str:
     h = hashlib.sha256()
-    for name in ("autocrop.py", "compress_web.py", "verify.py", "process_batch.py"):
+    for name in ("autocrop.py", "compress_web.py", "verify.py", "process_batch.py", "jackets.py"):
         h.update((HERE / name).read_bytes())
     return h.hexdigest()[:16]
 
@@ -136,6 +139,9 @@ def fingerprint(ed: dict, override: dict, opts: dict) -> str:
         "title": ed["title"],
         "master": [st.st_size, st.st_mtime_ns],
     }
+    if ed.get("jacket"):
+        # The jackets.json entry and the cover files it cuts from.
+        payload["jacket"] = jackets.fingerprint_payload(ed["jacket"])
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -174,6 +180,17 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
     web_path: Path = ed["web"]
     fp = fingerprint(ed, override, opts)
     master = pymupdf.open(master_path)
+    n_master = master.page_count
+
+    # Jacket or trim (jackets.json): the assembled document, built in memory,
+    # takes the master's place below; overrides are renumbered to match.
+    assembled = None
+    jacket_info = None
+    if ed.get("jacket"):
+        assembled, jacket_info = jackets.assemble(master, ed["id"], ed["jacket"])
+        override = jackets.translate_override(override, ed["jacket"], jacket_info)
+        master.close()
+        master = pymupdf.open("pdf", assembled)
     n = master.page_count
 
     # 0. Reading orientation. The oriented copy (in memory) is the reference
@@ -186,7 +203,11 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
         master = pymupdf.open("pdf", oriented)
 
     def open_source() -> pymupdf.Document:
-        return pymupdf.open("pdf", oriented) if oriented is not None else pymupdf.open(master_path)
+        if oriented is not None:
+            return pymupdf.open("pdf", oriented)
+        if assembled is not None:
+            return pymupdf.open("pdf", assembled)
+        return pymupdf.open(master_path)
 
     infos = autocrop.analyse_document(master, override=override)
     plans, crop_summary = autocrop.plan_document(infos, override=override)
@@ -224,10 +245,14 @@ def process_edition(ed: dict, override: dict, opts: dict) -> dict:
         "master": rel(master_path),
         "web": rel(web_path),
         "pages": n,
+        "master_pages": n_master,
         "fingerprint": fp,
         "pipeline_version": PIPELINE_VERSION,
         "crop": crop_summary,
         "orientation": orientation,
+        # Jacket/trim from jackets.json: page map, master pages kept, and the
+        # offset (web page - master page) that goes into issues.json.
+        "jacket": jacket_info,
         # False after a --no-qa build: the next normal run rebuilds this
         # edition so its QA and review images exist again (see main()).
         "qa": not opts.get("no_qa"),
@@ -655,6 +680,9 @@ def main() -> int:
     args = ap.parse_args()
 
     editions = load_editions()
+    jacket_cfg = jackets.load()
+    for ed in editions:
+        ed["jacket"] = jacket_cfg.get(ed["id"])
     if not (args.all or args.year or args.id):
         ap.error("choose --all, --year or --id")
     selected = [

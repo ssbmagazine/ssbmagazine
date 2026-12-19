@@ -1,0 +1,947 @@
+{
+ "_about": "Cover jackets and trims for the web copies (scripts/pdf/jackets.py; see scripts/pdf/README.md, 'Jackets'). Per edition id: status 'full' adds all four jacket pages (outer_front, inner_front before the master pages; inner_back, outer_back after them), each cut from a genuine cover source of that edition (paths relative to the handoff package root; region sheet-tl/tr/bl/br = a quadrant of a 1080x1440 printer sheet, 'page' = the whole page; rotate turns the cut page upright). Status 'trim' adds nothing. drop_master leaves out leading/trailing master pages (the master file is never changed). Jacket pages get mode 'art' unless a page sets 'mode'. scripts/index-issues.mjs turns each entry into pageOffset in src/data/issues.json (pages added before master page 1 minus leading master pages left out).",
+ "rules": [
+  "A full jacket only when all four jacket pages of that same edition are found: genuine, the right month, legible. Never adapted covers; never greyscale press copies.",
+  "Partial jackets are never added. A master that carries a partial jacket (an outer cover without its inner cover at the start, or cover pages or typed cover matter at the end) gets a trimmed web copy that starts at the contents page and ends with the last body page.",
+  "Masters that already hold all four jacket pages stay as they are and need no entry."
+ ],
+ "editions": {
+  "2006-06": {
+   "status": "full",
+   "cover_source": "2006-06-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+     "page": 1,
+     "region": "sheet-tr",
+     "rotate": 180
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+     "page": 1,
+     "region": "sheet-tl",
+     "rotate": 180
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జూన్ 2006 (read by live text (Kranthi)); inner covers on the same sheet, turned 180 degrees",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2006-08": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 2
+   },
+   "dropped_because": "p25 is the inner back cover's page with the note 'this page goes on the last cover inside', p26 the outer back cover matter: a back half of the jacket without its front half"
+  },
+  "2006-12": {
+   "status": "full",
+   "cover_source": "2006-12-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tr",
+     "rotate": 180
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tl",
+     "rotate": 180
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints డిసెంబర్ 2006 (read by visual (outlined text; the file is named 2006-01 but page 1 prints December 2006)); inner covers on the same sheet, turned 180 degrees"
+  },
+  "2007-12": {
+   "status": "full",
+   "cover_source": "2007-12-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints డిసెంబర్ 2007 (read by visual (outlined text)); inner covers on the same sheet"
+  },
+  "2008-01": {
+   "status": "full",
+   "cover_source": "2008-01-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జనవరి 2008 (read by visual (outlined text)); inner covers on the same sheet"
+  },
+  "2008-11": {
+   "status": "full",
+   "cover_source": "2008-11-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints నవంబర్ 2008 (read by visual (outlined text)); inner covers on the same sheet"
+  },
+  "2011-01": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "p25 is labelled 'for January, print this on the inside of the back cover': the inner back cover matter, a partial jacket at the end"
+  },
+  "2011-02": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2011-07": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2011-08": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2011-09": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2011-12": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2012-01": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2012-02": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2012-03": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2012-05": {
+   "status": "full",
+   "cover_source": "2012-05-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints మే 2012 (read by live text (Kranthi)); inner covers on the same sheet"
+  },
+  "2012-06": {
+   "status": "full",
+   "cover_source": "2012-06-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జూన్ 2012 (read by live text (Kranthi)); inner covers on the same sheet"
+  },
+  "2012-07": {
+   "status": "full",
+   "cover_source": "2012-07-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జూలై 2012 (read by live text (Kranthi)); inner covers on the same sheet"
+  },
+  "2012-08": {
+   "status": "full",
+   "cover_source": "2012-08-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+     "page": 1,
+     "region": "sheet-tr",
+     "rotate": 180
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+     "page": 1,
+     "region": "sheet-tl",
+     "rotate": 180
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints ఆగస్టు 2012 (read by visual (outlined text)); inner covers on the same sheet, turned 180 degrees"
+  },
+  "2012-09": {
+   "status": "full",
+   "cover_source": "2012-09-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints సెప్టెంబర్ 2012 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2012-10": {
+   "status": "full",
+   "cover_source": "2012-10-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints అక్టోబర్ 2012 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2012-11": {
+   "status": "full",
+   "cover_source": "2012-11-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints నవంబర్ 2012 (read by live text (Kranthi)); inner covers on the same sheet"
+  },
+  "2012-12": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2013-01": {
+   "status": "full",
+   "cover_source": "2013-01-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జనవరి 2013 (read by visual (outlined text)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-02": {
+   "status": "full",
+   "cover_source": "2013-02-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints ఫిబ్రవరి 2013 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-03": {
+   "status": "full",
+   "cover_source": "2013-03-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints మార్చి 2013 (read by live text (Kranthi)); inner covers on the same sheet"
+  },
+  "2013-04": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2013-06": {
+   "status": "full",
+   "cover_source": "2013-06-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జూన్ 2013 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-07": {
+   "status": "full",
+   "cover_source": "2013-07-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జూలై 2013 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-08": {
+   "status": "full",
+   "cover_source": "2013-08-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints ఆగస్టు 2013 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-09": {
+   "status": "full",
+   "cover_source": "2013-09-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints సెప్టెంబరు 2013 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-10": {
+   "status": "full",
+   "cover_source": "2013-10-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints అక్టోబరు 2013 (read by visual (outlined text)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-11": {
+   "status": "full",
+   "cover_source": "2013-11-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+     "page": 1,
+     "region": "sheet-tr",
+     "rotate": 180
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+     "page": 1,
+     "region": "sheet-tl",
+     "rotate": 180
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints నవంబరు 2013 (read by visual (outlined text)); inner covers on the same sheet, turned 180 degrees",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2013-12": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2014-01": {
+   "status": "full",
+   "cover_source": "2014-01-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+     "page": 1,
+     "region": "sheet-tr"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+     "page": 1,
+     "region": "sheet-tl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints జనవరి 2014 (read by live text (Kranthi)); inner covers on the same sheet",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed cover matter (text of the back cover) that the jacket now shows as printed"
+  },
+  "2014-11": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2016-01": {
+   "status": "full",
+   "cover_source": "2016-01-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints జనవరి 2016 (read by live text (Kranthi))",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2016-02": {
+   "status": "full",
+   "cover_source": "2016-02-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints ఫిబ్రవరి 2016 (read by live text (Kranthi))",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2016-03": {
+   "status": "full",
+   "cover_source": "2016-03-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints మార్చి 2016 (read by live text (Kranthi; the file name does not say which month))",
+   "drop_master": {
+    "trailing": 2
+   },
+   "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2020-01": {
+   "status": "full",
+   "cover_source": "2020-01-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints జనవరి 2020 (read by live text (Kranthi))",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2020-02": {
+   "status": "full",
+   "cover_source": "2020-02-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints ఫిబ్రవరి 2020 (read by live text (Kranthi))",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2023-08": {
+   "status": "trim",
+   "drop_master": {
+    "trailing": 2
+   },
+   "dropped_because": "p25 holds the cover matter and production notes for the covers, p26 is blank"
+  },
+  "2025-03": {
+   "status": "full",
+   "cover_source": "2025-03-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints మార్చి 2025 (read by live text (anu7 layout))"
+  }
+ }
+}

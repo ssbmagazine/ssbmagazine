@@ -11,6 +11,11 @@ const catalogPath = join(root, "src", "data", "issues.json");
 // Cover thumbnails made by scripts/covers/build.py (cropped to the cover edge,
 // or a borrowed cover when an edition PDF does not open with its own).
 const coverManifestPath = join(root, "scripts", "covers", "manifest.json");
+// Cover jackets and trims of the web copies (scripts/pdf/jackets.json). When
+// a web copy adds pages before master page 1 or leaves leading master pages
+// out, its page numbers differ from the master's, which the search index and
+// the catalogue use. pageOffset (web page - master page) corrects deep links.
+const jacketsPath = join(root, "scripts", "pdf", "jackets.json");
 
 GlobalWorkerOptions.workerSrc = pathToFileURL(
   join(root, "node_modules", "pdfjs-dist", "legacy", "build", "pdf.worker.mjs"),
@@ -92,6 +97,33 @@ function loadCoverManifest() {
   return new Map((manifest.editions ?? []).map((entry) => [entry.id, entry]));
 }
 
+function loadPageOffsets() {
+  if (!statSync(jacketsPath, { throwIfNoEntry: false })?.isFile()) {
+    return new Map();
+  }
+  const editions = JSON.parse(readFileSync(jacketsPath, "utf8")).editions ?? {};
+  const offsets = new Map();
+  for (const [id, entry] of Object.entries(editions)) {
+    // Same rule as scripts/pdf/jackets.py plan(): a full jacket puts the
+    // outer and inner front covers before the master pages.
+    const front = entry.status === "full" ? 2 : 0;
+    const leading = Number(entry.drop_master?.leading ?? 0);
+    if (front - leading !== 0) offsets.set(id, front - leading);
+  }
+  return offsets;
+}
+
+// Fields of an existing issues.json entry that this script does not write
+// (added by other tools) are kept as they are.
+const OWNED = new Set(["id", "year", "month", "type", "slug", "title", "pdf", "cover", "pageCount", "pageOffset"]);
+
+function loadExisting() {
+  if (!statSync(catalogPath, { throwIfNoEntry: false })?.isFile()) {
+    return new Map();
+  }
+  return new Map(JSON.parse(readFileSync(catalogPath, "utf8")).map((entry) => [entry.id, entry]));
+}
+
 async function readPdfMeta(pdfPath, coverPath, renderCover = true) {
   const data = new Uint8Array(readFileSync(pdfPath));
   const canvasFactory = new NodeCanvasFactory();
@@ -135,6 +167,8 @@ async function readPdfMeta(pdfPath, coverPath, renderCover = true) {
 async function main() {
   const issues = [];
   const coverManifest = loadCoverManifest();
+  const pageOffsets = loadPageOffsets();
+  const existing = loadExisting();
 
   for (const yearName of listYearDirs()) {
     const year = Number(yearName);
@@ -171,6 +205,9 @@ async function main() {
           ? { te: `${MONTHS_TE[month - 1]} ${year}`, en: `${MONTHS_EN[month - 1]} ${year}` }
           : { te: titleFromSlug(slug), en: titleFromSlug(slug) };
 
+      const kept = Object.fromEntries(
+        Object.entries(existing.get(id) ?? {}).filter(([key]) => !OWNED.has(key)),
+      );
       issues.push({
         id,
         year,
@@ -181,6 +218,8 @@ async function main() {
         pdf: pdfRel,
         cover: coverRel,
         pageCount,
+        ...(pageOffsets.has(id) ? { pageOffset: pageOffsets.get(id) } : {}),
+        ...kept,
       });
     }
   }

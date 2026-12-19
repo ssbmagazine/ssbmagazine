@@ -11,7 +11,9 @@ the Worker (see "Uploading to R2 and serving").
 
 ```
 scripts/pdf/
-  process_batch.py   # the one command: orient -> crop -> compress -> verify -> QA -> reports
+  process_batch.py   # the one command: (jacket) -> orient -> crop -> compress -> verify -> QA -> reports
+  jackets.py         # cover jackets / trimmed starts and ends, from jackets.json
+  jackets.json       # per edition: the four jacket pages and their sources, or master pages left out
   autocrop.py        # orientation fix, content analysis, per-edition crop plan, CropBox writing
   compress_web.py    # Ghostscript screen compression + qpdf linearisation
   verify.py          # page-by-page render and text comparison
@@ -53,7 +55,7 @@ nothing that affects it has changed: the master file (size and time), the
 pipeline code and settings, the `gs` and `qpdf` versions, the edition title,
 its entry in `overrides.json`, or whether it was built with `--skip-compress`
 (so a normal run after a crop-only run compresses again). A full run of all
-156 editions takes roughly 10 to 15 minutes on a 10-core Mac. A change to the
+165 editions takes roughly 10 to 15 minutes on a 10-core Mac. A change to the
 pipeline code also counts, so after one the next `--all` rebuilds every
 edition.
 
@@ -62,7 +64,10 @@ reports still record `public/issues/...` paths.
 
 ## What happens to each edition
 
-0. **Orientation.** Two masters (2011-06, 2012-07) were exported mirrored,
+0. **Jacket** (only editions listed in `jackets.json`; see "Jackets" below).
+   The cover jacket is added, or leading/trailing master pages are left
+   out. The result, built in memory, takes the master's place in every step
+   below. **Orientation.** Two masters (2011-06, 2012-07) were exported mirrored,
    one of them also upside down. The text layer gives the reading direction,
    so these pages get a mirror transform and/or a `/Rotate` fix. A fix is
    kept only if the page's ink footprint and its set of text characters are
@@ -223,6 +228,75 @@ override can turn one).
 | page `mode: "full"` | no crop |
 | page `box` | exact crop window |
 | page `rotate` | set the page's displayed rotation (0, 90, 180, 270) before cropping |
+| page `orientation: false` | don't fix this page's orientation automatically (`jackets.py` sets it on jacket pages, which are cut upright from their source) |
+
+## Jackets (`jackets.json`)
+
+A printed edition has a jacket: outer front cover, inner front cover, the
+contents and body, inner back cover, outer back cover. Most masters hold only
+the contents and body. The editor's rule for web copies:
+
+- Add jacket pages only when **all four** pages of that same edition are
+  found: genuine, the right month (read from the outer front), legible.
+  Never adapted covers, never black-plate press copies.
+- Never add a partial jacket. A copy that shows the outer front cover and then
+  jumps to the body is missing a page. A master that carries a partial
+  jacket gets a web copy that starts at the contents page and ends with the
+  last body page. This includes the typed "back cover matter" pages
+  (బాక్ కవరు మాటరు: the text sent to the cover designer, sometimes with
+  production notes) that many 2006–2023 masters end with.
+- A master that already holds all four jacket pages (2013-05, 2020-06,
+  2022 onwards except 2023-07/08, 2024-08, 2025-01, 2025-03) stays as it is
+  and needs no entry.
+
+Each entry in `jackets.json` is keyed by edition id:
+
+```json
+"2012-05": {
+ "status": "full",
+ "cover_source": "2012-05-sheet",
+ "pages": {
+  "outer_front": {"file": "08_Archive_Data/.../title.pdf", "page": 1, "region": "sheet-br"},
+  "inner_front": {"file": "...", "page": 1, "region": "sheet-tr"},
+  "inner_back":  {"file": "...", "page": 1, "region": "sheet-tl", "rotate": 180},
+  "outer_back":  {"file": "...", "page": 1, "region": "sheet-bl"}
+ },
+ "drop_master": {"trailing": 1}
+},
+"2011-02": {"status": "trim", "drop_master": {"trailing": 1}}
+```
+
+| Key | Meaning |
+|-----|---------|
+| `status` | `full` (all four jacket pages) or `trim` (no jacket pages, master pages left out) |
+| `pages.<role>.file`, `page` | cover source, relative to the handoff package root (the same files as `scripts/covers/sources.json`) |
+| `region` | `sheet-tl` / `sheet-tr` / `sheet-bl` / `sheet-br`: a quadrant of a 1080 x 1440 pt printer sheet, cut exactly at its crop marks; `page`: the whole page (4-page title PDFs: outer front, inner front, inner back, outer back) |
+| `rotate` | turns a cut page upright (the inner covers on some sheets are printed upside down) |
+| `mode`, `box` | crop treatment of that jacket page (default `art`, as for covers). Jacket pages are never turned by the automatic orientation fix: a mirrored master (2012-07) would otherwise flip its jacket too |
+| `drop_master` | `leading` / `trailing`: master pages left out at the start / end |
+
+On the printer sheets the outer front is bottom right, the outer back bottom
+left, the inner front top right and the inner back top left. The 2013 sheets
+confirm the inner front: it is the page with Swami's picture and one of the
+108 names, captioned "meaning and details on page 2".
+
+Page numbers in `overrides.json` stay master page numbers; `jackets.py`
+renumbers them for the assembled copy. Jacket pages are cut as vectors
+(`show_pdf_page`), so text and artwork keep their quality.
+
+**Page numbers.** The search index and the catalogue give master page
+numbers. Where pages are added before master page 1 (or leading master pages
+are left out), `scripts/index-issues.mjs` writes `pageOffset` (web page minus
+master page, the same for every master page kept) into
+`src/data/issues.json`, and the site adds it to every deep link. A full
+jacket gives `pageOffset: 2`. Pages left out at the end need no offset, but a
+deep link to such a page (the index has the cover-matter pages) lands past
+the end of the web copy. The edition record in `output/editions/<id>.json`
+has the page map (`jacket.page_map`).
+
+Add an entry, run `process_batch.py --id <id>`, then `node
+scripts/index-issues.mjs`, check `output/qa/editions/<id>.jpg`, and upload
+the web copy again.
 
 ## Padding compared with the manual crop bench
 
