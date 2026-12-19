@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { pieceLink } from "../components/catalogue/shared";
 import { useI18n } from "../i18n/context";
 import { ApiError, fetchArticle, type Article } from "../lib/api";
@@ -91,6 +91,14 @@ export function ArticlePage() {
   const here = `${location.pathname}${location.search}`;
   const series = article?.series ?? (place?.series ? { id: place.series.id, name: place.series.name, gloss: place.series.gloss ?? null } : null);
   const title = article ? article.title : place?.entry.title ?? null;
+
+  // No reliable text for this piece: go straight to the original page, keeping
+  // the way back to where the reader came from.
+  const navigate = useNavigate();
+  const forwardTo = article && !article.readable ? original : null;
+  useEffect(() => {
+    if (forwardTo) navigate(forwardTo, { replace: true, state: { back: nav?.back, from: nav?.from } });
+  }, [forwardTo, navigate, nav?.back, nav?.from]);
 
   const originalButton = original ? (
     <Link className="btn solid article-original" to={original} state={{ back: here, from: "article" }}>

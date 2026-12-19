@@ -3053,6 +3053,8 @@ a.entry-link:hover .entry-title {
 
 .article-body p {
   margin: 0 0 1.1em;
+  /* Verse and lists keep their line breaks. */
+  white-space: pre-line;
 }
 
 .article-notice {

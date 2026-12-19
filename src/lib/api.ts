@@ -14,7 +14,7 @@ export type Credit = { kind: "serial"; authors: string[] } | { kind: "individual
 export type SearchHit = {
   kind: CatalogKind | "article";
   edition: { id: string; year: number; month: number | null; slug: string; title: string };
-  article: { id: string; title: string } | null;
+  article: { id: string; title: string; readable?: boolean } | null;
   /** PDF page to open in the reader (1-based), when known. */
   page: number | null;
   pages?: [number | null, number | null];

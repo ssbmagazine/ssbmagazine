@@ -254,10 +254,11 @@ export function SearchPage() {
   }
 
   function renderHit(hit: SearchHit, index: number) {
-    // The article page when the hit names an article (text on the site, with the
-    // original one tap away); otherwise the edition at the page.
+    // The article page when the hit names an article whose text is shown on
+    // the site (original one tap away); otherwise the edition at the page.
     const original = readerLink(hit.edition.id, hit.page);
-    const link = hit.article?.id ? articlePath(hit.article.id) : original;
+    const asText = !!hit.article?.id && (hit.article.readable !== false || !original);
+    const link = asText && hit.article ? articlePath(hit.article.id) : original;
     const edition = editionLabel(hit.edition.id, lang, hit.edition.year);
     const articleTitle = hit.article?.title || "";
     let title: ReactNode = articleTitle;
@@ -317,7 +318,7 @@ export function SearchPage() {
         ) : (
           <div className="result-link">{body}</div>
         )}
-        {hit.article?.id && original ? (
+        {asText && original ? (
           <Link className="result-original" to={original} state={{ back: backTo, from: "search" }}>
             {hit.page ? fmt(t.search.originalPage, hit.page) : t.search.original}
           </Link>
