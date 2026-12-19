@@ -55,11 +55,9 @@ html[lang="en"] {
 body {
   margin: 0;
   min-height: 100vh;
+  /* The silk itself is drawn by .site-shell::before; this colour only shows
+     where the page bounces past its ends. */
   background-color: #c5c0b6;
-  background-image: var(--silk-url, none);
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 1.05rem;
@@ -96,34 +94,54 @@ h3 {
 
 .site-shell {
   --site-width: min(1280px, calc(100% - 2rem));
+  /* Soft global dim so silk reads as underlayer — not a heavy dark wash */
+  --silk-dim: rgb(255 255 255 / 6%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #c5c0b6;
-  background-image: var(--silk-url);
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
   position: relative;
 }
 
-/* Soft global dim so silk reads as underlayer — not a heavy dark wash */
+:root[data-theme="dark"] .site-shell {
+  --silk-dim: rgb(12 10 8 / 22%);
+}
+
+/*
+  The silk: one fixed layer, painted once and moved by the compositor.
+  Its height is the large viewport (toolbars hidden), which does not change
+  when a phone browser shows or hides its address and bottom bars, so the
+  image is never rescaled or redrawn while scrolling. Not
+  background-attachment: fixed: iOS ignores it (the image then stretches
+  over the whole page and rescales as the page grows) and Android repaints
+  the page on every scroll frame and rescales it when the toolbars move.
+*/
 .site-shell::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
-  background: rgb(255 255 255 / 6%);
-}
-
-:root[data-theme="dark"] .site-shell::before {
-  background: rgb(12 10 8 / 22%);
+  background:
+    linear-gradient(var(--silk-dim), var(--silk-dim)),
+    var(--silk-url, none) center / cover no-repeat,
+    #c5c0b6;
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .site-shell > * {
   position: relative;
   z-index: 1;
+}
+
+/* The header (and its menu) stays above the page on every route. */
+.site-shell > .masthead {
+  z-index: 30;
 }
 
 /* Content pages: clearly translucent over silk */
@@ -390,8 +408,11 @@ h3 {
 .home-hero-stage {
   position: relative;
   width: 100%;
-  /* Full viewport — header floats translucent over the image */
-  height: 100dvh;
+  /* Full viewport — header floats translucent over the image. The small
+     viewport (toolbars shown) does not change as a phone browser hides its
+     bars while scrolling, so the stage never resizes under the reader. */
+  height: 100vh;
+  height: 100svh;
   background: #1c1917;
   overflow: hidden;
 }
@@ -633,7 +654,8 @@ h3 {
   }
 
   .home-hero-stage {
-    height: calc(100dvh - var(--header-offset, 7.25rem));
+    height: calc(100vh - var(--header-offset, 7.25rem));
+    height: calc(100svh - var(--header-offset, 7.25rem));
     max-height: none;
     background: #2a2420;
     transition: height 7.8s cubic-bezier(0.22, 0.61, 0.36, 1);
