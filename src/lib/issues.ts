@@ -127,8 +127,10 @@ export function editionLabel(id: string, lang: Lang, fallbackYear?: number) {
 export function readerLink(id: string, masterPage?: number | null) {
   const issue = issuesById.get(id);
   if (!issue) return null;
-  const offset = Number.isInteger(issue.pageOffset) && (issue.pageOffset ?? 0) > 0 ? (issue.pageOffset as number) : 0;
-  const page = masterPage && masterPage > 0 ? masterPage + offset : null;
+  // Negative when leading master pages were left out (a partial jacket):
+  // links to those pages land on the first page.
+  const offset = Number.isInteger(issue.pageOffset) ? (issue.pageOffset as number) : 0;
+  const page = masterPage && masterPage > 0 ? Math.max(1, masterPage + offset) : null;
   return page && page > 1 ? `${issuePath(issue)}?page=${page}` : issuePath(issue);
 }
 
