@@ -2,18 +2,23 @@
 
 A printed edition has a jacket: outer front cover, inner front cover, the
 contents and body, inner back cover, outer back cover. Most masters hold only
-the contents and body. The editor's rule for the web copy:
+the contents and body. The editor's rule for the web copy (revised 19 Dec
+2026):
 
-* add jacket pages only when all four pages of that same edition are found
-  (genuine, the right month, legible); never adapted covers;
-* a copy that shows an outer cover and then jumps to the body is missing a
-  page. If only some jacket pages exist, add none, and a master that carries
-  such a partial jacket gets a web copy that starts at the contents page.
+* add jacket pages only when the outer front, the inner front and the inner
+  back of that same edition are all found (genuine, in colour, the right
+  month, legible); the outer back is added when found, but some were never
+  kept, so it is optional; never adapted covers;
+* never a page missing in reading order: a copy that shows an outer cover and
+  then jumps to the body is missing a page. If a required jacket page is
+  missing, add none, and a master that carries such a partial jacket gets a
+  web copy that starts at the contents page (and ends with the last body
+  page).
 
-``jackets.json`` lists, per edition id, either a full jacket (four pages, each
-cut from a cover source: a quadrant of a 1080 x 1440 pt printer sheet or a
-whole page of a title PDF) or a trim (master pages left out at the start or
-end). Masters are never modified: ``assemble`` builds the edition's source
+``jackets.json`` lists, per edition id, either a full jacket (three or four
+pages, each cut from a cover source: a quadrant of a 1080 x 1440 pt printer
+sheet or a whole page of a title PDF) or a trim (master pages left out at the
+start or end). Masters are never modified: ``assemble`` builds the edition's source
 document in memory and ``process_batch.py`` crops, compresses and verifies it
 like any master.
 
@@ -39,6 +44,7 @@ JACKETS = HERE / "jackets.json"
 PACKAGE = Path(os.environ.get("SSBM_PACKAGE_ROOT", HERE.parents[3])).resolve()
 
 ROLES = ("outer_front", "inner_front", "inner_back", "outer_back")
+REQUIRED = ("outer_front", "inner_front", "inner_back")  # outer_back is optional
 FRONT = ("outer_front", "inner_front")
 BACK = ("inner_back", "outer_back")
 
@@ -82,10 +88,13 @@ def _validate(eid: str, entry: dict, n_master: int) -> tuple[list[str], list[str
     status = entry.get("status")
     pages = entry.get("pages") or {}
     if status == "full":
-        missing = [r for r in ROLES if r not in pages]
+        missing = [r for r in REQUIRED if r not in pages]
         if missing:
-            raise ValueError(f"{eid}: a full jacket needs all four pages; missing {missing}")
-        front, back = list(FRONT), list(BACK)
+            raise ValueError(f"{eid}: a jacket needs the outer front, inner front and inner back; missing {missing}")
+        unknown = [r for r in pages if r not in ROLES]
+        if unknown:
+            raise ValueError(f"{eid}: unknown jacket roles {unknown}")
+        front, back = list(FRONT), [r for r in BACK if r in pages]
     elif status == "trim":
         if pages:
             raise ValueError(f"{eid}: a trim entry adds no jacket pages")

@@ -669,7 +669,8 @@
     },
     "pdf": "issues/2006/01.pdf",
     "cover": "covers/2006/01.jpg",
-    "pageCount": 27
+    "pageCount": 27,
+    "pageOffset": 2
   },
   {
     "id": "2006-02",
@@ -1234,7 +1235,8 @@
     },
     "pdf": "issues/2011/05.pdf",
     "cover": "covers/2011/05.jpg",
-    "pageCount": 33
+    "pageCount": 33,
+    "pageOffset": 2
   },
   {
     "id": "2011-06",
@@ -1956,7 +1958,8 @@
     },
     "pdf": "issues/2023/07.pdf",
     "cover": "covers/2023/07.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": -2
   },
   {
     "id": "2023-08",

@@ -1,11 +1,39 @@
 {
- "_about": "Cover jackets and trims for the web copies (scripts/pdf/jackets.py; see scripts/pdf/README.md, 'Jackets'). Per edition id: status 'full' adds all four jacket pages (outer_front, inner_front before the master pages; inner_back, outer_back after them), each cut from a genuine cover source of that edition (paths relative to the handoff package root; region sheet-tl/tr/bl/br = a quadrant of a 1080x1440 printer sheet, 'page' = the whole page; rotate turns the cut page upright). Status 'trim' adds nothing. drop_master leaves out leading/trailing master pages (the master file is never changed). Jacket pages get mode 'art' unless a page sets 'mode'. scripts/index-issues.mjs turns each entry into pageOffset in src/data/issues.json (pages added before master page 1 minus leading master pages left out).",
+ "_about": "Cover jackets and trims for the web copies (scripts/pdf/jackets.py; see scripts/pdf/README.md, 'Jackets'). Per edition id: status 'full' adds the jacket pages (outer_front, inner_front before the master pages; inner_back, then outer_back if given, after them), each cut from a genuine cover source of that edition (paths relative to the handoff package root; region sheet-tl/tr/bl/br = a quadrant of a 1080x1440 printer sheet, 'page' = the whole page; rotate turns the cut page upright). Status 'trim' adds nothing. drop_master leaves out leading/trailing master pages (the master file is never changed). Jacket pages get mode 'art' unless a page sets 'mode'. scripts/index-issues.mjs turns each entry into pageOffset in src/data/issues.json (pages added before master page 1 minus leading master pages left out).",
  "rules": [
-  "A full jacket only when all four jacket pages of that same edition are found: genuine, the right month, legible. Never adapted covers; never greyscale press copies.",
-  "Partial jackets are never added. A master that carries a partial jacket (an outer cover without its inner cover at the start, or cover pages or typed cover matter at the end) gets a trimmed web copy that starts at the contents page and ends with the last body page.",
-  "Masters that already hold all four jacket pages stay as they are and need no entry."
+  "Jacket pages only when the outer front, inner front and inner back of that same edition are all found: genuine, in colour, the right month, legible. The outer back is optional (some were never kept) and added when found. Never adapted covers; never black-plate press copies.",
+  "Never a page missing in reading order. If a required jacket page is missing, none is added, and a master that carries a partial jacket (outer and inner front without the inner back, or cover pages or typed cover matter at the end) gets a trimmed web copy that starts at the contents page and ends with the last body page.",
+  "Unlabelled framed Baba message pages at the end of 2002-2007 masters are kept: they are in the originals.",
+  "Masters that already hold their jacket stay as they are and need no entry."
  ],
  "editions": {
+  "2006-01": {
+   "status": "full",
+   "cover_source": "2006-01-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 2,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 3,
+     "region": "sheet-br"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 3,
+     "region": "sheet-bl"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+     "page": 2,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "title PDF imposed two-up: page 2 holds two copies of the outer spread (front prints జనవరి 2006, read by eye), page 3 two copies of the inner spread (the same two pages in misc-2007-balavikas_title_2007.pdf). Inner front = right-hand page, as on every printer sheet (inner front right of the inner back); its text announces the picture story of the Buddha starting 'in our magazine' at the Amaravati Kalachakra of this month; the inner back has photos of the 80th birthday celebrations"
+  },
   "2006-06": {
    "status": "full",
    "cover_source": "2006-06-sheet",
@@ -169,6 +197,36 @@
     "trailing": 1
    },
    "dropped_because": "the last master page is the typed back-cover matter (labelled as such), a partial jacket at the end"
+  },
+  "2011-05": {
+   "status": "full",
+   "cover_source": "2011-05-sheet",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+     "page": 1,
+     "region": "sheet-br"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+     "page": 1,
+     "region": "sheet-tr",
+     "rotate": 180
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+     "page": 1,
+     "region": "sheet-tl",
+     "rotate": 180
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+     "page": 1,
+     "region": "sheet-bl"
+    }
+   },
+   "evidence": "printer sheet; front prints మే 2011 (read by visual (outlined text)); inner covers on the same sheet, turned 180 degrees; the inner front carries its picture and text sideways, as printed (read by turning the page)",
+   "note": "Not part of the jacket: master pages 15-18 are empty frames where the colour centre pages go. Those pages survive as one side of a printer sheet, 08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/BALAVIKAS_INNER - May 11.pdf (no page numbers printed); filling the frames waits for the editor."
   },
   "2011-07": {
    "status": "trim",
@@ -908,6 +966,13 @@
     "trailing": 1
    },
    "dropped_because": "the last master page(s) are the typed cover matter that the jacket now shows as printed"
+  },
+  "2023-07": {
+   "status": "trim",
+   "drop_master": {
+    "leading": 2
+   },
+   "dropped_because": "p1-p2 are the outer and inner front covers, but the master has no inner back (it ends with body pages p23-p24) and no source has it: a partial jacket, so the web copy starts at the contents page"
   },
   "2023-08": {
    "status": "trim",

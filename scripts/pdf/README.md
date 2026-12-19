@@ -234,20 +234,27 @@ override can turn one).
 
 A printed edition has a jacket: outer front cover, inner front cover, the
 contents and body, inner back cover, outer back cover. Most masters hold only
-the contents and body. The editor's rule for web copies:
+the contents and body. The editor's rule for web copies (revised 19 Dec
+2026):
 
-- Add jacket pages only when **all four** pages of that same edition are
-  found: genuine, the right month (read from the outer front), legible.
-  Never adapted covers, never black-plate press copies.
-- Never add a partial jacket. A copy that shows the outer front cover and then
-  jumps to the body is missing a page. A master that carries a partial
-  jacket gets a web copy that starts at the contents page and ends with the
-  last body page. This includes the typed "back cover matter" pages
-  (బాక్ కవరు మాటరు: the text sent to the cover designer, sometimes with
-  production notes) that many 2006–2023 masters end with.
-- A master that already holds all four jacket pages (2013-05, 2020-06,
-  2022 onwards except 2023-07/08, 2024-08, 2025-01, 2025-03) stays as it is
-  and needs no entry.
+- Add jacket pages only when the **outer front, inner front and inner back**
+  of that same edition are all found: genuine, in colour, the right month
+  (read from the outer front), legible. The **outer back is optional** (some
+  were never kept); it is added when found. Never adapted covers, never
+  black-plate press copies.
+- Outer front and inner front go before the contents page; the inner back,
+  then the outer back if there is one, after the last page.
+- Never a page missing in reading order. If a required jacket page is
+  missing, add none: a master that carries a partial jacket (for example an
+  outer and inner front without the inner back, as 2023-07) gets a web copy
+  that starts at the contents page and ends with the last body page. This
+  includes the typed "back cover matter" pages (బాక్ కవరు మాటరు: the text
+  sent to the cover designer, sometimes with production notes) that many
+  2006–2023 masters end with. Unlabelled framed "– బాబా" message pages at
+  the end of 2002–2007 masters are kept: they are in the originals.
+- A master that already holds its jacket (2013-05, 2020-06, 2022 onwards
+  except 2023-07/08, 2024-08, 2025-01, 2025-03) stays as it is and needs no
+  entry.
 
 Each entry in `jackets.json` is keyed by edition id:
 
@@ -268,7 +275,7 @@ Each entry in `jackets.json` is keyed by edition id:
 
 | Key | Meaning |
 |-----|---------|
-| `status` | `full` (all four jacket pages) or `trim` (no jacket pages, master pages left out) |
+| `status` | `full` (jacket pages: `outer_front`, `inner_front`, `inner_back` required, `outer_back` optional) or `trim` (no jacket pages, master pages left out) |
 | `pages.<role>.file`, `page` | cover source, relative to the handoff package root (the same files as `scripts/covers/sources.json`) |
 | `region` | `sheet-tl` / `sheet-tr` / `sheet-bl` / `sheet-br`: a quadrant of a 1080 x 1440 pt printer sheet, cut exactly at its crop marks; `page`: the whole page (4-page title PDFs: outer front, inner front, inner back, outer back) |
 | `rotate` | turns a cut page upright (the inner covers on some sheets are printed upside down) |
@@ -278,7 +285,10 @@ Each entry in `jackets.json` is keyed by edition id:
 On the printer sheets the outer front is bottom right, the outer back bottom
 left, the inner front top right and the inner back top left. The 2013 sheets
 confirm the inner front: it is the page with Swami's picture and one of the
-108 names, captioned "meaning and details on page 2".
+108 names, captioned "meaning and details on page 2". The 2006-01 title PDF
+is imposed two-up (page 2: two outer spreads, page 3: two inner spreads);
+its inner front is the right-hand page of the inner spread, as on the
+sheets.
 
 Page numbers in `overrides.json` stay master page numbers; `jackets.py`
 renumbers them for the assembled copy. Jacket pages are cut as vectors
@@ -289,7 +299,9 @@ numbers. Where pages are added before master page 1 (or leading master pages
 are left out), `scripts/index-issues.mjs` writes `pageOffset` (web page minus
 master page, the same for every master page kept) into
 `src/data/issues.json`, and the site adds it to every deep link. A full
-jacket gives `pageOffset: 2`. Pages left out at the end need no offset, but a
+jacket gives `pageOffset: 2`; a trim that leaves out the two cover pages at
+the start gives `pageOffset: -2` (2023-07), so the site must accept negative
+offsets. Pages left out at the end need no offset, but a
 deep link to such a page (the index has the cover-matter pages) lands past
 the end of the web copy. The edition record in `output/editions/<id>.json`
 has the page map (`jacket.page_map`).
