@@ -252,14 +252,20 @@ class ChildNamesInLines(unittest.TestCase):
                          [("child_title", "ఝంపక"), ("child_title", "టుంకిరి"), ("child_title", "ఢంకిణి")])
 
     def test_kumari_as_a_title_but_not_for_adults_or_the_verse(self):
-        self.assertEqual(inline("సభలో (కుమారి ఝంపక, 6వ తరగతి) పాట పాడింది."), [("child_title", "ఝంపక")])
+        found = inline("సభలో (కుమారి ఝంపక, 6వ తరగతి) పాట పాడింది.")
+        self.assertIn(("child_title", "ఝంపక"), found)
+        self.assertEqual({t for _, t in found}, {"ఝంపక"})
         self.assertEqual(inline("సభలో కుమారి ఝంపక గారు ప్రసంగించారు."), [])
         self.assertEqual(inline("అమ్మమ్మ చెప్పే కృష్ణశతకం, కుమారి శతకం పద్యాలు."), [])
         self.assertEqual(inline("రాజు కుమారి ఝంపక అందమైనది."), [])  # "daughter", not a title
 
     def test_my_name_labels_and_illustrators(self):
-        self.assertEqual(inline("అప్పుడు అతను అన్నాడు: నా పేరు ఝంపక టుంకిరి. నేను బడికి వెళతాను."),
+        # "నా పేరు" names a child in a child's piece, or next to a class
+        self.assertEqual(inline("అప్పుడు అతను అన్నాడు: నా పేరు ఝంపక టుంకిరి. నేను బడికి వెళతాను.", piece="children"),
                          [("my_name", "ఝంపక టుంకిరి")])
+        self.assertIn(("my_name", "ఝంపక టుంకిరి"), inline("నా పేరు ఝంపక టుంకిరి. నేను 5వ తరగతి చదువుతున్నాను."))
+        # elsewhere (an adult's account, a story) the name is shown
+        self.assertEqual(inline("అప్పుడు అతను అన్నాడు: నా పేరు ఝంపక టుంకిరి. నేను బడికి వెళతాను."), [])
         self.assertEqual(inline("బాలుడు : ఝంపక ఫలానా\nకథ ఇక్కడ మొదలవుతుంది."), [("child_label", "ఝంపక ఫలానా")])
         self.assertEqual(inline("బాలుడు : “అమ్మా నాకు ఆకలి”"), [])  # a line of a play
         self.assertEqual(inline("బొమ్మలు : ఢంకిణి, నగరం"), [("illustrator", "ఢంకిణి")])
@@ -268,8 +274,8 @@ class ChildNamesInLines(unittest.TestCase):
         text = "పోటీలో విద్యార్థులు ఝంపక, టుంకిరి\nసాయి, ఢంకిణి, శ్రీ ఫలానా మరియూ నగరం విద్యార్థులు పాల్గొన్నారు."
         self.assertEqual([t for _, t in inline(text, ("సాయి", "నగరం"))],
                          ["ఝంపక", "టుంకిరి\nసాయి", "ఢంకిణి", "శ్రీ ఫలానా"])
-        text = "బాలవికాస్ గురువులు ఝంపక, టుంకిరి గారు, ఢంకిణి పాల్గొన్నారు."
-        self.assertEqual(inline(text), [("guru_list", "ఝంపక"), ("guru_list", "టుంకిరి"), ("guru_list", "ఢంకిణి")])
+        # gurus are adults: names shown
+        self.assertEqual(inline("బాలవికాస్ గురువులు ఝంపక, టుంకిరి గారు, ఢంకిణి పాల్గొన్నారు."), [])
         self.assertEqual(inline("ఆ పూర్వ విద్యార్థి ఝంపక, ఊరులో ఉంటాడు."), [("student_name", "ఝంపక")])
         # Lists of things and virtues are not names.
         self.assertEqual(inline("విద్యార్థులు మర్యాద, సహనము, పరోపకారము అలవరుచుకోవాలి.", ("మర్యాద",)), [])
@@ -318,19 +324,22 @@ class ProtectedSections(unittest.TestCase):
 
     def test_sections_from_title_or_series(self):
         p = x.default_protection()
-        self.assertTrue(p.section("మీ పేజీ", None))
-        self.assertTrue(p.section("మీ పేజి - ఝంపక కథ", None))
-        self.assertTrue(p.section("ఏదో శీర్షిక", "అభిప్రాయ వేదిక"))
+        # children's sections only (drawings, interviews with children, quiz answers)
+        self.assertTrue(p.section("నా బొమ్మ", None))
+        self.assertTrue(p.section("ఏదో శీర్షిక", "నా బొమ్మలు"))
         self.assertTrue(p.section("పిల్లల కవితలు", None))
+        # readers' and adults' sections are searchable like any other (names shown)
+        self.assertFalse(p.section("మీ పేజీ", None))
+        self.assertFalse(p.section("ఏదో శీర్షిక", "అభిప్రాయ వేదిక"))
+        self.assertFalse(p.section("స్వామితో నా అనుభవం", None))
         self.assertFalse(p.section("సాయి మాట", "సాయిమాట"))
 
     def test_export_protected_column_and_public_titles(self):
         p = x.default_protection()
         self.assertTrue(p.section("పల్లెసీమలు - పిల్లగాలులు", None))
         self.assertTrue(p.section("పల్లె సీమలు - పిల్లగాలులు", None))
-        self.assertEqual(p.public_title("మీ పేజీ - ఝంపక కథ", None), "మీ పేజీ")
-        self.assertEqual(p.public_title("ఝంపక బొమ్మ", "మీ పేజీ"), "మీ పేజీ")
-        self.assertEqual(p.public_title("మీ పేజీ", None), "మీ పేజీ")
+        self.assertEqual(p.public_title("ఝంపక బొమ్మ", "నా బొమ్మ"), "నా బొమ్మ")
+        self.assertEqual(p.public_title("నా బొమ్మ", None), "నా బొమ్మ")
 
     def test_catalogue_config_is_read(self):
         tmp = Path(tempfile.mkdtemp(prefix="export-d1-prot-"))
@@ -526,10 +535,10 @@ class EndToEnd(unittest.TestCase):
             ("c3", "2002-01", "02_serial", "heading", "స్వామి కథ", 1),
         ]
         make_source(self.db, articles, catalog)
-        # An uncleared adult (catalogue/authors.local.json shape).
+        # A person hidden on request (catalogue/authors.local.json shape, an id in hidden_ids).
         self.local = self.tmp / "authors.local.json"
         self.local.write_text(json.dumps({"authors": [
-            {"id": "u1", "name": "ఢ. ఝుంఝుమ", "aliases": ["ఝుంఝుమ గోరింక"], "visibility": "local"},
+            {"id": "u1", "name": "ఢ. ఝుంఝుమ", "aliases": ["ఝుంఝుమ గోరింక"], "visibility": "hidden"},
         ]}, ensure_ascii=False), encoding="utf-8")
         self.catalogue = self.tmp / "catalogue.json"
         self.catalogue.write_text(json.dumps({
@@ -565,76 +574,78 @@ class EndToEnd(unittest.TestCase):
     def bodies(self, conn) -> str:
         return "\n".join(r[0] for r in conn.execute("SELECT body || title || coalesce(series, '') FROM articles"))
 
-    def test_default_names_nobody(self):
+    def test_names_shown_without_a_catalogue(self):
+        """Names shown: adults' bylines stay; only a child's name goes."""
         manifest, conn = self.run_export()
         text = self.bodies(conn) + "\n".join(r[0] for r in conn.execute("SELECT text FROM catalog"))
-        for name in ("టుంకిరి", "ఢంకిణి", "నగరం"):
-            # నగరం only ever follows a byline here, so it must be gone too.
-            self.assertNotIn(name, text, name)
+        # The child (a class, a child's title "కు.") is hidden everywhere ...
+        self.assertNotIn("ఢంకిణి", text)
+        # ... adults' bylines stay, and nothing is withheld whole
+        self.assertIn("సహకారం : ఝ. ", text)
+        self.assertIn("ఫలానా, నగరం.", text)
         self.assertEqual(conn.execute("SELECT count(*) FROM catalog WHERE kind = 'author'").fetchone()[0], 0)
         credits = dict(conn.execute("SELECT article_id, credit FROM articles WHERE edition_id LIKE '2002-%'"))
         self.assertEqual(list(credits.values()), ["individual", "individual", "individual", None])
         residual = manifest["privacy"]["residual"]
         self.assertEqual(set(residual.values()), {0})
-        self.assertLessEqual({"grade_lines", "child_sequences", "local_names", "withheld_bodies"}, set(residual))
-        # The poem ("<name>,", a grade line, "<town>.") and the reader's piece
-        # ("కు. <name>, <town>.") are a child's: no body text, a generic title.
+        self.assertLessEqual({"child_byline_titles", "child_sequences", "local_names"}, set(residual))
+        self.assertNotIn("withheld_bodies", residual)
+        # The poem keeps its text and title; its byline ("<name>,", a class, "<town>.") goes.
         rows = {r[0]: r[1:] for r in conn.execute("SELECT article_id, title, body FROM articles")}
-        self.assertEqual(rows["2002-01-a01"], ("బాలల రచన", ""))
-        self.assertEqual(rows["2002-02-a01"], ("బాలల రచన", ""))
-        self.assertEqual(manifest["privacy"]["withheld_pieces"]["child"], 2)
-        # Nothing uncertain is listed without an allowlist: it is dropped.
+        self.assertEqual(rows["2002-01-a01"], ("శీర్షిక", "చిన్న కవిత పంక్తి\n"))
+        self.assertEqual(rows["2002-02-a01"][1], "నా అనుభవం ఇది. … గారు చెప్పారు.\n")
+        self.assertEqual(manifest["privacy"]["child_rule_pieces"]["child"], 2)
+        self.assertEqual(manifest["meta"]["authors"], "names-shown-none")
         self.assertEqual(manifest["privacy"]["review_items"], 0)
         review = json.loads((self.tmp / "out" / "privacy_review.json").read_text(encoding="utf-8"))
         self.assertEqual(review["items"], [])
 
-    def test_common_word_child_name_is_dropped_at_short_lines_not_listed(self):
+    def test_a_common_word_that_is_also_a_childs_name_stays(self):
         manifest, conn = self.run_export()
-        review = json.loads((self.tmp / "out" / "privacy_review.json").read_text(encoding="utf-8"))
-        self.assertEqual(review["items"], [])
-        # Each of the 14 short lines where the name stands as a byline would
-        # is dropped instead of listed for review ...
-        self.assertEqual(manifest["privacy"]["lines_dropped"]["name_line"], 14)
-        self.assertEqual(conn.execute("SELECT count(*) FROM articles WHERE body LIKE 'ఝంపక%'").fetchone()[0], 0)
-        # ... and the common word stays in running text.
+        # The child's byline line goes ...
+        self.assertNotIn("ఝంపక", conn.execute("SELECT body FROM articles WHERE article_id = '2002-01-a01'").fetchone()[0])
+        # ... but the common word stays everywhere else, also on a short line of its own.
+        self.assertEqual(conn.execute("SELECT count(*) FROM articles WHERE body LIKE 'ఝంపక%'").fetchone()[0], 14)
         self.assertEqual(conn.execute("SELECT count(*) FROM articles WHERE body LIKE '%ఝంపక%'").fetchone()[0], 26)
+        self.assertEqual(manifest["privacy"]["lines_dropped"]["name_line"], 0)
 
-    def test_catalogue_allowlist_names_the_serial_author_only(self):
-        manifest, conn = self.run_export("--authors-allowlist", str(self.catalogue))
+    def test_the_catalogue_credits_its_named_authors(self):
+        manifest, conn = self.run_export("--catalogue-json", str(self.catalogue))
         rows = {r[0]: r[1:] for r in conn.execute("SELECT article_id, credit, credit_names, body FROM articles")}
         serial = rows["2002-01-a02"]
-        self.assertEqual(serial[0], "serial")
+        self.assertEqual(serial[0], "serial")  # "serial" is the API's word for a named author
         self.assertEqual(json.loads(serial[1]), ["ఝ. టుంకిరి ఫలానా"])
-        self.assertIn("ఝ. టుంకిరి ఫలానా, నగరం.", serial[2])  # the serial byline stays
+        self.assertIn("ఝ. టుంకిరి ఫలానా, నగరం.", serial[2])
         self.assertEqual(rows["2002-02-a01"][0], "individual")
-        self.assertNotIn("ఢంకిణి", self.bodies(conn))
+        self.assertNotIn("ఢంకిణి", self.bodies(conn))  # the child
         authors = [r[0] for r in conn.execute("SELECT text FROM catalog WHERE kind = 'author'")]
         self.assertEqual(authors, ["ఝ. టుంకిరి ఫలానా"])
-        self.assertEqual(manifest["meta"]["authors"], "allowlist-catalogue:1")
+        self.assertEqual(manifest["meta"]["authors"], "names-shown-catalogue:1")
         self.assertEqual(manifest["credits"]["serial"], 1)
 
-    def test_protected_sections_and_uncredited_serial_bylines(self):
-        manifest, conn = self.run_export("--authors-allowlist", str(self.catalogue))
+    def test_readers_sections_are_searchable_and_uncredited_bylines_stay(self):
+        manifest, conn = self.run_export("--catalogue-json", str(self.catalogue))
         rows = {r[0]: r[1:] for r in conn.execute(
-            "SELECT article_id, credit, title, body FROM articles WHERE edition_id LIKE '2005-%'")}
-        # A readers' section: no body text, the section's name as its title.
-        self.assertEqual(rows["2005-01-a01"], ("individual", "మీ పేజీ", ""))
-        self.assertEqual(rows["2005-02-a01"], ("individual", "శీర్షిక", "వ్యాసం పంక్తి ఇక్కడ ఉంది అందరికీ తెలుసు.\n"))
-        dropped = manifest["privacy"]["lines_dropped"]
-        self.assertEqual(dropped["serial_elsewhere"], 1)
-        self.assertEqual(manifest["privacy"]["withheld_pieces"]["protected"], 1)
+            "SELECT article_id, title, body FROM articles WHERE edition_id LIKE '2005-%'")}
+        # A readers' section keeps its text and title.
+        self.assertEqual(rows["2005-01-a01"][0], "మీ పేజీ")
+        self.assertIn("నా కవిత పంక్తి ఇక్కడ ఉంది అందరికీ.", rows["2005-01-a01"][1])
+        # An adult's byline the catalogue does not credit stays in the text.
+        self.assertEqual(rows["2005-02-a01"][1],
+                         "వ్యాసం పంక్తి ఇక్కడ ఉంది అందరికీ తెలుసు.\nసహకారం : ఝ. టుంకిరి ఫలానా, నగరం.\n")
         self.assertEqual(manifest["protection"], "built-in")
-        # The review lists only the serial-author list, to confirm it.
         review = json.loads((self.tmp / "out" / "privacy_review.json").read_text(encoding="utf-8"))
-        self.assertEqual([i["reason"] for i in review["items"]], ["serial_authors"])
+        self.assertEqual(review["items"], [])
         self.assertTrue((self.tmp / "out" / "review.html").exists())
 
-    def test_front_matter_and_contact_details_are_not_exported(self):
+    def test_front_matter_is_searchable_without_contact_details(self):
         manifest, conn = self.run_export()
         rows = dict(conn.execute("SELECT article_id, body FROM articles WHERE edition_id = '2006-01'"))
-        self.assertEqual(rows, {"2006-01-a01": "", "2006-01-a02": "ఒక ప్రకటన పంక్తి ఇక్కడ ఉంది.\n"})
-        self.assertEqual(manifest["privacy"]["front_matter_lines_dropped"], 3)
-        self.assertEqual(manifest["contact_details"], {"email": 1, "phone": 0, "bank": 0, "address": 0, "lines": 1, "left": 0})
+        # the contents line keeps the drawing's title, not the child's name; the phone line goes
+        self.assertEqual(rows, {"2006-01-a01": "విషయసూచిక\nగణపతి - చి॥ …\n",
+                                "2006-01-a02": "ఒక ప్రకటన పంక్తి ఇక్కడ ఉంది.\n"})
+        self.assertEqual(manifest["contact_details"],
+                         {"email": 1, "phone": 1, "bank": 0, "address": 0, "lines": 2, "left": 0})
         # Contact details go even from an unscrubbed local export.
         manifest, conn = self.run_export("--keep-bylines")
         text = self.bodies(conn)
@@ -643,7 +654,7 @@ class EndToEnd(unittest.TestCase):
         self.assertNotIn(MOBILE, text)
         self.assertEqual(manifest["contact_details"]["left"], 0)
 
-    def test_child_names_go_everywhere_and_protected_titles_are_withheld(self):
+    def test_child_names_go_everywhere_and_adults_with_a_class_stay(self):
         pad = "ఈ పొడవైన వాక్యం ఇక్కడ ఉంది, ఇది చాలా సాధారణమైన వాక్యం అని మనకు తెలుసు, అందరికీ తెలుసు. "
         articles = [
             {"id": "01_report", "edition": "2007-01",
@@ -653,6 +664,13 @@ class EndToEnd(unittest.TestCase):
              "body": "బొమ్మ గురించి ఒక పంక్తి ఇక్కడ ఉంది అందరికీ.\n"},
             {"id": "04_serial", "edition": "2007-03", "authors": ["ఝ. టుంకిరి ఫలానా"],
              "body": "స్వామి కథ ఈ నెల కొనసాగుతుంది.\nఝ. టుంకిరి ఫలానా, నగరం.\n"},
+            # a children's section: the drawing's text stays, the child's byline goes
+            {"id": "05_drawing", "edition": "2007-04", "title": "నా బొమ్మ",
+             "body": "నా బొమ్మ గురించి ఒక పంక్తి ఇక్కడ ఉంది అందరికీ.\nగోరింక టుంటుంకి,\nనగరం.\n"},
+            # a guru who teaches a class: the adult marker wins
+            {"id": "06_guru", "edition": "2007-04", "title": "నా అనుభవం",
+             "body": "బాలవికాస్ తరగతి గురించి ఒక పంక్తి ఇక్కడ ఉంది అందరికీ.\n"
+                     "శ్రీమతి ఖంఖణి ఢుంఢుమ, 8వ తరగతి బాలవికాస్ గురువు, నగరం.\n"},
         ]
         catalog = [("c1", "2007-02", "03_page", "heading", "ఢంకిణి బొమ్మ", 1),
                    ("c2", "2007-03", "04_serial", "author", "ఝ. టుంకిరి ఫలానా", 1)]
@@ -662,42 +680,51 @@ class EndToEnd(unittest.TestCase):
             "id": "a-serial", "name": "ఝ. టుంకిరి ఫలానా",
             "entries": [{"edition": "2007-03", "ref": x.article_ref("2007-03", "04_serial"), "page": 1}],
         }]}, ensure_ascii=False), encoding="utf-8")
-        manifest, conn = self.run_export("--authors-allowlist", str(self.catalogue))
+        manifest, conn = self.run_export("--catalogue-json", str(self.catalogue))
         text = self.bodies(conn) + "\n".join(r[0] for r in conn.execute("SELECT text FROM catalog"))
-        self.assertNotIn("ఢంకిణి", text)
-        self.assertNotIn("ఝుంఝుమ", text)
+        for word in ("ఢంకిణి", "ఝుంఝుమ", "గోరింక", "టుంటుంకి"):
+            self.assertNotIn(word, text, word)
         self.assertIn("ఝ. టుంకిరి ఫలానా, నగరం.", text)
-        self.assertEqual(conn.execute("SELECT title FROM articles WHERE article_id = '2007-02-a02'").fetchone()[0],
-                         "మీ పేజీ")
+        self.assertIn("శ్రీమతి ఖంఖణి ఢుంఢుమ, 8వ తరగతి బాలవికాస్ గురువు, నగరం.", text)
+        rows = {r[0]: r[1:] for r in conn.execute("SELECT article_id, title, body FROM articles")}
+        self.assertEqual(rows["2007-02-a02"][0], "మీ పేజీ - … బొమ్మ")
+        self.assertEqual(rows["2007-04-a01"][0], "నా బొమ్మ")
+        self.assertIn("నా బొమ్మ గురించి ఒక పంక్తి ఇక్కడ ఉంది అందరికీ.", rows["2007-04-a01"][1])
         privacy = manifest["privacy"]
-        self.assertEqual(privacy["titles_withheld"], 1)
+        self.assertEqual(privacy["child_rule_pieces"]["children"], 1)
         self.assertGreaterEqual(privacy["child_words_blanked"], 1)
         self.assertEqual(set(privacy["residual"].values()), {0})
 
-    def test_plain_list_allowlist(self):
+    def test_plain_list_of_named_authors(self):
         names = self.tmp / "names.txt"
-        names.write_text("# serial authors\nఝ. టుంకిరి ఫలానా\n", encoding="utf-8")
-        manifest, conn = self.run_export("--authors-allowlist", str(names))
+        names.write_text("# named authors\nఝ. టుంకిరి ఫలానా\n", encoding="utf-8")
+        manifest, conn = self.run_export("--catalogue-json", str(names))
         credit = conn.execute("SELECT credit, credit_names FROM articles WHERE article_id = '2002-01-a02'").fetchone()
         self.assertEqual(credit, ("serial", '["ఝ. టుంకిరి ఫలానా"]'))
-        self.assertEqual(manifest["meta"]["authors"], "allowlist-list:1")
+        self.assertEqual(manifest["meta"]["authors"], "names-shown-list:1")
 
-    def test_catalogue_without_named_authors_names_nobody(self):
+    def test_catalogue_without_named_authors_credits_nobody(self):
         self.catalogue.write_text(json.dumps({"authors": [
             {"id": "individual", "name": "ఝ. టుంకిరి ఫలానా", "author": None, "contribution": "individual"},
             {"id": "x", "name": "ఝ. టుంకిరి ఫలానా", "visibility": "review"},
         ]}, ensure_ascii=False), encoding="utf-8")
-        manifest, conn = self.run_export("--authors-allowlist", str(self.catalogue))
-        self.assertNotIn("టుంకిరి", self.bodies(conn))
-        self.assertEqual(manifest["authors_allowlist"]["skipped_not_named"], 2)
+        manifest, conn = self.run_export("--catalogue-json", str(self.catalogue))
+        self.assertEqual(manifest["named_authors"]["skipped_not_named"], 2)
+        self.assertEqual(conn.execute("SELECT count(*) FROM catalog WHERE kind = 'author'").fetchone()[0], 0)
+        credit = conn.execute("SELECT credit, credit_names FROM articles WHERE article_id = '2002-01-a02'").fetchone()
+        self.assertEqual(credit, ("individual", None))
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_load_gate_needs_this_exports_data_version(self):
-        manifest, _ = self.run_export("--authors-allowlist", str(self.catalogue), "--local-authors", str(self.local))
-        self.assertGreater(manifest["privacy"]["review_items"], 0)
+        manifest, _ = self.run_export("--catalogue-json", str(self.catalogue), "--local-authors", str(self.local))
         self.assertEqual(manifest["privacy"]["running_text_policy"]["adults"], "keep")
+        # A review list with one place (the real export lists titles left blank).
+        path = self.tmp / "out" / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["privacy"]["review_items"] = 1
+        path.write_text(json.dumps(manifest), encoding="utf-8")
         series = self.tmp / "series.json"
-        series.write_text(json.dumps({"settings": {"running_text_names": "children_and_uncleared"}}), encoding="utf-8")
+        series.write_text(json.dumps({"settings": {"running_text_names": "children_and_hidden"}}), encoding="utf-8")
         load = [shutil.which("node"), str(SCRIPTS / "load-d1.mjs"), "--check", "--dir", str(self.tmp / "out"),
                 "--series-json", str(series)]
         version = manifest["meta"]["data_version"]
@@ -715,7 +742,6 @@ class EndToEnd(unittest.TestCase):
         reviewed.write_text(json.dumps({"data_version": version, "privacy_review_sha256": manifest["privacy_review_sha256"]}))
         self.assertEqual(code(), 0)
         # Any privacy residual left (a new kind included) refuses the load.
-        path = self.tmp / "out" / "manifest.json"
         saved = path.read_text(encoding="utf-8")
         changed = json.loads(saved)
         changed["privacy"]["residual"]["child_words"] = 1
@@ -761,8 +787,8 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(manifest["privacy"]["running_text_policy"]["from"], "command line")
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
-    def test_load_gate_needs_the_uncleared_adults_list(self):
-        manifest, _ = self.run_export("--authors-allowlist", str(self.catalogue))
+    def test_load_gate_needs_the_hidden_list(self):
+        manifest, _ = self.run_export("--catalogue-json", str(self.catalogue))
         self.assertFalse(manifest["privacy"]["local_authors"]["loaded"])
         load = [shutil.which("node"), str(SCRIPTS / "load-d1.mjs"), "--check", "--dir", str(self.tmp / "out"),
                 f"--reviewed={manifest['meta']['data_version']}"]
@@ -796,8 +822,9 @@ class WithheldByDefault(unittest.TestCase):
         self.assertIsNone(withheld([STORY, "ఆ రోజు 5వ తరగతి పిల్లలు పాటలు పాడారు. అందరూ సంతోషించారు."]))
         self.assertIsNone(withheld([STORY, "ఝ. టుంకిరి ఫలానా, నగరం."]))
 
-    def test_readers_section(self):
-        self.assertEqual(withheld([STORY], title="మీ పేజీ"), "protected")
+    def test_childrens_section_but_not_readers_section(self):
+        self.assertEqual(withheld([STORY], title="నా బొమ్మ"), "protected")
+        self.assertIsNone(withheld([STORY], title="మీ పేజీ"))
 
 
 def default_drops(body: str, **kw) -> list[tuple[str, str]]:
@@ -861,7 +888,8 @@ class FlaggedLines(unittest.TestCase):
 
 class MyNameAndRunningText(unittest.TestCase):
     def test_my_name_with_initials_even_if_a_common_word_and_my_village(self):
-        found = inline("నా పేరు ఝ. ఢంకిణి. మా ఊరు గోరింకపల్లి. నేను బడికి వెళ్తాను.", common=("ఢంకిణి",))
+        found = inline("నా పేరు ఝ. ఢంకిణి. మా ఊరు గోరింకపల్లి. నేను బడికి వెళ్తాను.", common=("ఢంకిణి",),
+                       piece="children")
         self.assertEqual(found, [("my_name", "ఝ. ఢంకిణి"), ("my_name", "గోరింకపల్లి")])
 
     def test_a_riddle_is_not_a_name(self):
@@ -911,9 +939,14 @@ class ChildrenInRunningText(unittest.TestCase):
         self.assertEqual(got, [("child_named_real", "గోరింక")])
 
     def test_the_writers_own_children_and_kin(self):
-        self.assertEqual(self.found("మా పిల్లలు ఇద్దరు (ఝంపక, టుంకిరి) వచ్చారు."),
+        # in a parent's or a child's piece
+        kin = {"piece": "parent"}
+        self.assertEqual(set(inline("మా పిల్లలు ఇద్దరు (ఝంపక, టుంకిరి) వచ్చారు.", common=self.PROSE, **kin)),
                          {("kin_name", "ఝంపక"), ("kin_name", "టుంకిరి")})
-        self.assertEqual(self.found("ఆ రోజు మా చెల్లెలు\nఢంకిణి కూడా వచ్చింది."), {("kin_name", "ఢంకిణి")})
+        self.assertEqual(set(inline("ఆ రోజు మా చెల్లెలు\nఢంకిణి కూడా వచ్చింది.", common=self.PROSE, piece="children")),
+                         {("kin_name", "ఢంకిణి")})
+        # an adult's account names their family: shown
+        self.assertEqual(self.found("మా పిల్లలు ఇద్దరు (ఝంపక, టుంకిరి) వచ్చారు."), set())
 
     def test_kin_words_that_are_not_a_name(self):
         for text in ("మా పిల్లలు పాల్గొనే భాగ్యం కలిగింది.", "నా కొడుకు చనిపోయిన తరువాత.", "మా పాప కాలికి దెబ్బ తగిలింది.",
@@ -921,7 +954,8 @@ class ChildrenInRunningText(unittest.TestCase):
             self.assertEqual([r for r in inline(text) if r[0] == "kin_name"], [], text)
         # someone else's son in a story: only in a bracket or a list of two or more
         self.assertEqual(self.found("అతని కుమారుడు ఝంపక రాజు అయ్యాడు.", "రాజు"), set())
-        self.assertEqual({t for _, t in self.found("వాళ్ళ పిల్లలు ఝంపక, టుంకిరి.")}, {"ఝంపక", "టుంకిరి"})
+        self.assertEqual({t for _, t in inline("వాళ్ళ పిల్లలు ఝంపక, టుంకిరి.", common=self.PROSE, piece="parent")},
+                         {"ఝంపక", "టుంకిరి"})
 
     def test_a_role_in_a_play_and_a_girl_whose_name_is(self):
         self.assertEqual(self.found("కృష్ణుని పాత్ర వేస్తున్న ఝంపక చాలా బాగా నటించాడు.", "కృష్ణుని"),
@@ -983,7 +1017,7 @@ class MoreLinesDropped(unittest.TestCase):
         self.assertEqual(x.protected_name_line("ఝంపక టుంకిరి - నగరం"), "ఝంపక టుంకిరి")
         riddle = "పజిల్\nనా పేరు చెప్తారా?\n\nనా పేరుకు 16 అక్షరాలు. క్రింది ఆధారాలతో నాపేరు కనుక్కోండి.\n"
         self.assertEqual(x.child_name_parts(riddle, False, x.default_protection(), x.Approved([], {}), {}, set()), [])
-        self.assertEqual(inline("నా పేరు తారా. నేను బడికి వెళ్తాను."), [("my_name", "తారా")])
+        self.assertEqual(inline("నా పేరు తారా. నేను బడికి వెళ్తాను.", piece="children"), [("my_name", "తారా")])
 
 
 class MorePiecesWithheld(unittest.TestCase):
@@ -1028,6 +1062,78 @@ class RunningTextPolicy(unittest.TestCase):
         self.assertIsNone(x.running_text_setting(None))
 
 
+def drops(body: str, kind: str | None = None) -> list[tuple[str, str]]:
+    return [(body[s:e].strip(), r) for s, e, r in x.child_drops(body, kind)]
+
+
+class NamesShown(unittest.TestCase):
+    """Names are shown; only a name next to a clear child marker goes."""
+
+    def test_an_adult_marker_wins_over_a_child_marker(self):
+        for line in ("శ్రీమతి ఢంకిణి ఫలానా, 8వ తరగతి ఉపాధ్యాయిని", "ఢంకిణి ఫలానా, బాలవికాస్ గ్రూప్ 3 గురువు, నగరం.",
+                     "సమర్పణః ఢంకిణి ఫలానా, గ్రూపు3 బాలవికాస్ గురువు,", "ఢంకిణి ఫలానా గారు, 8వ తరగతి, నగరం."):
+            self.assertTrue(x.adult_byline(line), line)
+            self.assertFalse(x.child_byline_line(line), line)
+        self.assertTrue(x.child_byline_line("ఢంకిణి ఫలానా, 8వ తరగతి, నగరం."))
+        # a former or college student is not clearly a child
+        self.assertEqual(drops(f"{STORY}\nఢంకిణి ఫలానా, బాలవికాస్ పూర్వ విద్యార్థిని, నగరం.\n"), [])
+        self.assertEqual(drops(f"{STORY}\nఢంకిణి ఫలానా, నగరం కళాశాల విద్యార్థిని, ఊరు.\n"), [])
+
+    def test_an_age_counts_only_in_a_byline(self):
+        for line in ("రాముడు 14సం॥ అరణ్య వాసం చేశాడు.", "సత్యానికి 12 సంవత్సరాల వయస్సు అప్పుడు.",
+                     "బాల వికాస్\u200cలో నా 9సం॥రాల ప్రయాణం"):
+            self.assertFalse(x.child_byline_line(line), line)
+            self.assertEqual(inline(f"{STORY} {line}"), [], line)
+
+    def test_a_title_above_a_childs_byline_stays(self):
+        body = "బాల వికాస్\u200cలో నా 9సం॥రాల ప్రయాణం\n\nఢంకిణి ఫలానా, గ్రూప్ 4, నగరం.\n" + STORY + "\n"
+        got = drops(body)
+        self.assertEqual([t for t, _ in got], ["ఢంకిణి ఫలానా, గ్రూప్ 4, నగరం."])
+        # a name line running on into the class line goes with it
+        self.assertEqual([t for t, _ in drops(f"{STORY}\nఢంకిణి ఫలానా,\n7వ తరగతి, నగరం.\n")],
+                         ["ఢంకిణి ఫలానా,", "7వ తరగతి, నగరం."])
+
+    def test_a_student_byline_without_a_class_number(self):
+        self.assertEqual(drops(f"{STORY}\nసమర్పణ : ఢంకిణి ఫలానా, బాలవికాస్ గ్రూప్ ,\n{STORY}\n"),
+                         [("సమర్పణ : ఢంకిణి ఫలానా, బాలవికాస్ గ్రూప్ ,", "student")])
+        # running text about Balvikas groups is not a byline
+        self.assertEqual(drops(f"{STORY}\nనిర్వహించబడతాయి. వీటిలో గ్రూప్ 1, 2, 3, విభాగాలలో\n{STORY}\n"), [])
+        self.assertEqual(drops(f"{STORY}\nబాలవికాస్ విద్యార్థినీ, విద్యార్థులు పాల్గొన్నారు.\n"), [])
+
+    def test_names_next_to_a_class_in_running_text(self):
+        self.assertEqual(inline("మా ఊరిలో ఢంకిణి అనే 7వ తరగతి విద్యార్థి ఉండేవాడు.", ("మా", "ఊరిలో")),
+                         [("child_grade", "ఢంకిణి")])
+        self.assertIn(("child_grade", "ఢంకిణి"), inline(f"{STORY} ఝంపక, ఢంకిణి 9వ తరగతి.", ("కథ",)))
+        # a sentence's last word before a full stop is not an initial
+        self.assertNotIn("కథ", "".join(t for _, t in inline(f"{STORY} ఝంపక, ఢంకిణి 9వ తరగతి.", ("కథ",))))
+        # a teacher with class numbers is not a child
+        self.assertEqual(inline("8,9,10 తరగతుల పిల్లలకు శ్రీమతి ఢంకిణి బోధిస్తారు."), [])
+
+    def test_sir_and_an_adult_after_a_blank_next_to_children(self):
+        near = "\n(దాదాపుగా పిల్లలందరూ చేతులెత్తారు)\n"
+        self.assertEqual(inline("మీకు సర్. ఝ.ఢ. టుంకిరి గారి గురించి తెలుసా?" + near), [])
+        self.assertEqual(inline("మీకు సర్. ఝ.… గారి గురించి తెలుసా?" + near), [])
+
+    def test_a_signature_before_a_childs_marker(self):
+        self.assertEqual(inline("Loads of love to Swami...... -Jhampaka (B.V student)\n"),
+                         [("child_signed", "Jhampaka")])
+
+    def test_winners_after_a_quoted_entry_title(self):
+        self.assertEqual(inline("మొదటి బహుమతి “గోరింక కథ” ఢంకిణి ఫలానా, నగరం.( మూడు సంవత్సరాల చందా)"),
+                         [("winners", "ఢంకిణి ఫలానా, నగరం.")])
+        self.assertEqual(inline("మొదటి బహుమతి “గోరింక కథ” శ్రీమతి ఢంకిణి, నగరం."), [])
+
+    def test_a_list_closed_by_children(self):
+        got = inline("ఆ ఊరి పిల్లలు ఝంపక, టుంకిరి, ఢంకిణి\nమొదలైన పిల్లలు ఒక గ్రూపుగా ఏర్పడ్డారు.", ("ఆ", "ఊరి"))
+        self.assertEqual({t for _, t in got}, {"ఝంపక", "టుంకిరి", "ఢంకిణి"})
+        self.assertEqual({r for r, _ in got}, {"child_list"})
+
+    def test_illustration_credits(self):
+        self.assertEqual([t for _, t in inline("బొమ్మలు : ఢంకిణి, రచన : ఝంపక, టుంకిరి.")],
+                         ["ఢంకిణి", "ఝంపక", "టుంకిరి"])
+        self.assertEqual(inline("బొమ్మలు : శ్రీమతి ఢంకిణి, నగరం"), [])
+
+
 import privacy_sweep as ps  # noqa: E402
 
 
@@ -1045,15 +1151,26 @@ class SweepPatterns(unittest.TestCase):
         self.assertTrue(ps.LIST_CLOSE_RE.search("ఝంపక, టుంకిరి మొదలైన పిల్లలు"))
         self.assertFalse(ps.LIST_CLOSE_RE.search("అటువంటి పిల్లలు"))
 
-    def test_review_bylines_skip_committees_and_the_mantra(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "authors_review.csv"
-            path.write_text("status,name,name_variants\nreview,ఢంకిణి ఫలానా,\nreview,శ్రీ సత్యసాయి సేవా సమితి,\n"
-                            "review,గురవే నమః,\n", encoding="utf-8")
-            names = ps.review_bylines(path, set())
-        self.assertEqual(dict(names), {"ఢంకిణి": [("ఢంకిణి", "ఫలానా")]})
-        self.assertTrue(ps.byline_hit("ఢంకిణి ఫలానా, ఊరు.", names))
-        self.assertFalse(ps.byline_hit("ఢంకిణి ఫలానా గారు మాట్లాడారు.", names))
+    def test_adult_lines_quotes_and_acronyms_are_not_childrens_bylines(self):
+        self.assertTrue(ps.adult_line("శ్రీమతి ఢంకిణి ఫలానా, 8వ తరగతి ఉపాధ్యాయిని"))
+        self.assertTrue(ps.adult_line("ఢంకిణి ఫలానా, బాలవికాస్ గురువు, నగరం."))
+        self.assertFalse(ps.adult_line("ఢంకిణి ఫలానా, 8వ తరగతి, నగరం."))
+        self.assertEqual(ps.QUOTED_RE.sub(" ", "బాలవికాస్ విద్యార్థి - ‘నీట్’ (NEET) విజయం").split(),
+                         ["బాలవికాస్", "విద్యార్థి", "-", "(", ")", "విజయం"])
+        # a subscription period is not an age
+        self.assertFalse(ps.CHILD_MARKER_RE.search("మొదటి బహుమతి (1సంవత్సరం చందా)"))
+        self.assertTrue(ps.CHILD_MARKER_RE.search("ఝంపక (9సం॥)"))
+
+    def test_a_winner_after_the_quoted_entry_title(self):
+        def after(line):
+            return [m.group(1).strip() for m in ps.PRIZE_TITLE_RE.finditer(line)]
+        self.assertEqual(after("మొదటి బహుమతి “గోరింక కథ” ఢంకిణి, ఊరు"), ["ఢంకిణి"])
+        self.assertEqual(after("మొదటి బహుమతి “గోరింక కథ” …, ఊరు"), ["…"])
+        self.assertEqual(after("‘బంగారు పతకం’ గెలుచుకున్నది"), [])  # no prize word before the quote
+
+    def test_a_list_closer_allows_one_word_between(self):
+        self.assertTrue(ps.LIST_CLOSE_RE.search("ఝంపక, టుంకిరి మొదలైన చాలామంది పిల్లలు"))
+        self.assertFalse(ps.LIST_CLOSE_RE.search("రంగోలి వంటి పోటీలలో మా పిల్లలు"))
 
     def test_folding_and_near_misses(self):
         self.assertEqual(ps.folded("ఝూంఝుమా"), ps.folded("ఝుంఝుమ"))
@@ -1063,7 +1180,7 @@ class SweepPatterns(unittest.TestCase):
 
 
 class EverywhereEndToEnd(EndToEnd):
-    """Children's names from a byline, and uncleared adults, go everywhere."""
+    """Children's names from a byline, and people hidden on request, go everywhere."""
 
     def setUp(self):
         super().setUp()
@@ -1091,7 +1208,7 @@ class EverywhereEndToEnd(EndToEnd):
         privacy = manifest["privacy"]
         self.assertEqual(set(privacy["residual"].values()), {0})
         self.assertTrue(privacy["local_authors"]["loaded"])
-        self.assertEqual(privacy["withheld_pieces"]["child"], 2)
+        self.assertEqual(privacy["child_rule_pieces"]["child"], 2)
         # Nothing of that title is left: listed for a person to restore a title.
         review = json.loads((self.tmp / "out" / "privacy_review.json").read_text(encoding="utf-8"))
         self.assertEqual([(i["reason"], i["article"]) for i in review["items"]], [("blank_title", "2008-03-a02")])
@@ -1100,12 +1217,12 @@ class EverywhereEndToEnd(EndToEnd):
         self.assertEqual(sweep["data_version"], manifest["meta"]["data_version"])
 
     # The inherited tests use the first fixture only.
-    test_default_names_nobody = test_common_word_child_name_is_dropped_at_short_lines_not_listed = None
-    test_catalogue_allowlist_names_the_serial_author_only = test_protected_sections_and_uncredited_serial_bylines = None
-    test_front_matter_and_contact_details_are_not_exported = None
-    test_child_names_go_everywhere_and_protected_titles_are_withheld = test_plain_list_allowlist = None
-    test_catalogue_without_named_authors_names_nobody = None
-    test_load_gate_needs_this_exports_data_version = test_load_gate_needs_the_uncleared_adults_list = None
+    test_names_shown_without_a_catalogue = test_a_common_word_that_is_also_a_childs_name_stays = None
+    test_the_catalogue_credits_its_named_authors = test_readers_sections_are_searchable_and_uncredited_bylines_stay = None
+    test_front_matter_is_searchable_without_contact_details = None
+    test_child_names_go_everywhere_and_adults_with_a_class_stay = test_plain_list_of_named_authors = None
+    test_catalogue_without_named_authors_credits_nobody = None
+    test_load_gate_needs_this_exports_data_version = test_load_gate_needs_the_hidden_list = None
 
 
 WORKER = SCRIPTS.parent

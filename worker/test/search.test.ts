@@ -133,6 +133,13 @@ describe("full text (P2)", () => {
     expect(highlighted(hit).join("")).toContain("ప్రేమించ");
   });
 
+  it("finds the same hits when a phone keyboard adds an invisible joiner", async () => {
+    const plain = ids(await search({ q: "ప్రేమించ", mode: "fulltext" }));
+    expect(plain).toHaveLength(1);
+    expect(ids(await search({ q: "ప్రేమించ\u200C", mode: "fulltext" }))).toEqual(plain);
+    expect(ids(await search({ q: "ప్రేమించ\u200D", mode: "fulltext" }))).toEqual(plain);
+  });
+
   it("puts a hit on the first page when the word opens the article", async () => {
     const hit = (await search({ q: "చిన్న", mode: "fulltext" })).results[0];
     expect(hit.page).toBe(3);

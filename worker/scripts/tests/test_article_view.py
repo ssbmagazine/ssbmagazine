@@ -275,7 +275,7 @@ class ArticleViewEndToEnd(unittest.TestCase):
         self.assertEqual(stats["checks"]["continued_inside"], 1)
         self.assertEqual(manifest["meta"]["readable"], "4")
         residual = manifest["privacy"]["residual"]
-        self.assertEqual(residual["withheld_view_text"], 0)
+        self.assertNotIn("withheld_view_text", residual)  # names shown: no piece is withheld for its byline
         self.assertEqual(residual["view_contact_details"], 0)
 
     def test_no_quality_report_shows_nothing(self):

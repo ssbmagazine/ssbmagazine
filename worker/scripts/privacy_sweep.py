@@ -8,34 +8,35 @@ own patterns, and shares no code with the exporter. It loads the export's
 in every exported text (titles, series, bodies, credit names, catalogue
 entries, and the article view's titles, series and paragraphs) for:
 
-  child_names     names the catalogue review lists with child markers
-                  (catalogue/out/authors_review.csv, local only), outside
+Names are shown (20 Dec 2026, replacing decision D): contributors declared
+that their names would be printed, so adults' names and bylines are not
+findings. Only a child's name, a name authors.local.json hides and contact
+details are.
+
+  child_names     names the catalogue does not name because they look like
+                  a child's (catalogue/out/authors_review.csv, local only:
+                  child markers, or only seen in children's pieces), outside
                   an adult's context ("శ్రీమతి <name>", "<name> గారు")
-  local_names     uncleared adults (catalogue/authors.local.json, local
-                  only): any two neighbouring words of a name or alias,
+  local_names     people authors.local.json hides ("visibility": "hidden",
+                  local only): any two neighbouring words of a name or alias,
                   compared with vowel length, ఱ/ర and joiners folded; and
                   near misses (one letter apart, folded) of a name word
                   after initials or before the person's place
   marker_pairs    two rare words that stand before a child marker in the
-                  source ("<name> <name>, 7వ తరగతి", "B.V. student")
+                  source ("<name> <name>, 7వ తరగతి", "B.V. student"), on a
+                  line no adult marker opens
   marker_lines    short exported lines that still read as a child's
-                  byline (a class or "B.V. student" next to a rare word)
+                  byline (a class or "B.V. student" next to a rare word),
+                  unless an adult marker opens them
   child_named     a word left before "అనే <child>" ("<name> అనే అబ్బాయి",
                   "... అనే విద్యార్థికి"): a rare one anywhere, any one in
                   a Balvikas guru's or parent's account
-  kin_named       a rare word right after a writer's own child or
-                  relative, bracketed or ending at a comma or full stop
-                  ("మా అమ్మాయి <name>.", "మా పిల్లలు (<name>, ...")
+  kin_named       in a piece signed by a parent ("<name>, పేరెంట్, <town>",
+                  read in the source), a rare word right after the
+                  writer's own child, bracketed or ending at a comma or
+                  full stop ("మా అమ్మాయి <name>.")
   child_lists     a list of rare words closed by "మొదలైన ... పిల్లలు"
                   (the closer a word of its own: not "అటువంటి")
-  parent_pieces   a piece signed by a parent ("<name>, పేరెంట్, <town>",
-                  read in the source) whose text is exported (body or
-                  article view paragraphs)
-  bylines         a name from the catalogue's review list (people it does
-                  not name, catalogue/out/authors_review.csv; not its
-                  committees, trusts and the Guru mantra) where a byline
-                  stands: a short line, or the end of a line after a wide
-                  gap or " - ", with little else on it
   prize_titles    a short line with a prize and a quoted title ("మొదటి
                   బహుమతి “<title>” ..."): competition entries' titles
   contacts        e-mail addresses, phone and bank numbers, bank labels,
@@ -46,7 +47,8 @@ It writes sweep.json next to the export: the export's data_version, the
 SHA-256 of 02_data.sql, how large each reference set was, the number of
 findings of each kind and the article ids (never the text or the names).
 load-d1.mjs refuses a remote load unless sweep.json matches the export,
-was made with the uncleared-adults list, and has no findings.
+was made with authors.local.json (the people it hides), and has no
+findings.
 
 Usage:
   python3 scripts/privacy_sweep.py <path to ssbm_archive.db> [--dir .d1-export]
@@ -86,7 +88,7 @@ HONORIFIC_RE = re.compile(
 )
 CHILD_MARKER_RE = re.compile(
     r"\d{1,2}\s*\.?\s*(?:వ|వ\.)?\s*తరగతి|\d{1,2}\s*(?:st|nd|rd|th)?\s*class\b"
-    r"|B\.?\s*V\.?\s*student|బాలవికాస్\s*విద్యార్[థధ]ి|\(\s*(?:1[0-7]|[1-9])\s*సం",
+    r"|B\.?\s*V\.?\s*student|బాలవికాస్\s*విద్యార్[థధ]ి|\(\s*(?:1[0-7]|[1-9])\s*సం(?![^)]{0,14}చందా)",
     re.IGNORECASE,
 )
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+\s?@\s?[A-Za-z0-9\-]+(?:\s?\.\s?[A-Za-z]{2,})+")
@@ -104,6 +106,31 @@ CONTACT_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 LONG_DIGITS_RE = re.compile(r"\d[\d \-]{4,}\d")
+# An adult marker on a byline line: a title of address that opens it (not
+# "శ్రీ సత్యసాయి ...", not a name such as "శ్రీనివాస్"), "గారు" in its first
+# part, or an adult role among its parts. It wins over a child marker.
+ADULT_OPEN_RE = re.compile(
+    r"^[\s\-–—(\[]*(?:(?:సేకరణ|సమర్పణ|రచన|కూర్పు)\s*[:ః\-–]{1,2}\s*)?"
+    r"(?:శ్రీమతి|శ్రీ|డా\s*॥|డా\.|డాక్టర్|ప్రొఫెసర్|Sri|Shri|Smt|Dr|Mrs|Mr|Prof)(?![\u0c00-\u0c7fA-Za-z])\.?\s*"
+    r"(?!సత్య|సాయి)",
+    re.IGNORECASE,
+)
+ADULT_ROLE_PART_RE = re.compile(
+    r"^(?:బాలవికాస్\s*)?(?:గురువు|గురువులు|గురుమాత|కన్వీనర్|కన్వీనరు|కోఆర్డినేటర్|కో-ఆర్డినేటర్|సంపాదకులు|ఉపాధ్యాయ\S*"
+    r"|ప్రధానోపాధ్యాయ\S*|టీచర్|పేరెంట్\S*|parents?|పూర్వ\s*విద్యార్[థధ]ి\S*|guru|convenor|convener|teacher)"
+    r"(?![\u0c00-\u0c7fA-Za-z])",
+    re.IGNORECASE,
+)
+
+
+def adult_line(line: str) -> bool:
+    """Does an adult marker open this byline-like line (see ADULT_OPEN_RE)?"""
+    if ADULT_OPEN_RE.match(line):
+        return True
+    parts = [p.strip(" .-–—:;()[]") for p in re.split(r"[,;(]", line.strip().lstrip("-–—([ "))]
+    if parts and re.search(r"గార(?:ు|ి)(?![\u0c00-\u0c7f])", parts[0]):
+        return True
+    return any(ADULT_ROLE_PART_RE.match(p) for p in parts[1:4] if p)
 # Words before a school's name are not a child's name ("<name> <name> స్కూలు").
 SCHOOL_WORDS = {"స్కూలు", "స్కూల్", "పాఠశాల", "పాఠశాలలో", "విద్యాలయం", "విద్యాలయ", "కళాశాల", "School", "school",
                 "College", "college", "Vidyalaya"}
@@ -282,9 +309,11 @@ def review_children(path: Path | None, df: collections.Counter, serial: set[str]
     out = set()
     with path.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
-            child = row.get("child_markers") not in ("", "0", None) or (row.get("why_not_published") or "").startswith(
-                "appears in a protected"
-            )
+            if row.get("status") in ("public", "public_serial", "named"):
+                continue  # an adult the catalogue names
+            why = row.get("why_not_published") or ""
+            child = row.get("child_markers") not in ("", "0", None) or why.startswith(
+                ("appears in a protected", "child", "only in children's"))
             if not child:
                 continue
             names = [row.get("name") or ""] + [v for v in re.split(r"\s*[|;]\s*", row.get("name_variants") or "") if v]
@@ -311,14 +340,16 @@ def local_names(path: Path | None, df: collections.Counter) -> set[tuple[str, ..
 
 
 def local_people(path: Path | None) -> list[tuple[list[str], str]] | None:
-    """(names and aliases, place) of each uncleared adult, or None without the file."""
+    """(names and aliases, place) of each person authors.local.json hides
+    ("visibility": "hidden"; its "review" entries only merge spellings), or
+    None without the file."""
     if not path or not path.is_file():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
     authors = data.get("authors") if isinstance(data, dict) else data
     out = []
     for author in authors or []:
-        if not isinstance(author, dict):
+        if not isinstance(author, dict) or author.get("visibility") != "hidden":
             continue
         names = [author.get("name") or ""]
         for alias in author.get("aliases") or []:
@@ -365,58 +396,15 @@ KIN_SWEEP_RE = re.compile(
     r"(?:ఇద్దరు|ముగ్గురు)?\s*(\(?)\s*([\u0c00-\u0c7f]{3,})(?:\s+([\u0c00-\u0c7f]{3,}))?\s*([,.)]?)"
 )
 VERBISH = ("ాడు", "ారు", "ింది", "ంది", "ుతూ", "తాడు", "తుంది", "తారు", "ాను", "ాము", "లేదు", "డం", "గా", "లో", "ము")
-LIST_CLOSE_RE = re.compile(r"(?<![\u0c00-\u0c7f])(?:మొదలైన|మొదలగు|వంటి|తదితర)\s+(?:\S+\s+){0,2}?(?:పిల్లలు|విద్యార్థులు|చిన్నారులు|బాలలు)")
+LIST_CLOSE_RE = re.compile(r"(?<![\u0c00-\u0c7f])(?:మొదలైన|మొదలగు|వంటి|తదితర)\s+(?:\S+\s+)?(?:పిల్లలు|విద్యార్థులు|చిన్నారులు|బాలలు)")
+# Quoted words and Latin acronyms are not names ("‘నీట్’ (NEET) విజయం").
+QUOTED_RE = re.compile(r"[“‘\"'][^”’\"'\n]{0,80}[”’\"']|\b[A-Z]{2,}\b")
+# A clause or sentence break before a marker: the pair must follow it.
+PAIR_CUT_RE = re.compile(r"[.!?;:।|\d]")
 PARENT_PART_RE = re.compile(r"^(?:బాలవికాస్\s*)?(?:పేరెంట్|పేరెంట్స్|parents?)$", re.IGNORECASE)
-PRIZE_TITLE_RE = re.compile(r"బహుమతి\S*\s*[:\-–ః]?\s*[“\"‘']")
-TAIL_RE = re.compile(r"\S(?:\s{6,}|\s[-–—]\s)(\S.*)$")
-STOP = {"సాయి", "బాబా", "స్వామి", "శ్రీ", "భగవాన్", "సత్యసాయి", "ఆ", "ఈ", "ఒక", "ఆమె", "అతను"}
-# Committees and trusts on the review list are not people.
-INSTITUTION = {"సమితి", "సమితులు", "సంస్థ", "సంస్థలు", "సంస్థల", "ట్రస్ట్", "మండలి", "సంఘం", "కేంద్రం", "విద్యాలయం",
-               "పాఠశాల", "ఆశ్రమం", "ఆర్గనైజేషన్", "సేవాదళ్", "samithi", "samiti", "trust", "organisation",
-               "organization"}
-# Nor is the Guru mantra ("తస్మై శ్రీ గురవే నమః"), which the list holds once.
-PRAYER = {"గురవే", "నమః", "గురవేనమః"}
-
-
-def review_bylines(path: Path | None, serial: set[str]) -> dict[str, list[tuple[str, ...]]]:
-    """Names (two or more words) of the people the catalogue lists for
-    review and does not name, by their first word."""
-    out: dict[str, list[tuple[str, ...]]] = collections.defaultdict(list)
-    if not path or not path.is_file():
-        return out
-    with path.open(encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            if row.get("status") != "review":
-                continue
-            names = [row.get("name") or ""] + [v for v in re.split(r"\s*[|;]\s*", row.get("name_variants") or "") if v]
-            for name in names:
-                toks = tuple(tokens(strip_honorifics(re.split(r"[,(]", name)[0])))
-                if len(toks) >= 2 and any(code_points(t) >= 3 for t in toks) and not all(t in serial for t in toks) \
-                        and not any(t.lower().rstrip("s") in INSTITUTION or t.lower() in INSTITUTION for t in toks) \
-                        and not any(t in PRAYER for t in toks) \
-                        and toks not in out[toks[0]]:
-                    out[toks[0]].append(toks)
-    return out
-
-
-def byline_hit(text: str, names: dict[str, list[tuple[str, ...]]]) -> bool:
-    """A review-list name where a byline stands: a short line, or a line's
-    tail after a wide gap or " - ", with at most 3 other words and no గారు."""
-    for line in text.split("\n"):
-        spots = [line] if len(line.strip()) <= 60 else []
-        tail = TAIL_RE.search(line)
-        if tail and len(tail.group(1).strip()) <= 50:
-            spots.append(tail.group(1))
-        for spot in spots:
-            toks = tokens(spot)
-            for i, t in enumerate(toks):
-                for seq in names.get(t, ()):
-                    if tuple(toks[i:i + len(seq)]) != seq:
-                        continue
-                    after = toks[i + len(seq)] if i + len(seq) < len(toks) else ""
-                    if len(toks) - len(seq) <= 3 and not ADULT_AFTER.match(after):
-                        return True
-    return False
+PRIZE_TITLE_RE = re.compile(r"బహుమతి\S*\s*[:\-–ః]?\s*[“\"‘'][^”\"’'\n]{1,80}[”\"’']+[ \t]*([^,(\n]{0,40})")
+STOP = {"సాయి", "బాబా", "స్వామి", "శ్రీ", "భగవాన్", "సత్యసాయి", "ఆ", "ఈ", "ఒక", "ఆమె", "అతను",
+        "Sai", "Baba", "Swami", "Bhagawan", "Bhagavan", "Sathya", "Love", "Loads"}
 
 
 def export_ids(source: sqlite3.Connection) -> dict[tuple[str, str], str]:
@@ -463,13 +451,16 @@ def marker_pairs(source: sqlite3.Connection, df: collections.Counter, serial: se
             if len(line.strip()) > SHORT_LINE:
                 continue
             m = CHILD_MARKER_RE.search(line)
-            if not m:
+            if not m or adult_line(line):
                 continue
-            before = tokens(line[: m.start()])[-4:]
+            head = line[: m.start()]
+            cut = max((c.end() for c in PAIR_CUT_RE.finditer(head)), default=0)
+            before = tokens(QUOTED_RE.sub(" ", head[cut:]))[-3:]
             if any(w in SCHOOL_WORDS for w in before):
                 continue
             for a, b in zip(before, before[1:]):
                 if all(code_points(w) >= 2 for w in (a, b)) and name_like((a, b), df) and max(df.get(w, 0) for w in (a, b)) <= COMMON \
+                        and not any(w.endswith(VERBISH + ("తో",)) or (w.isascii() and not w[:1].isupper()) for w in (a, b)) \
                         and not (a in serial and b in serial):
                     out.add((a, b))
     return out
@@ -510,8 +501,11 @@ def sweep(source_path: Path, export_dir: Path, local_path: Path | None, review_c
     for seq in pairs:
         articles["marker_pairs"] |= corpus.find(seq, adults_ok=True)
 
-    review_names = review_bylines(review_csv, serial)
     numbers = contact_numbers(source)
+    # Kin names count only in a parent's piece (read in the source).
+    parents = parent_signed(source)
+    ids = export_ids(source) if parents else {}
+    parent_docs = {ids[key] for key in parents if key in ids}
     for (doc_id, text), toks in zip(corpus.docs, corpus.toks):
         text = norm(text)
         if people and local_near_misses(text, people):
@@ -521,18 +515,19 @@ def sweep(source_path: Path, export_dir: Path, local_path: Path | None, review_c
             w = m.group(1)
             if w not in STOP and (real or df.get(w, 0) <= COMMON):
                 articles["child_named"].add(doc_id)
-        for m in KIN_SWEEP_RE.finditer(text):
+        for m in (KIN_SWEEP_RE.finditer(text) if doc_id in parent_docs else ()):
             whose, bracket, w, w2, end = m.groups()
             own = whose in ("మా", "నా")
             if df.get(w, 0) <= RARE and not w.endswith(VERBISH) and w not in STOP \
                     and (bracket or (end if own else end == ",")) and not (w2 and w2.endswith(VERBISH)):
                 articles["kin_named"].add(doc_id)
         for m in LIST_CLOSE_RE.finditer(text):
+            # a list: the last three comma parts are short and one holds a rare word
             before = text[max(0, m.start() - 160): m.start()]
-            if before.count(",") >= 2 and any(df.get(w, 0) <= RARE for w in tokens(before) if code_points(w) >= 3):
+            parts = [p for p in re.split(r"[,;]", re.split(r"[.!?।]", before)[-1])][-3:]
+            if len(parts) >= 3 and all(len(tokens(p)) <= 3 for p in parts) \
+                    and any(df.get(w, 0) <= RARE for p in parts for w in tokens(p) if code_points(w) >= 3):
                 articles["child_lists"].add(doc_id)
-        if review_names and byline_hit(text, review_names):
-            articles["bylines"].add(doc_id)
         if EMAIL_RE.search(text) or UPI_RE.search(text) or MOBILE_RE.search(text) or LANDLINE_RE.search(text) \
                 or IFSC_RE.search(text) or BANK_LABEL_RE.search(text):
             articles["contacts"].add(doc_id)
@@ -540,27 +535,26 @@ def sweep(source_path: Path, export_dir: Path, local_path: Path | None, review_c
                              if len(digits_only(m.group(0))) >= 6):
             articles["contacts"].add(doc_id)
         for line in text.split("\n"):
-            if len(line.strip()) <= 120 and PRIZE_TITLE_RE.search(line):
-                articles["prize_titles"].add(doc_id)
+            if len(line.strip()) <= 120:
+                # a winner's name right after the quoted entry title
+                for pm in PRIZE_TITLE_RE.finditer(line):
+                    words = [w for w in tokens(pm.group(1)) if code_points(w) >= 3][:2]
+                    if words and not any(w.endswith(VERBISH) for w in words) \
+                            and any(df.get(w, 0) <= RARE and w not in STOP for w in words):
+                        articles["prize_titles"].add(doc_id)
             # a byline's shape: short, with a comma or bracket, or opening with a dash
-            if len(line.strip()) <= 60 and CHILD_MARKER_RE.search(line) and re.search(r"[,(]|^\s*[-–—]", line) \
-                    and any(code_points(w) >= 3 and df.get(w, 0) <= RARE for w in tokens(line)):
-                articles["marker_lines"].add(doc_id)
-
-    # Parent-signed pieces (read in the source) must be exported without their text.
-    parents = parent_signed(source)
-    if parents:
-        ids = export_ids(source)
-        bodies = dict(db.execute("SELECT article_id, body FROM articles"))
-        shown = {row[0]: view_text(row[5]) for row in view_rows(db)}
-        for key in parents:
-            if (bodies.get(ids.get(key)) or "").strip() or shown.get(ids.get(key), "").strip():
-                articles["parent_pieces"].add(ids[key])
+            mk = CHILD_MARKER_RE.search(line) if len(line.strip()) <= 60 else None
+            if mk and re.search(r"[,(]|^\s*[-–—]", line) and not adult_line(line):
+                # the byline: the words before the marker and after it to the sentence's end
+                own = line[: mk.start()] + " " + re.split(r"[.!?।]", line[mk.end():])[0]
+                if any(code_points(w) >= 3 and df.get(w, 0) <= RARE and w not in STOP
+                       for w in tokens(QUOTED_RE.sub(" ", own))):
+                    articles["marker_lines"].add(doc_id)
 
     manifest_path = export_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
     kinds = ("child_names", "local_names", "marker_pairs", "marker_lines", "child_named", "kin_named", "child_lists",
-             "parent_pieces", "bylines", "prize_titles", "contacts")
+             "prize_titles", "contacts")
     findings = {k: len(articles.get(k, ())) for k in kinds}
     return {
         "about": "Independent privacy sweep (scripts/privacy_sweep.py): counts and article ids only, never text.",
@@ -570,7 +564,6 @@ def sweep(source_path: Path, export_dir: Path, local_path: Path | None, review_c
             "review_children": len(children) if review_csv and review_csv.is_file() else None,
             "local_names": None if local is None else len(local),
             "marker_pairs": len(pairs),
-            "review_bylines": sum(len(v) for v in review_names.values()) if review_csv and review_csv.is_file() else None,
             "parent_pieces": len(parents),
             "contact_numbers": len(numbers),
         },
@@ -586,7 +579,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dir", default=str(DEFAULT_DIR), help="export directory (default worker/.d1-export)")
     ap.add_argument("--search-repo", default=str(DEFAULT_SEARCH_REPO),
                     help="ssbm-extraction-index-search checkout (for the catalogue files)")
-    ap.add_argument("--local-authors", help="uncleared adults (default <search-repo>/catalogue/authors.local.json)")
+    ap.add_argument("--local-authors", help="people to hide (default <search-repo>/catalogue/authors.local.json)")
     ap.add_argument("--review-csv", help="catalogue review list (default <search-repo>/catalogue/out/authors_review.csv)")
     ap.add_argument("--out", help="where to write the result (default <dir>/sweep.json)")
     args = ap.parse_args(argv)
@@ -602,9 +595,9 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out) if args.out else export_dir / "sweep.json"
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     ref = result["reference"]
-    print(f"privacy sweep: reference sets: review children {ref['review_children']}, uncleared adults "
+    print(f"privacy sweep: reference sets: review children {ref['review_children']}, hidden people "
           f"{ref['local_names'] if ref['local_names'] is not None else 'MISSING'}, marker pairs {ref['marker_pairs']}, "
-          f"review bylines {ref['review_bylines']}, parent pieces {ref['parent_pieces']}, "
+          f"parent pieces {ref['parent_pieces']}, "
           f"contact numbers {ref['contact_numbers']}")
     print("privacy sweep: findings (must be 0): "
           + ", ".join(f"{k.replace('_', ' ')} {n}" for k, n in result["findings"].items())

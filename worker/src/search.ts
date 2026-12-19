@@ -135,13 +135,25 @@ function codePoints(s: string): number {
   return n;
 }
 
-/** Removes control and invisible formatting characters; keeps ZWNJ/ZWJ, which Telugu spelling uses. */
+/**
+ * Drops the invisible joiners (ZWNJ U+200C, ZWJ U+200D) that phone keyboards
+ * add at a word's end or after a vowel ("సుప్రజ\u200C" found nothing). A joiner
+ * stays only where Telugu spelling puts one and the index holds it: right
+ * after a virama and before a Telugu letter ("బాలవికాస్\u200Cలో").
+ */
+export function stripJoiners(text: string): string {
+  return text.replace(/(?<!\u0C4D)[\u200C\u200D]|[\u200C\u200D](?![\u0C00-\u0C7F])/gu, "");
+}
+
+/** Removes control and invisible formatting characters, and stray joiners (stripJoiners). */
 function cleanText(raw: string): string {
-  return raw
-    .normalize("NFC")
-    .replace(/(?![\u200C\u200D])[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return stripJoiners(
+    raw
+      .normalize("NFC")
+      .replace(/(?![\u200C\u200D])[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
 }
 
 /** Splits cleaned text into search words; quotes and stars are syntax, not text. */

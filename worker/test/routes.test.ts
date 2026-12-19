@@ -139,6 +139,16 @@ describe("/api/suggest", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
+  it("drops invisible joiners from Input Tools' candidates, so a picked word finds its hits", async () => {
+    fetchSpy.mockResolvedValue(googleReply(["సుప్రజ\u200C", "బాలవికాస్\u200Cలో"]));
+    const res = await callWith({}, `/api/suggest?q=${fresh("supraja")}`, { headers: sameOrigin });
+    expect(res.status).toBe(200);
+    const values = ((await res.json()) as SuggestBody).suggestions.map((s) => s.value);
+    expect(values).toContain("సుప్రజ");
+    expect(values).toContain("బాలవికాస్\u200Cలో");
+    expect(values.some((v) => v.endsWith("\u200C"))).toBe(false);
+  });
+
   it("cannot reach the network from tests (outboundService answers 599)", async () => {
     vi.restoreAllMocks();
     const res = await fetch("https://inputtools.google.com/request?text=a");
