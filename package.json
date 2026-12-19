@@ -7,7 +7,8 @@
     "dev": "vite --base /",
     "build": "tsc --noEmit && vite build && node scripts/spa-fallback.mjs",
     "preview": "vite preview",
-    "index-issues": "node scripts/index-issues.mjs"
+    "index-issues": "node scripts/index-issues.mjs",
+    "sync-catalogue": "node scripts/sync-catalogue.mjs"
   },
   "dependencies": {
     "@fontsource/newsreader": "^5.2.8",
