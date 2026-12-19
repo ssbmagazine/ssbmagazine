@@ -17,9 +17,10 @@
  *   so operators (AND/OR/NOT/NEAR, column filters, ^, parentheses) are
  *   literal text and malformed input cannot reach the LIKE fallback path.
  *   A trailing * on a word still asks for a prefix match in unicode61 modes.
- * - Authors (decision D): a hit names only serial authors from the
- *   export's allowlist (credit {kind: "serial", authors}); any other
- *   bylined piece is {kind: "individual"}, with no name. The exact
+ * - Authors (names shown, 20 Dec 2026): a hit names the authors the
+ *   catalogue names (credit {kind: "serial", authors}; the kind keeps its
+ *   old name); a byline it does not name, a child's for example, is
+ *   {kind: "individual"}, with no name. The exact
  *   full-text index has no authors column (scripts/export_d1.py).
  * - Results are paginated (limit + page, at most LIMITS.maxWindow deep) and
  *   carry the page to open.
@@ -385,7 +386,7 @@ export interface EditionRef {
   title: string;
 }
 
-/** Who wrote a piece: serial authors by name, anyone else never named. */
+/** Who wrote a piece: the catalogue's named authors by name; a child or a hidden person never named. */
 export type Credit = { kind: "serial"; authors: string[] } | { kind: "individual" } | null;
 
 export interface SearchHit {

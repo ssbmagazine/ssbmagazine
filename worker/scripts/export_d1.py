@@ -24,81 +24,56 @@ Row ids are year-major (year * 100000 + n, in the source order), so the
 Worker can limit a year or decade search to a rowid range that FTS5 applies
 inside the index.
 
-Children's names must not appear in public output, and only serial authors
-are named (editor's decision D): adults who write a recurring column or
-series. Every other bylined piece is credited only as an "individual
-contribution", without a name. So by default:
-  * catalogue entries of kind "author" are NOT exported, and no article
-    is credited to a name. --authors-allowlist PATH names serial authors:
-    either the search repo's catalogue/out/catalogue.json (its "authors"
-    are the named serial authors, with "aliases" and per-article "ref"s;
-    entries with "author": null or "contribution": "individual" are never
-    named) or a text file with one name per line; one-word spellings are
-    ignored. A serial author's catalogue entries are kept, and their byline
-    lines only in pieces credited to them (never in protected pieces);
-    everyone else stays scrubbed;
-  * articles get a credit: "serial" (with credit_names, the serial
-    authors' names), "individual" (a byline was found and removed, or the
-    catalogue lists the piece as an individual contribution) or NULL;
-  * byline lines are removed from article bodies: lines equal to a detected
-    author name of that article, short dash-led lines ("- name, town."),
-    standalone bylines ("<initials>. <name> <name>, <town>[, <state>].",
-    also with a title of address or "సేకరణ :", or split over two lines;
-    without initials only among the first three or last two lines), lines
-    with a child marker: a school grade ("9వ తరగతి", "7th class"), a student
-    or Balvikas group marker ("బాలవికాస్ విద్యార్థిని", "ద్వితీయవర్గం,"), a
-    child's title opening the line ("చి॥", "కుమారి") or an age closing it
-    ("9 సం॥"), and the short line just before or after such a line when it
-    looks like the rest of that byline ("<name>,");
-  * withheld by default: protected pieces (catalogue/series.json:
-    children's and readers' sections, protected titles), competition
-    entries (a competition label near the top), pieces a child wrote (a
-    child's byline at the top or the end, or a short line closing a
-    paragraph inside it, "గ్రూప్ 3 విద్యార్థిని" too) and pieces a parent
-    signed ("<name>, పేరెంట్, <town>" near the top or the end; the
-    catalogue's parent_byline) are exported WITHOUT body text and under a
-    generic title ("పాఠకుల రచన", "పోటీ రచన", "బాలల రచన"); their pages stay
-    in the edition PDF;
-  * in the other pieces, lines that could name a person are dropped by
-    default, and only the credited serial author's byline is kept: credit
-    lines ("సమర్పణ :", "రచన :", "బొమ్మ :", also at the end of a long line),
-    "<initials>. <name>, <place>." and "<name>, <place>." lines, a
-    "శ్రీమతి <name>," block of roles at the top, sign-offs ("- ఆశీస్సులతో -
-    <name>"), "<name> (<role>), <town>." lines, bylines at the end of a
-    line after a wide gap or " - ", names from the catalogue's review list
-    (catalogue/out/authors_review.csv, --review-csv) where a byline stands,
-    winners lists and prize results ("మొదటి బహుమతి “<title>” ..."), lists
-    of children closed by "మొదలైన ... పిల్లలు", letter signatures ("ఇట్లు"),
-    mail headers ("From:"), the two lines either side of a child marker,
-    and lines that the blanking left as no more than initials and blanks;
-  * the edition's front matter (contents list and masthead, which name
-    every contributor, children included) is exported without its text;
-    the contents are in the catalogue;
-  * detected author names are blanked ("…") wherever they occur: bodies,
-    titles, series and catalogue text; initials with a short name ("కె.
-    రవి") only together; a name that is a whole open title, or common
-    words, is left alone. Children's names found in any child's byline
-    (also glued, "సాయి<name>") and uncleared adults
-    (catalogue/authors.local.json, --local-authors; matched with vowel
-    length folded, and one letter off after initials or before their
-    place) are blanked everywhere. Children named in running text are
-    blanked too: "<name> అనే అబ్బాయి", a writer's own children and
-    grandchildren ("మా అమ్మాయి <name>", "మా పిల్లలు (<name>, <name>)"),
-    "<role> పాత్ర వేస్తున్న <name>", "ఒక అమ్మాయి పేరు <name>". Other adults
-    named in running text follow ONE switch, the catalogue's
-    settings.running_text_names in series.json ("children_and_uncleared":
-    they stay; "unnamed": they are blanked too); --running-text-adults
-    overrides it, the manifest records which, and load-d1.mjs refuses a
-    remote load when the export and series.json disagree;
+Names are shown (20 Dec 2026; this replaces the editor's decision D, under
+which only serial authors were named): contributors declared that their
+names would be printed, so names and bylines stay and are searchable, and
+no piece is withheld whole for privacy (front matter included). Only a
+child's name is hidden, plus the people catalogue/authors.local.json hides
+("visibility": "hidden"; --local-authors) and contact details. In detail
+(see worker/README.md, "Privacy: names shown"):
+  * credits come from the search repo's catalogue/out/catalogue.json
+    (--catalogue-json): the authors it names (every adult it can tell
+    apart) are credited by name for the articles it credits to them
+    (credit "serial", credit_names; the kind keeps its old name); a byline
+    it does not name, a child's for example, is "individual"; a one-word
+    spelling never names anyone;
+  * a child is someone clearly marked as one in byline position: a class
+    or grade, an age of 17 or under, a Balvikas student or group marker,
+    a child's title ("చి॥", "కుమారి"); adult markers win (a title of
+    address, "గారు", an adult role such as "గురువు" or "ఉపాధ్యాయిని");
+    a class or an age in running text is not a byline;
+  * child byline lines are dropped, with the "<name>," line next to one
+    that holds the rest of it, and competition prize and winners lines;
+    in a children's piece (a children's section of series.json, a
+    story-competition entry, a piece with a child's byline) every
+    byline-shaped line without an adult marker too, and a children's
+    section piece shows its section's name as its title; lines the
+    blanking left as initials and blanks go as well;
+  * a child's name inside a longer line is blanked ("…"), only the name
+    next to the marker: after a child's title, "నా పేరు" in a children's
+    piece, a child illustrator's credit, lists of students and lists closed
+    by "మొదలైన ... పిల్లలు", "<name> అనే అబ్బాయి", a writer's own children
+    ("మా అమ్మాయి <name>"), "<role> పాత్ర వేస్తున్న <name>" and the like.
+    The rare words and the word sequence of every child's name the rules
+    find are blanked wherever else they occur (also glued, "సాయి<name>");
+    named authors' words never are;
+  * the people authors.local.json hides are blanked everywhere (matched
+    with vowel length folded, and one letter off after initials or before
+    their place). Other adults named in running text follow ONE switch,
+    the catalogue's settings.running_text_names in series.json
+    ("children_and_hidden": they stay; "unnamed": they are blanked too);
+    --running-text-adults overrides it, the manifest records which, and
+    load-d1.mjs refuses a remote load when the export and series.json
+    disagree;
   * catalogue entries that carry a school grade are dropped.
 Contact details are never exported, whatever the options: e-mail addresses,
 UPI ids, phone and account numbers and bank details. A short line that has
 one is dropped (an address block); in a longer line only the detail is cut.
-What stays uncertain is resolved by dropping, not listed: privacy_review.json
-lists only pieces that lost most of their text (to check nothing valuable
-went) and the serial-author list (to confirm it), with review.html as a
-local page to read them. `load-d1.mjs --remote` refuses an export with open
-review items unless it is given --reviewed=<data_version> of this export, or
+What stays uncertain is resolved by the rules, not listed: names stay
+unless a child marker is clear. privacy_review.json lists only pieces that
+lost most of their text and titles left blank (to check nothing valuable
+went), with review.html as a local page to read them. `load-d1.mjs
+--remote` refuses an export with open review items unless it is given --reviewed=<data_version> of this export, or
 a reviewed.json next to it that records data_version and the SHA-256 of
 privacy_review.json (manifest.json has both). It also needs sweep.json from
 scripts/privacy_sweep.py (run at the end of the export unless --no-sweep):
@@ -5113,11 +5088,10 @@ def export(args) -> dict:
     html_path = out / "review.html"
     if scrub:
         review_doc = {
-            "about": "What a person confirms before a public import (see worker/README.md, 'Withheld by "
-                     "default'). heavy_drop: the export removed more than half of this piece's text; check "
-                     "in review.html (local only) that nothing of value went. blank_title: nothing of the "
-                     "title is left. serial_authors: the serial authors this export names. No text or name "
-                     "is copied here.",
+            "about": "What a person confirms before a public import (see worker/README.md, 'Review before "
+                     "a public load'). heavy_drop: the export removed more than half of this piece's text; "
+                     "check in review.html (local only) that nothing of value went. blank_title: nothing of "
+                     "the title is left. No text or name is copied here.",
             "data_version": data_version,
             "items": review,
         }

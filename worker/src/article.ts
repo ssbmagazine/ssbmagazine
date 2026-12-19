@@ -38,7 +38,7 @@ export interface ArticleView {
   /** null: the title is withheld. */
   title: string | null;
   series: { id: string; name: string; gloss: string | null } | null;
-  /** A named serial author (several joined with ", "); null for anyone else. */
+  /** The authors credited by name (several joined with ", "); null for anyone else. */
   author: string | null;
   /** Who wrote the piece, as search results give it (additive). */
   credit: Credit;

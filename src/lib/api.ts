@@ -164,7 +164,7 @@ export type Article = {
   /** null: the title is withheld. */
   title: string | null;
   series: { id: string; name: string; gloss: string | null } | null;
-  /** Only a named serial author; null otherwise. */
+  /** The authors credited by name (the catalogue's named authors); null otherwise. */
   author: string | null;
   readable: boolean;
   reason: "withheld" | "low_quality" | "no_text" | null;

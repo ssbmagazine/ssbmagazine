@@ -2,9 +2,11 @@
  * The series and authors catalogue (public/data/catalogue.json, schema v3),
  * copied from ssbm-extraction-index-search/catalogue/out by
  * `npm run sync-catalogue`; field meanings are in that repo's
- * catalogue/README.md. Only what the file says is shown: serial authors are
- * the only names, other pieces are "individual contributions" without a name,
- * and protected pieces (children's and readers' sections) have no title.
+ * catalogue/README.md. Only what the file says is shown: the names are the
+ * authors the catalogue names (every adult it can tell apart; names shown,
+ * 20 Dec 2026), other pieces are "individual contributions" without a name
+ * (a child's, or someone hidden), and a children's piece may carry its
+ * section's name instead of a title that names the child.
  *
  * `page` is the page of the edition PDF (1-based, the same numbering as the
  * reader), not the number printed on the page.
@@ -22,7 +24,7 @@ export type CatalogueEntry = {
   page: number;
   title?: string;
   part?: number;
-  /** Named serial authors (ids in Catalogue.authors). */
+  /** Named authors (ids in Catalogue.authors). */
   authors?: string[];
   author?: null;
   contribution?: "individual";
