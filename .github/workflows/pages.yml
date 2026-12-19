@@ -28,9 +28,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # The full site now runs on the Cloudflare Worker (worker/). While the
+      # repository variable PAGES_REDIRECT_TO is set, GitHub Pages only
+      # forwards old addresses there; clear it to publish the SPA again.
+      - if: vars.PAGES_REDIRECT_TO == ''
+        run: npm run build
         env:
           VITE_PDF_BASE: ${{ vars.VITE_PDF_BASE }}
+      - if: vars.PAGES_REDIRECT_TO != ''
+        run: node scripts/pages-redirect.mjs dist
+        env:
+          PAGES_REDIRECT_TO: ${{ vars.PAGES_REDIRECT_TO }}
       - if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: actions/upload-pages-artifact@v3
         with:
