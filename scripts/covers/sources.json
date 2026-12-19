@@ -1,0 +1,613 @@
+{
+  "_about": "Curated front-cover sources (read-only files; paths relative to the handoff package root). 'printed' is what the cover itself prints, read from live text where the PDF has it, otherwise read by eye (read_by). File names are not trusted. 'special_only' covers carry a one-off banner or design and are used only for their own edition. 'greyscale' sources are black-plate press copies: they confirm the printed month but are not used as thumbnails. Regions: sheet-front = bottom-right quadrant of a 1080x1440 printer sheet (fixed crop marks); artwork = largest placed image on the page, minus bleed; image = whole photo/scan, auto-trimmed. cycle_sources names the cover to borrow for a design cycle with no cover of its own when the evidence points away from the nearest cycle. spelling_overrides gives an edition's printed month spelling, read by eye, where the decoder misreads its title line.",
+  "designs": {
+    "2002-orange": "First edition (Jan 2002): Swami in a halo, lotus pond, one-colour orange print, no month printed",
+    "2002-blue": "Same layout as 2002-orange in blue; month bottom-left (Apr 2002)",
+    "2002-sunset": "Swami in a halo over a sunset, pink lotuses; month small under 'masa patrika' (Nov 2002)",
+    "2005-80th": "80th birthday special (Nov 2005): baby in a red flower on a dark background",
+    "baby-blue": "Baby in a red hibiscus, Swami top right, violet-blue background (Jan 2006 to Sep 2007)",
+    "baby-pink": "Same artwork on a pink-to-yellow background (Dec 2007, Jan 2008)",
+    "children-2008": "Swami seated with children, violet background (Nov 2008; also Nov 2009 per the 200th-edition spread)",
+    "sky": "Girl praying under a sunset sky; month centred bottom-left above the price (Apr 2010, May 2012 to Oct 2013)",
+    "2011-05-special": "Avatar-conclusion special (May 2011): Swami with a young man, banner",
+    "clouds-2013": "Swami's face in clouds, baby lower right (Nov 2013, Jan 2014)",
+    "clouds-2014-banner": "clouds-2013 with a '12th spring' banner (Feb 2014, black plate only)",
+    "kids-2014": "Swami waving over children in white (Dec 2014)",
+    "walk-2015": "Swami walking in a green field with a child (Nov 2015 to Mar 2016)",
+    "green-2019": "Swami with a child, green leaves (Nov 2019 to Jun 2020)",
+    "gurus-2020": "Gurus special, Swami with children in an oval (Nov 2020)",
+    "rainbow": "Swami with a child before a rainbow (2023 to 2025)",
+    "centenary-2025": "Centenary special (Nov 2025)"
+  },
+  "anchor_overrides": {
+    "kids-2014": "right"
+  },
+  "edition_overrides": {
+    "2002-02": {"confidence": "medium", "note": "Jan 2002 (orange) and Apr 2002 (blue) share this layout in different colours; the colour used in Feb 2002 is not known"},
+    "2002-03": {"confidence": "medium", "note": "Jan 2002 (orange) and Apr 2002 (blue) share this layout in different colours; the colour used in Mar 2002 is not known"},
+    "2007-11": {"confidence": "medium", "note": "birthday special edition: its printed cover may have carried a special banner or different art"},
+    "2014-11": {"confidence": "medium", "note": "birthday special edition: its printed cover may have carried a special banner or different art"}
+  },
+  "cycle_sources": {
+    "2004": {"source": "2002-11-scan", "note": "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005"}
+  },
+  "spelling_overrides": {
+    "2011-02": {"word": "ఫిబ్రవరి", "read_by": "anu_decoder misreads the ఫి glyph on this title line, which decodes as సబ్రవరి 2011; checked on a render of page 1"}
+  },
+  "sources": [
+    {
+      "id": "2002-01-photo",
+      "file": "04_Photos_Screenshots_and_Covers/Some covers/First cover as published.jpeg",
+      "kind": "image",
+      "region": "image",
+      "date": [2002, 1],
+      "printed": null,
+      "read_by": "editor label ('First cover as published'); the cover prints no month",
+      "design": "2002-orange",
+      "notes": "Photo of the printed copy from the editor."
+    },
+    {
+      "id": "2002-04-scan",
+      "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/BV 2002_unzipped/BV 2002/magazine_cover_2002.jpg",
+        "08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/BV 2004_unzipped/BV 2004/magazine_cover_1.jpg",
+        "08_Archive_Data/sources/mls/extracted/oldmagazines2008andsomemorecoverpages/magazine_cover_1.jpg",
+        "08_Archive_Data/sources/mls/organised/cover-art/magazine-cover-1.tif",
+        "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/historic-cover-art/cover-2002-a.jpg"
+      ],
+      "kind": "image",
+      "region": "image",
+      "printed": {"year": 2002, "month": 4, "text": "ఏప్రిల్ 2002"},
+      "read_by": "visual",
+      "design": "2002-blue",
+      "month_line": {"mode": "raster", "box_px": [40, 875, 340, 965], "word_family": "Kranthi", "digit_family": "Brahma", "anchor": "left"},
+      "notes": "Scan of a printed copy."
+    },
+    {
+      "id": "2002-11-scan",
+      "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/BV 2002_unzipped/BV 2002/First b v magazine_cover_2_jan2002.jpg",
+        "08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/BV 2004_unzipped/BV 2004/magazine_cover_2.jpg",
+        "08_Archive_Data/sources/mls/extracted/oldmagazines2008andsomemorecoverpages/magazine_cover_2.jpg",
+        "08_Archive_Data/sources/mls/organised/cover-art/magazine-cover-2.tif",
+        "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/historic-cover-art/cover-2002-jan-first.jpg"
+      ],
+      "kind": "image",
+      "region": "image",
+      "printed": {"year": 2002, "month": 11, "text": "నవంబర్ 2002"},
+      "read_by": "visual (file names say Jan 2002; the cover prints November 2002, as does the 200th-edition spread)",
+      "design": "2002-sunset",
+      "month_line": {"mode": "raster", "box_px": [765, 945, 1012, 1000], "word_family": "Kranthi", "digit_family": "Brahma", "anchor": "left"},
+      "notes": "Scan of a printed copy."
+    },
+    {
+      "id": "2005-11-photo",
+      "file": "04_Photos_Screenshots_and_Covers/Some covers/Nov 2005 80th birthday special 80 pages.jpeg",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/organised/cover-art/cover-historic-bal2.jpg",
+        "08_Archive_Data/sources/mls/organised/cover-art/special-85th-bday.tif"
+      ],
+      "kind": "image",
+      "region": "image",
+      "printed": {"year": 2005, "month": 11, "text": "నవంబర్ 2005"},
+      "read_by": "visual",
+      "design": "2005-80th",
+      "special_only": true,
+      "notes": "Photo of the printed 80th-birthday special (80 pages). The cover-art files hold the same artwork without text (one is misnamed '85th')."
+    },
+    {
+      "id": "2006-01-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+      "page": 2,
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/2006pdftitlepageofjan2006andjanfebmarchapril/balavikas_title_Jan_2006.pdf (page 2)",
+        "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf (page 2)"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2006, "month": 1, "text": "జనవరి 2006"},
+      "read_by": "visual (outlined text)",
+      "design": "baby-blue"
+    },
+    {
+      "id": "2006-06-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/COVER PAGES_unzipped/COVER PAGES/balavikas_title COVER PAGES JUNE 2006.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2006, "month": 6, "text": "జూన్ 2006"},
+      "read_by": "live text (Kranthi)",
+      "design": "baby-blue"
+    },
+    {
+      "id": "2006-12-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2006, "month": 12, "text": "డిసెంబర్ 2006"},
+      "read_by": "visual (outlined text; the file is named 2006-01 but page 1 prints December 2006)",
+      "design": "baby-blue"
+    },
+    {
+      "id": "2007-09-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/2007_B_V_ALL_PDF_FILEES/2007 B V ALL PDF  FILEES/balavikas_title_2007.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2007, "month": 9, "text": "సెప్టెంబర్ 2007"},
+      "read_by": "visual (outlined text)",
+      "design": "baby-blue"
+    },
+    {
+      "id": "2007-12-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/oldmagazinesupto20022004andcoversavailablenow199/COVER PAGES_unzipped/COVER PAGES/balavikas_title DEC 2007.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2007, "month": 12, "text": "డిసెంబర్ 2007"},
+      "read_by": "visual (outlined text)",
+      "design": "baby-pink"
+    },
+    {
+      "id": "2008-01-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/bv2008allpdfcopies/balavikas_title JAN 2008.pdf",
+        "08_Archive_Data/sources/mls/duplicates/2008-01/2008-01_1__balavikas_title_JAN_2008.pdf",
+        "08_Archive_Data/sources/mls/duplicates/2008-01/2008-01_2__balavikas_title_JAN_2008.pdf"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2008, "month": 1, "text": "జనవరి 2008"},
+      "read_by": "visual (outlined text)",
+      "design": "baby-pink"
+    },
+    {
+      "id": "2008-11-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/bv2008allpdfcopies/balavikas_title NOV 2008.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2008, "month": 11, "text": "నవంబర్ 2008"},
+      "read_by": "visual (outlined text)",
+      "design": "children-2008"
+    },
+    {
+      "id": "2010-04-photo",
+      "file": "04_Photos_Screenshots_and_Covers/Some covers/100th issue with 100 pages.jpeg",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/organised/cover-art/100th-issue-1st-cover.tif",
+        "08_Archive_Data/sources/mls/organised/cover-art/cover-page-100th-issue.tif"
+      ],
+      "kind": "image",
+      "region": "image",
+      "printed": {"year": 2010, "month": 4, "text": "ఏప్రియల్ 2010"},
+      "read_by": "visual",
+      "design": "sky",
+      "special_only": true,
+      "notes": "100th edition (100 pages). No 2010 edition is on the site; kept as evidence that the 'sky' design predates 2012."
+    },
+    {
+      "id": "2011-05-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/BALAVIKAS_TITLE - May 11.pdf",
+        "04_Photos_Screenshots_and_Covers/Some covers/May 2011 cover.jpeg"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2011, "month": 5, "text": "మే 2011"},
+      "read_by": "visual (outlined text)",
+      "design": "2011-05-special",
+      "special_only": true
+    },
+    {
+      "id": "2012-05-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 5, "text": "మే 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-06-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 6, "text": "జూన్ 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-06-grey",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2012-06-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/bv2012pdffiles/BV_TITLE - June_2012 Print copy.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 6, "text": "జూన్ 2012"},
+      "read_by": "visual (outlined text)",
+      "design": "sky",
+      "greyscale": true
+    },
+    {
+      "id": "2012-07-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+      "alt_files": ["08_Archive_Data/sources/old-uploads/98468243-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Title-July-2012.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 7, "text": "జూలై 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-08-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 8, "text": "ఆగస్టు 2012"},
+      "read_by": "visual (outlined text)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-09-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+      "alt_files": ["08_Archive_Data/sources/old-uploads/104644105-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Sep-2012-Cover-pages.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 9, "text": "సెప్టెంబర్ 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-10-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+      "alt_files": ["08_Archive_Data/sources/old-uploads/127128278-Balavikas-Title-Oct-2012.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 10, "text": "అక్టోబర్ 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-11-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 11, "text": "నవంబర్ 2012"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2012-12-grey",
+      "file": "08_Archive_Data/sources/old-uploads/117854436-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-December-2012-Title-pages.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2012, "month": 12, "text": "డిసెంబర్ 2012"},
+      "read_by": "visual (outlined text)",
+      "design": "sky",
+      "greyscale": true
+    },
+    {
+      "id": "2013-01-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/bv2013pdfjanfebmar2013/BALAVIKAS_TITLE - Jan-2013.pdf",
+        "08_Archive_Data/sources/mls/duplicates/2013-01/2013-01_2__BALAVIKAS_TITLE_-_Jan-2013.pdf"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 1, "text": "జనవరి 2013"},
+      "read_by": "visual (outlined text)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-02-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/bv2013pdfjanfebmar2013/BALAVIKAS_TITLE - Feb-2013.pdf",
+        "08_Archive_Data/sources/mls/duplicates/2013-02/2013-02_2__BALAVIKAS_TITLE_-_Feb-2013.pdf"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 2, "text": "ఫిబ్రవరి 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-03-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 3, "text": "మార్చి 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-04-grey",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-04-title.pdf",
+      "alt_files": [
+        "08_Archive_Data/sources/mls/extracted/balavikas2013pdf/BALAVIKAS_TITLE - April-2013._Press Copy.pdf",
+        "08_Archive_Data/sources/mls/duplicates/2013-04/2013-04_2__BALAVIKAS_TITLE_-_April-2013._Press_Copy.pdf"
+      ],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 4, "text": "ఏప్రియల్ 2013"},
+      "read_by": "visual (outlined text)",
+      "design": "sky",
+      "greyscale": true
+    },
+    {
+      "id": "2013-06-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/bv2013pdfmarchjunejuly2013/BALAVIKAS_TITLE - June-2013.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 6, "text": "జూన్ 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-07-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/bv2013pdfmarchjunejuly2013/BALAVIKAS_TITLE - July-2013.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 7, "text": "జూలై 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-08-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/balavikas2013pdf/BALAVIKAS_TITLE - Aug-2013.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 8, "text": "ఆగస్టు 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-09-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/bv2013septoct2013/BALAVIKAS_TITLE - Sep-2013.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 9, "text": "సెప్టెంబరు 2013"},
+      "read_by": "live text (Kranthi)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-10-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 10, "text": "అక్టోబరు 2013"},
+      "read_by": "visual (outlined text)",
+      "design": "sky"
+    },
+    {
+      "id": "2013-11-sheet",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2019/2013 BALAVIKAS_TITLE - Nov-2013 Press copy.pdf"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2013, "month": 11, "text": "నవంబరు 2013"},
+      "read_by": "visual (outlined text)",
+      "design": "clouds-2013"
+    },
+    {
+      "id": "2014-01-sheet",
+      "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2014, "month": 1, "text": "జనవరి 2014"},
+      "read_by": "live text (Kranthi)",
+      "design": "clouds-2013"
+    },
+    {
+      "id": "2014-02-grey",
+      "file": "08_Archive_Data/sources/old-uploads/305206261-Balavikas-title-Feb-2014-Press-Copy.pdf",
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2014, "month": 2, "text": "ఫిబ్రవరి 2014"},
+      "read_by": "visual (outlined text)",
+      "design": "clouds-2014-banner",
+      "greyscale": true,
+      "notes": "No February 2014 edition is on the site."
+    },
+    {
+      "id": "2014-12-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2014-12-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2019/2014 title 12-12-2014.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2014, "month": 12, "text": "డిశంబర్ 2014"},
+      "read_by": "live text (Kranthi)",
+      "design": "kids-2014"
+    },
+    {
+      "id": "2015-11-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2015-11-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2019/2015 Titles Nov 15 special issue.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2015, "month": 11, "text": "నవంబర్ 2015"},
+      "read_by": "live text (Kranthi)",
+      "design": "walk-2015",
+      "special_only": true,
+      "notes": "90th-birthday special banner. No 2015 edition is on the site."
+    },
+    {
+      "id": "2016-01-title",
+      "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2016, "month": 1, "text": "జనవరి 2016"},
+      "read_by": "live text (Kranthi)",
+      "design": "walk-2015"
+    },
+    {
+      "id": "2016-02-title",
+      "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/old-uploads/302655014-Feb-2016-balavikas-Monthly-magazine-Titles.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2016, "month": 2, "text": "ఫిబ్రవరి 2016"},
+      "read_by": "live text (Kranthi)",
+      "design": "walk-2015"
+    },
+    {
+      "id": "2016-03-title",
+      "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2016, "month": 3, "text": "మార్చి 2016"},
+      "read_by": "live text (Kranthi; the file name does not say which month)",
+      "design": "walk-2015"
+    },
+    {
+      "id": "2019-11-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2019-11-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2019/2019 Balavikas Title NOV 19.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2019, "month": 11, "text": "నవంబరు 2019"},
+      "read_by": "live text (Kranthi)",
+      "design": "green-2019",
+      "notes": "No November 2019 edition is on the site."
+    },
+    {
+      "id": "2020-01-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2020/Copy of JAN 20 Balavikas Title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2020, "month": 1, "text": "జనవరి 2020"},
+      "read_by": "live text (Kranthi)",
+      "design": "green-2019"
+    },
+    {
+      "id": "2020-02-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/2020/FEB 20 Balavikas Title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2020, "month": 2, "text": "ఫిబ్రవరి 2020"},
+      "read_by": "live text (Kranthi)",
+      "design": "green-2019"
+    },
+    {
+      "id": "2020-11-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-11-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/PDF FILES OF 2025/PDF FILES OF 2020/2020 NOV 20 GURUS SPECIAL Balavikas Title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2020, "month": 11, "text": "నవంబర్ 2020"},
+      "read_by": "visual",
+      "design": "gurus-2020",
+      "special_only": true,
+      "notes": "Same cover as the first page of the Gurutarangini special."
+    },
+    {
+      "id": "2023-11-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2023-11-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/PDF FILES OF 2023/2023 NOV 23 TITLE PAGES.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2023, "month": 11, "text": "నవంబర్ 2023"},
+      "read_by": "visual",
+      "design": "rainbow",
+      "special_only": true,
+      "notes": "Birthday-special banner."
+    },
+    {
+      "id": "2024-05-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2024-05-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/may 24 title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 5, "text": "మే 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "No May 2024 edition is on the site."
+    },
+    {
+      "id": "2025-03-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/PDF FILES OF 2025/march  title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2025, "month": 3, "text": "మార్చి 2025"},
+      "read_by": "live text (anu7 layout)",
+      "design": "rainbow"
+    },
+    {
+      "id": "2025-09-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-09-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/PDF FILES OF 2025/Sept title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2025, "month": 9, "text": "సెప్టెంబర్ 2025"},
+      "read_by": "live text (anu7 layout)",
+      "design": "rainbow",
+      "notes": "The September 2025 edition PDF already starts with this cover."
+    },
+    {
+      "id": "2025-11-title",
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-11-title.pdf",
+      "page": 1,
+      "alt_files": ["08_Archive_Data/sources/mls/extracted/ARCHIVES_2003/ARCHIVES 2003 onwards/PDF FILES OF 2025/november special issue title.pdf"],
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2025, "month": 11, "text": "నవంబర్ 2025"},
+      "read_by": "live text (anu7 layout)",
+      "design": "centenary-2025",
+      "special_only": true,
+      "notes": "Centenary special; same cover as the first page of the November 2025 special."
+    }
+  ],
+  "references": [
+    {
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2018-covers-center-spread.pdf",
+      "what": "200th-edition centre spread showing earlier covers: Apr 2002 (blue), Nov 2002 (sunset), Nov 2005 (80th), Sep 2007 (baby-blue), Nov 2009 (children), Apr 2010 (sky, 100th), May 2011, Nov 2013, Dec 2014, Nov 2015. Wavy-cropped and small; used as evidence only."
+    },
+    {
+      "file": "08_Archive_Data/sources/mls/organised/title-covers/2018-08-title.pdf",
+      "what": "August 2018 (200th edition) special cover spread. No 2018 edition is on the site."
+    },
+    {
+      "file": "04_Photos_Screenshots_and_Covers/Some covers/First edition handwritten manuscript",
+      "what": "Hand-made mock-up of the first edition (sunset with lotuses); not a printed cover."
+    },
+    {
+      "file": "08_Archive_Data/sources/mls/organised/cover-art/back-cover-2015-12.jpg",
+      "what": "Back cover (December 2015), not a front cover."
+    },
+    {
+      "file": "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/November 2026 Cover pages 27.10.26.pdf",
+      "what": "November 2026 covers (future edition; not on the site)."
+    },
+    {
+      "file": "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/SSBM new covers set 1.pdf",
+      "what": "New cover designs (not tied to a past edition)."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "_about": "Manual fixes for scripts/pdf/process_batch.py, keyed by edition id (e.g. \"2026-01\"). Pages are 1-based. Boxes are [x0, y0, x1, y1] in points in the page as displayed (origin top-left). See scripts/pdf/README.md. The inner covers set to \"art\" below have patterned or light borders that are not detected as artwork; without the override they would keep a white margin, unlike the same inner covers in other editions.",
+ "_example": {
+  "2007-05": {
+   "pad_frac": 0.03,
+   "orientation": false,
+   "skip_crop": false,
+   "skip_compress": false,
+   "pages": {
+    "30": {"mode": "template"},
+    "18": {"mode": "drop_spill"},
+    "1": {"mode": "art"},
+    "12": {"mode": "full"},
+    "14": {"box": [20, 25, 575, 815]},
+    "7": {"rotate": 90}
+   }
+  }
+ },
+ "editions": {
+  "2023-01": {"pages": {"2": {"mode": "art"}}},
+  "2024-10": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}},
+  "2025-06": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}},
+  "2026-03": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}},
+  "2026-04": {"pages": {"27": {"mode": "art"}}},
+  "2026-09": {"pages": {"2": {"mode": "art"}, "27": {"mode": "art"}}}
+ }
+}

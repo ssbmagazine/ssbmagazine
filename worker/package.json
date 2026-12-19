@@ -1,0 +1,29 @@
+{
+  "name": "ssbmagazine-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cloudflare Worker for the Sathya Sai Balavikas archive: SPA assets, edition PDFs from R2, search from D1.",
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "test:py": "python3 -B -m unittest discover -s scripts/tests",
+    "typecheck": "tsc --noEmit",
+    "d1:export": "python3 scripts/export_d1.py ../../ssbm-extraction-index-search/ssbm_archive.db",
+    "d1:load:local": "node scripts/load-d1.mjs",
+    "r2:seed:local": "node scripts/seed-local-r2.mjs",
+    "suggest:words": "python3 scripts/suggest_words.py",
+    "parity": "python3 scripts/parity.py ../../ssbm-extraction-index-search/ssbm_archive.db"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

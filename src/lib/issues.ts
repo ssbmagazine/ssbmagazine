@@ -10,9 +10,10 @@ export function assetUrl(path: string) {
 }
 
 /**
- * Issue PDF URL. In production set VITE_PDF_BASE to the R2/public CDN origin
- * (trailing slash), e.g. https://pdfs.example.com/
- * When unset, prefers local trimmed copies under public/issues-web/.
+ * Edition PDF URL. When VITE_PDF_BASE is set, it is prepended to the PDF path:
+ * the Worker build sets "/pdf/", so PDFs come from the private R2 bucket
+ * through the Worker on the same origin (worker/scripts/build-site.mjs).
+ * When unset (npm run dev), local web copies under public/issues-web/ are used.
  */
 export function pdfUrl(path: string) {
   const clean = path.replace(/^\//, "");

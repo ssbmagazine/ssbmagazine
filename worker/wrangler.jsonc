@@ -1,0 +1,96 @@
+// Cloudflare Worker for the Sathya Sai Balavikas archive.
+// Serves the built SPA (Workers Static Assets), streams edition PDFs from a
+// private R2 bucket and answers search queries from D1.
+//
+// Local development needs no Cloudflare account (see README.md). Before the
+// first deploy, replace the placeholder D1 database_id below with the id that
+// `wrangler d1 create ssbmagazine-search` prints.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ssbmagazine",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Builds the SPA into ./.site-dist (base "/", PDFs from /pdf/) and writes
+  // the _headers file. Runs before `wrangler dev` and `wrangler deploy`.
+  "build": {
+    "command": "node scripts/build-site.mjs",
+    // Rebuild (and reload) when the Worker or the site sources change.
+    "watch_dir": ["./src", "../src"]
+  },
+
+  "assets": {
+    "directory": "./.site-dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Only these paths reach the Worker first; everything else is served
+    // straight from the asset store (free, and not counted as a request).
+    "run_worker_first": ["/api/*", "/pdf/*"]
+  },
+
+  "r2_buckets": [
+    {
+      "binding": "PDFS",
+      "bucket_name": "ssbmagazine-pdfs"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ssbmagazine-search",
+      // Placeholder: local dev and tests accept any value.
+      "database_id": "9ad9f82d-f2b3-47c6-ada7-087824904f3c"
+    }
+  ],
+
+  // Workers Rate Limiting binding. Counters are per Cloudflare location and
+  // approximate; the Worker fails open if a binding is missing or errors.
+  // Limits come from the free-plan budget (README, "Free plan limits"):
+  // RL_SEARCH is per reader (IP, IPv6 /64) in units of at most about 83 D1
+  // rows; RL_SEARCH_ALL is one shared key for every reader, checked only
+  // when a search misses the cache. A binding admits the call that crosses
+  // its limit, and one search costs up to 13 units, so a period admits up to
+  // (limit - 1 + 13) units: per location all readers together read at most
+  // (24 + 13) x 83 x 1,440 = about 4.42M D1 rows a day (of 5M), one reader
+  // at most (9 + 13) x 83 x 1,440 = about 2.63M.
+  "ratelimits": [
+    { "name": "RL_PDF", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_SEARCH", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_SUGGEST", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_SEARCH_ALL", "namespace_id": "1004", "simple": { "limit": 25, "period": 60 } }
+  ],
+
+  "vars": {
+    // Extra origins (space or comma separated, e.g. "https://portal.example.gov.in")
+    // allowed to frame the site and to link to edition PDFs. Same-origin is
+    // always allowed.
+    "ALLOWED_ORIGINS": "",
+    // Phonetic suggestions: "google" (default, editor's decision: the typed
+    // letters are sent from the Worker to Google Input Tools, with the local
+    // word list as fallback), "local" (local word list only) or "off".
+    "SUGGEST_MODE": "google",
+    // Serve PDFs to requests that carry no Referer/Origin (typed URLs, links
+    // opened from apps, download managers). Foreign referers are never served.
+    "PDF_ALLOW_DIRECT": "true",
+    "PDF_CACHE_SECONDS": "86400",
+    "SEARCH_CACHE_SECONDS": "300",
+    // Bump after re-importing D1 so cached search responses are not reused.
+    "DATA_VERSION": "dev",
+    // "true" adds D1 rows-read figures to search responses (local only).
+    "DEBUG_METRICS": "false"
+  },
+
+  // Workers Logs keep what the Worker logs (errors, as classes only; never
+  // query text). Invocation logs would store every request URL, including
+  // what readers search for and type, so they are off, and query strings
+  // are redacted from anything that is kept. Traces are off.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

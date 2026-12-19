@@ -1,0 +1,6719 @@
+{
+ "_about": "Provenance of the edition cover thumbnails (public/covers). Internal record: never shown on the site. status: page1 = the edition PDF's own first page is its cover; original = a separate genuine cover of that month; adapted = no cover of its own survives, so the most likely cover (same design cycle, nearest month) was borrowed and its printed month and year re-set. Paths are relative to the handoff package root. Rebuild with scripts/covers/build.py.",
+ "counts": {
+  "original": 34,
+  "adapted": 87,
+  "page1": 35
+ },
+ "anchors": {
+  "baby-blue": "center",
+  "baby-pink": "left",
+  "sky": "center",
+  "clouds-2013": "center",
+  "walk-2015": "right",
+  "green-2019": "left",
+  "rainbow": "center",
+  "page1-cycle2021": "center",
+  "page1-cycle2022": "center",
+  "page1-cycle2023": "left",
+  "page1-cycle2024": "center",
+  "page1-cycle2025": "center",
+  "kids-2014": "right"
+ },
+ "editions": [
+  {
+   "id": "2002-01",
+   "thumbnail": "covers/2002/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2002-01-photo",
+    "file": "04_Photos_Screenshots_and_Covers/Some covers/First cover as published.jpeg",
+    "page": null,
+    "type": "photo",
+    "printed": null,
+    "design": "2002-orange",
+    "notes": "Photo of the printed copy from the editor."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     6,
+     1174,
+     1595
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2002-02",
+   "thumbnail": "covers/2002/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-01-photo",
+    "file": "04_Photos_Screenshots_and_Covers/Some covers/First cover as published.jpeg",
+    "page": null,
+    "type": "photo",
+    "printed": null,
+    "design": "2002-orange",
+    "notes": "Photo of the printed copy from the editor."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     6,
+     1174,
+     1595
+    ]
+   },
+   "edit": null,
+   "confidence": "medium",
+   "notes": [
+    "the borrowed design prints no month, so nothing was re-set",
+    "Jan 2002 (orange) and Apr 2002 (blue) share this layout in different colours; the colour used in Feb 2002 is not known"
+   ]
+  },
+  {
+   "id": "2002-03",
+   "thumbnail": "covers/2002/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "మార్చి 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "Jan 2002 (orange) and Apr 2002 (blue) share this layout in different colours; the colour used in Mar 2002 is not known"
+   ]
+  },
+  {
+   "id": "2002-04",
+   "thumbnail": "covers/2002/04.jpg",
+   "status": "original",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2002-05",
+   "thumbnail": "covers/2002/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "మే 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2002-06",
+   "thumbnail": "covers/2002/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "జూన్ 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2002-07",
+   "thumbnail": "covers/2002/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "జూలై 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2002-08",
+   "thumbnail": "covers/2002/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "ఆగస్టు 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2002-09",
+   "thumbnail": "covers/2002/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "సెప్టెంబర్ 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2002-10",
+   "thumbnail": "covers/2002/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-04-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "ఏప్రిల్ 2002",
+    "design": "2002-blue",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2001,
+   "source_cycle": 2001,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1021,
+     1391
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఏప్రిల్ 2002",
+    "to": "అక్టోబర్ 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 68.5,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#4b6bb0",
+    "box_px": [
+     40,
+     875,
+     340,
+     965
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2002-11",
+   "thumbnail": "covers/2002/11.jpg",
+   "status": "original",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2002-12",
+   "thumbnail": "covers/2002/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "డిసెంబర్ 2002",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "kept from scan",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2003-01",
+   "thumbnail": "covers/2003/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జనవరి 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-02",
+   "thumbnail": "covers/2003/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఫిబ్రవరి 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-04",
+   "thumbnail": "covers/2003/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఏప్రియల్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-05",
+   "thumbnail": "covers/2003/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "మే 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-06",
+   "thumbnail": "covers/2003/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జూన్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-07",
+   "thumbnail": "covers/2003/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జులై 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-08",
+   "thumbnail": "covers/2003/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఆగస్టు 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-09",
+   "thumbnail": "covers/2003/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "సెప్టెంబర్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-10",
+   "thumbnail": "covers/2003/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2002,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "అక్టోబర్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-11",
+   "thumbnail": "covers/2003/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "నవంబర్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2003-12",
+   "thumbnail": "covers/2003/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "డిశంబర్ 2003",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-01",
+   "thumbnail": "covers/2004/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జనవరి 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-02",
+   "thumbnail": "covers/2004/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఫిబ్రవరి 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-03",
+   "thumbnail": "covers/2004/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "మార్చి 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-04",
+   "thumbnail": "covers/2004/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఏప్రిల్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-05",
+   "thumbnail": "covers/2004/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "మే 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-06",
+   "thumbnail": "covers/2004/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జూన్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-07",
+   "thumbnail": "covers/2004/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జూలై 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-08",
+   "thumbnail": "covers/2004/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఆగష్టు 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-09",
+   "thumbnail": "covers/2004/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "సెప్టెంబర్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-10",
+   "thumbnail": "covers/2004/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2003,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "అక్టోబర్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2003 (Nov 2003 to Oct 2004); borrowed from cycle 2002",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-11",
+   "thumbnail": "covers/2004/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "నవంబర్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2004-12",
+   "thumbnail": "covers/2004/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "డిసెంబర్ 2004",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-01",
+   "thumbnail": "covers/2005/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జనవరి 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-02",
+   "thumbnail": "covers/2005/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఫిబ్రవరి 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-03",
+   "thumbnail": "covers/2005/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "మార్చి 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-04",
+   "thumbnail": "covers/2005/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఏప్రిల్ 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-05",
+   "thumbnail": "covers/2005/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "మే 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-06",
+   "thumbnail": "covers/2005/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జూన్ 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-07",
+   "thumbnail": "covers/2005/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "జులై 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-08",
+   "thumbnail": "covers/2005/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "ఆగస్టు 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-09",
+   "thumbnail": "covers/2005/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "సెప్టెంబర్ 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-10",
+   "thumbnail": "covers/2005/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2002-11-scan",
+    "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+    "page": null,
+    "type": "scan",
+    "printed": "నవంబర్ 2002",
+    "design": "2002-sunset",
+    "notes": "Scan of a printed copy."
+   },
+   "edition_cycle": 2004,
+   "source_cycle": 2002,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     5,
+     1072,
+     1399
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2002",
+    "to": "అక్టోబర్ 2005",
+    "spelling_from": "edition's own title line",
+    "method": "raster-inpaint-redraw",
+    "word_font": "Kranthi",
+    "year_font": "Brahma",
+    "size_px": 43.0,
+    "scale_x": 1.13,
+    "blur_px": 0.9,
+    "thicken_px": 0,
+    "color": "#904f40",
+    "box_px": [
+     765,
+     945,
+     1012,
+     1000
+    ],
+    "shifted_px": 0
+   },
+   "confidence": "low",
+   "notes": [
+    "no cover survives from design cycle 2004 (Nov 2004 to Oct 2005); borrowed from cycle 2002",
+    "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005",
+    "other printed details (price, volume) are as on the 2002 source"
+   ]
+  },
+  {
+   "id": "2005-11",
+   "thumbnail": "covers/2005/11.jpg",
+   "status": "original",
+   "source": {
+    "id": "2005-11-photo",
+    "file": "04_Photos_Screenshots_and_Covers/Some covers/Nov 2005 80th birthday special 80 pages.jpeg",
+    "page": null,
+    "type": "photo",
+    "printed": "నవంబర్ 2005",
+    "design": "2005-80th",
+    "notes": "Photo of the printed 80th-birthday special (80 pages). The cover-art files hold the same artwork without text (one is misnamed '85th')."
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "px",
+    "box": [
+     4,
+     6,
+     1245,
+     1604
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2005-12",
+   "thumbnail": "covers/2005/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 2,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 2,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2006",
+    "to": "డిసెంబర్ 2005",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     906.5,
+     1053.0
+    ],
+    "new_origin_pt": [
+     899.88,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "other printed details (price, volume) are as on the 2006 source"
+   ]
+  },
+  {
+   "id": "2006-01",
+   "thumbnail": "covers/2006/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2006-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 2,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 2,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-02",
+   "thumbnail": "covers/2006/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 2,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 2,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2006",
+    "to": "ఫిబ్రవరి 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     906.5,
+     1053.0
+    ],
+    "new_origin_pt": [
+     905.56,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-03",
+   "thumbnail": "covers/2006/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 2,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 2,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2006",
+    "to": "మార్చి 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     906.5,
+     1053.0
+    ],
+    "new_origin_pt": [
+     911.56,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-04",
+   "thumbnail": "covers/2006/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "ఏప్రియల్ 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     907.31,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-05",
+   "thumbnail": "covers/2006/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "మే 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     929.94,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-06",
+   "thumbnail": "covers/2006/06.jpg",
+   "status": "original",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-07",
+   "thumbnail": "covers/2006/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "జులై 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     925.0,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-08",
+   "thumbnail": "covers/2006/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "ఆగస్టు 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     917.44,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-09",
+   "thumbnail": "covers/2006/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "సెప్టెంబర్ 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     907.69,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2006-10",
+   "thumbnail": "covers/2006/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2005,
+   "source_cycle": 2005,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూన్ 2006",
+    "to": "అక్టోబర్ 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1f1a17",
+    "old_origin_pt": [
+     920.55,
+     1052.99
+    ],
+    "new_origin_pt": [
+     911.5,
+     1052.99
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2006-11",
+   "thumbnail": "covers/2006/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2006",
+    "to": "నవంబర్ 2006",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     899.0,
+     1053.0
+    ],
+    "new_origin_pt": [
+     899.25,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2006-12",
+   "thumbnail": "covers/2006/12.jpg",
+   "status": "original",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2007-01",
+   "thumbnail": "covers/2007/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2006",
+    "to": "జనవరి 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     899.0,
+     1053.0
+    ],
+    "new_origin_pt": [
+     906.19,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "other printed details (price, volume) are as on the 2006 source"
+   ]
+  },
+  {
+   "id": "2007-02",
+   "thumbnail": "covers/2007/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2006",
+    "to": "ఫిబ్రవరి 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     899.0,
+     1053.0
+    ],
+    "new_origin_pt": [
+     905.38,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "other printed details (price, volume) are as on the 2006 source"
+   ]
+  },
+  {
+   "id": "2007-03",
+   "thumbnail": "covers/2007/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2006",
+    "to": "మార్చి 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     899.0,
+     1053.0
+    ],
+    "new_origin_pt": [
+     911.38,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2006 source"
+   ]
+  },
+  {
+   "id": "2007-04",
+   "thumbnail": "covers/2007/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2006-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2006",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2006",
+    "to": "ఏప్రియల్ 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     899.0,
+     1053.0
+    ],
+    "new_origin_pt": [
+     899.56,
+     1053.0
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2006 source"
+   ]
+  },
+  {
+   "id": "2007-05",
+   "thumbnail": "covers/2007/05.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "సెప్టెంబర్ 2007",
+    "to": "మే 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     928.06,
+     1052.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2007-06",
+   "thumbnail": "covers/2007/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "సెప్టెంబర్ 2007",
+    "to": "జూన్ 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     920.62,
+     1052.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2007-07",
+   "thumbnail": "covers/2007/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "సెప్టెంబర్ 2007",
+    "to": "జూలై 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     920.44,
+     1052.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2007-08",
+   "thumbnail": "covers/2007/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "సెప్టెంబర్ 2007",
+    "to": "ఆగస్టు 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     915.56,
+     1052.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2007-09",
+   "thumbnail": "covers/2007/09.jpg",
+   "status": "original",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2007-10",
+   "thumbnail": "covers/2007/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2007",
+    "design": "baby-blue"
+   },
+   "edition_cycle": 2006,
+   "source_cycle": 2006,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "సెప్టెంబర్ 2007",
+    "to": "అక్టోబర్ 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     909.62,
+     1052.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2007-11",
+   "thumbnail": "covers/2007/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2007-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2007",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిసెంబర్ 2007",
+    "to": "నవంబర్ 2007",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "birthday special edition: its printed cover may have carried a special banner or different art"
+   ]
+  },
+  {
+   "id": "2007-12",
+   "thumbnail": "covers/2007/12.jpg",
+   "status": "original",
+   "source": {
+    "id": "2007-12-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "డిసెంబర్ 2007",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2008-08",
+   "thumbnail": "covers/2008/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "ఆగష్టు 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.5,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-09",
+   "thumbnail": "covers/2008/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "సెప్టెంబర్ 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     906.0,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-10",
+   "thumbnail": "covers/2008/10.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2008",
+    "design": "baby-pink"
+   },
+   "edition_cycle": 2007,
+   "source_cycle": 2007,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     541.6,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జనవరి 2008",
+    "to": "అక్టోబర్ 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#1e1916",
+    "old_origin_pt": [
+     905.75,
+     1052.5
+    ],
+    "new_origin_pt": [
+     905.62,
+     1052.5
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2008-11",
+   "thumbnail": "covers/2008/11.jpg",
+   "status": "original",
+   "source": {
+    "id": "2008-11-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబర్ 2008",
+    "design": "children-2008"
+   },
+   "edition_cycle": 2008,
+   "source_cycle": 2008,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2008-12",
+   "thumbnail": "covers/2008/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2008-11-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబర్ 2008",
+    "design": "children-2008"
+   },
+   "edition_cycle": 2008,
+   "source_cycle": 2008,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2008",
+    "to": "డిసెంబర్ 2008",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 31.0,
+    "color": "#221f1f",
+    "old_origin_pt": [
+     587.75,
+     1372.25
+    ],
+    "new_origin_pt": [
+     587.56,
+     1372.25
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2011-02",
+   "thumbnail": "covers/2011/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "ఫిబ్రవరి 2011",
+    "spelling_from": "edition's own title line, read by eye (anu_decoder misreads the ఫి glyph on this title line, which decodes as సబ్రవరి 2011; checked on a render of page 1)",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     618.88,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-03",
+   "thumbnail": "covers/2011/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "మార్చి 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     624.69,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-04",
+   "thumbnail": "covers/2011/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "ఏప్రియల్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     613.19,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-05",
+   "thumbnail": "covers/2011/05.jpg",
+   "status": "original",
+   "source": {
+    "id": "2011-05-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2011",
+    "design": "2011-05-special"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2010,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2011-06",
+   "thumbnail": "covers/2011/06.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "జూన్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     627.94,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-07",
+   "thumbnail": "covers/2011/07.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "జూలై 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     627.75,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-08",
+   "thumbnail": "covers/2011/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "ఆగస్టు 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     623.0,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-09",
+   "thumbnail": "covers/2011/09.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2010,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "సెప్టెంబర్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     613.62,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "no cover survives from design cycle 2010 (Nov 2010 to Oct 2011); borrowed from cycle 2011",
+    "the 'sky' design is attested in cycle 2009 and in cycle 2011, before and after this one",
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-11",
+   "thumbnail": "covers/2011/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "నవంబర్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     613.38,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2011-12",
+   "thumbnail": "covers/2011/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "డిసెంబర్ 2011",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     613.06,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "other printed details (price, volume) are as on the 2012 source"
+   ]
+  },
+  {
+   "id": "2012-01",
+   "thumbnail": "covers/2012/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "జనవరి 2012",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     616.81,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2012-02",
+   "thumbnail": "covers/2012/02.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "ఫిబ్రవరి 2012",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     616.0,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": []
+  },
+  {
+   "id": "2012-03",
+   "thumbnail": "covers/2012/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "మార్చి 2012",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     621.81,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-04",
+   "thumbnail": "covers/2012/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మే 2012",
+    "to": "ఏప్రియల్ 2012",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     632.28,
+     1359.31
+    ],
+    "new_origin_pt": [
+     610.31,
+     1359.31
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-05",
+   "thumbnail": "covers/2012/05.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-05-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మే 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-06",
+   "thumbnail": "covers/2012/06.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-06-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": [],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2012-06-title.pdf",
+     "page": 1,
+     "type": "printer-sheet",
+     "colour": false
+    }
+   ]
+  },
+  {
+   "id": "2012-07",
+   "thumbnail": "covers/2012/07.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-07-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూలై 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-08",
+   "thumbnail": "covers/2012/08.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-08-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "ఆగస్టు 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-09",
+   "thumbnail": "covers/2012/09.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-09-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబర్ 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-10",
+   "thumbnail": "covers/2012/10.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-10-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "అక్టోబర్ 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2011,
+   "source_cycle": 2011,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-11",
+   "thumbnail": "covers/2012/11.jpg",
+   "status": "original",
+   "source": {
+    "id": "2012-11-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబర్ 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2012-12",
+   "thumbnail": "covers/2012/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2012-11-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబర్ 2012",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబర్ 2012",
+    "to": "డిసెంబర్ 2012",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     610.65,
+     1359.92
+    ],
+    "new_origin_pt": [
+     610.44,
+     1359.92
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "only a black-plate press copy of the real cover survives; it confirms the printed month line but has no colour, so a neighbouring colour cover was used"
+   ],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/old-uploads/117854436-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-December-2012-Title-pages.pdf",
+     "page": 1,
+     "type": "printer-sheet",
+     "colour": false
+    }
+   ]
+  },
+  {
+   "id": "2013-01",
+   "thumbnail": "covers/2013/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-01-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-02",
+   "thumbnail": "covers/2013/02.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-02-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "ఫిబ్రవరి 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-03",
+   "thumbnail": "covers/2013/03.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-03-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మార్చి 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-04",
+   "thumbnail": "covers/2013/04.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2013-03-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "మార్చి 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "మార్చి 2013",
+    "to": "ఏప్రియల్ 2013",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     621.9,
+     1357.95
+    ],
+    "new_origin_pt": [
+     610.44,
+     1357.95
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": [
+    "only a black-plate press copy of the real cover survives; it confirms the printed month line but has no colour, so a neighbouring colour cover was used"
+   ],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-04-title.pdf",
+     "page": 1,
+     "type": "printer-sheet",
+     "colour": false
+    }
+   ]
+  },
+  {
+   "id": "2013-05",
+   "thumbnail": "covers/2013/05.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2013-05",
+    "file": "06_Repositories/ssbmagazine/public/issues/2013/05.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మే 2013",
+    "design": "page1-cycle2012"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     0.0,
+     6.1,
+     510.2,
+     686.6
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-06",
+   "thumbnail": "covers/2013/06.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-06-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూన్ 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-07",
+   "thumbnail": "covers/2013/07.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-07-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జూలై 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-08",
+   "thumbnail": "covers/2013/08.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-08-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "ఆగస్టు 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-09",
+   "thumbnail": "covers/2013/09.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-09-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "సెప్టెంబరు 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-10",
+   "thumbnail": "covers/2013/10.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-10-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "అక్టోబరు 2013",
+    "design": "sky"
+   },
+   "edition_cycle": 2012,
+   "source_cycle": 2012,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-11",
+   "thumbnail": "covers/2013/11.jpg",
+   "status": "original",
+   "source": {
+    "id": "2013-11-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబరు 2013",
+    "design": "clouds-2013"
+   },
+   "edition_cycle": 2013,
+   "source_cycle": 2013,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2013-12",
+   "thumbnail": "covers/2013/12.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2013-11-sheet",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "నవంబరు 2013",
+    "design": "clouds-2013"
+   },
+   "edition_cycle": 2013,
+   "source_cycle": 2013,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "నవంబరు 2013",
+    "to": "డిసెంబరు 2013",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "outline",
+    "font": "Kranthi",
+    "size_pt": 30.0,
+    "color": "#221f1f",
+    "old_origin_pt": [
+     890.0,
+     1209.5
+    ],
+    "new_origin_pt": [
+     889.69,
+     1209.5
+    ],
+    "anchor": "center",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2014-01",
+   "thumbnail": "covers/2014/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2014-01-sheet",
+    "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+    "page": 1,
+    "type": "printer-sheet",
+    "printed": "జనవరి 2014",
+    "design": "clouds-2013"
+   },
+   "edition_cycle": 2013,
+   "source_cycle": 2013,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     540.0,
+     728.5,
+     1050.2,
+     1409.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2014-11",
+   "thumbnail": "covers/2014/11.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2014-12-title",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2014-12-title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "డిశంబర్ 2014",
+    "design": "kids-2014"
+   },
+   "edition_cycle": 2014,
+   "source_cycle": 2014,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     35.8,
+     66.6,
+     546.0,
+     747.1
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "డిశంబర్ 2014",
+    "to": "నవంబర్ 2014",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 25.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     306.46,
+     500.6
+    ],
+    "new_origin_pt": [
+     307.93,
+     500.6
+    ],
+    "anchor": "right",
+    "collateral_px": 0
+   },
+   "confidence": "medium",
+   "notes": [
+    "birthday special edition: its printed cover may have carried a special banner or different art"
+   ]
+  },
+  {
+   "id": "2016-01",
+   "thumbnail": "covers/2016/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2016-01-title",
+    "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "జనవరి 2016",
+    "design": "walk-2015"
+   },
+   "edition_cycle": 2015,
+   "source_cycle": 2015,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     35.8,
+     66.6,
+     546.0,
+     747.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2016-02",
+   "thumbnail": "covers/2016/02.jpg",
+   "status": "original",
+   "source": {
+    "id": "2016-02-title",
+    "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "ఫిబ్రవరి 2016",
+    "design": "walk-2015"
+   },
+   "edition_cycle": 2015,
+   "source_cycle": 2015,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     35.8,
+     66.6,
+     546.0,
+     747.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2016-03",
+   "thumbnail": "covers/2016/03.jpg",
+   "status": "original",
+   "source": {
+    "id": "2016-03-title",
+    "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "మార్చి 2016",
+    "design": "walk-2015"
+   },
+   "edition_cycle": 2015,
+   "source_cycle": 2015,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     35.8,
+     66.6,
+     546.0,
+     747.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2020-01",
+   "thumbnail": "covers/2020/01.jpg",
+   "status": "original",
+   "source": {
+    "id": "2020-01-title",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "జనవరి 2020",
+    "design": "green-2019"
+   },
+   "edition_cycle": 2019,
+   "source_cycle": 2019,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     43.0,
+     79.4,
+     553.2,
+     759.8
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2020-02",
+   "thumbnail": "covers/2020/02.jpg",
+   "status": "original",
+   "source": {
+    "id": "2020-02-title",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "ఫిబ్రవరి 2020",
+    "design": "green-2019"
+   },
+   "edition_cycle": 2019,
+   "source_cycle": 2019,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     43.0,
+     79.4,
+     553.2,
+     759.8
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2020-03",
+   "thumbnail": "covers/2020/03.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "2020-02-title",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "ఫిబ్రవరి 2020",
+    "design": "green-2019"
+   },
+   "edition_cycle": 2019,
+   "source_cycle": 2019,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     43.0,
+     79.4,
+     553.2,
+     759.8
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఫిబ్రవరి 2020",
+    "to": "మార్చి 2020",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 25.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     399.09,
+     459.35
+    ],
+    "new_origin_pt": [
+     399.08,
+     459.35
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2020-06",
+   "thumbnail": "covers/2020/06.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2020-06",
+    "file": "06_Repositories/ssbmagazine/public/issues/2020/06.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూన్ 2020",
+    "design": "page1-cycle2019"
+   },
+   "edition_cycle": 2019,
+   "source_cycle": 2019,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     24.7,
+     12.1,
+     534.9,
+     692.6
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2020-special-gurutarangini",
+   "thumbnail": "covers/2020/special-gurutarangini.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2020-special-gurutarangini",
+    "file": "06_Repositories/ssbmagazine/public/issues/2020/special-gurutarangini.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": null,
+    "design": "special"
+   },
+   "edition_cycle": null,
+   "source_cycle": null,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     17.3,
+     16.6,
+     527.5,
+     697.1
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2022-01",
+   "thumbnail": "covers/2022/01.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2022-01",
+    "file": "06_Repositories/ssbmagazine/public/issues/2022/01.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జనవరి 2022",
+    "design": "page1-cycle2021"
+   },
+   "edition_cycle": 2021,
+   "source_cycle": 2021,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2022-03",
+   "thumbnail": "covers/2022/03.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2022-03",
+    "file": "06_Repositories/ssbmagazine/public/issues/2022/03.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మార్చి 2022",
+    "design": "page1-cycle2021"
+   },
+   "edition_cycle": 2021,
+   "source_cycle": 2021,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2022-06",
+   "thumbnail": "covers/2022/06.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2022-06",
+    "file": "06_Repositories/ssbmagazine/public/issues/2022/06.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూన్ 2022",
+    "design": "page1-cycle2021"
+   },
+   "edition_cycle": 2021,
+   "source_cycle": 2021,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-01",
+   "thumbnail": "covers/2023/01.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-01",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/01.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జనవరి 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     28.3,
+     19.2,
+     538.6,
+     689.4
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-03",
+   "thumbnail": "covers/2023/03.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-03",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/03.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మార్చి 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     22.7,
+     19.2,
+     532.9,
+     689.4
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-04",
+   "thumbnail": "covers/2023/04.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-04",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/04.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఏప్రియల్ 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-05",
+   "thumbnail": "covers/2023/05.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-05",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/05.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మే 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-06",
+   "thumbnail": "covers/2023/06.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-06",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/06.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూన్ 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-07",
+   "thumbnail": "covers/2023/07.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-07",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/07.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూలై 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     19.8,
+     19.2,
+     530.1,
+     689.4
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-08",
+   "thumbnail": "covers/2023/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "edition-2023-07",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/07.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూలై 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     19.8,
+     19.2,
+     530.1,
+     689.4
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "జూలై 2023",
+    "to": "ఆగస్టు 2023",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 25.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     393.98,
+     240.92
+    ],
+    "new_origin_pt": [
+     392.82,
+     240.92
+    ],
+    "anchor": "center",
+    "collateral_px": 10
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-10",
+   "thumbnail": "covers/2023/10.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-10",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/10.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "అక్టోబర్ 2023",
+    "design": "page1-cycle2022"
+   },
+   "edition_cycle": 2022,
+   "source_cycle": 2022,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.0,
+     86.5,
+     550.7,
+     756.7
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2023-11",
+   "thumbnail": "covers/2023/11.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-11",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/11.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": null,
+    "design": "page1-cycle2023"
+   },
+   "edition_cycle": 2023,
+   "source_cycle": 2023,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.1,
+     86.5,
+     551.4,
+     758.2
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": [],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2023-11-title.pdf",
+     "page": 1,
+     "type": "title-artwork",
+     "colour": true
+    }
+   ]
+  },
+  {
+   "id": "2023-12",
+   "thumbnail": "covers/2023/12.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2023-12",
+    "file": "06_Repositories/ssbmagazine/public/issues/2023/12.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "డిసెంబర్ 2023",
+    "design": "page1-cycle2023"
+   },
+   "edition_cycle": 2023,
+   "source_cycle": 2023,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2024-08",
+   "thumbnail": "covers/2024/08.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "edition-2024-10",
+    "file": "06_Repositories/ssbmagazine/public/issues/2024/10.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "అక్టోబర్ 2024",
+    "design": "page1-cycle2023"
+   },
+   "edition_cycle": 2023,
+   "source_cycle": 2023,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.9,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "అక్టోబర్ 2024",
+    "to": "ఆగస్టు 2024",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 25.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     432.29,
+     263.75
+    ],
+    "new_origin_pt": [
+     432.1,
+     263.75
+    ],
+    "anchor": "left",
+    "collateral_px": 0
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2024-10",
+   "thumbnail": "covers/2024/10.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2024-10",
+    "file": "06_Repositories/ssbmagazine/public/issues/2024/10.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "అక్టోబర్ 2024",
+    "design": "page1-cycle2023"
+   },
+   "edition_cycle": 2023,
+   "source_cycle": 2023,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.9,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2024-11",
+   "thumbnail": "covers/2024/11.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2024-11",
+    "file": "06_Repositories/ssbmagazine/public/issues/2024/11.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "నవంబర్ 2024",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.9,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2024-12",
+   "thumbnail": "covers/2024/12.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2024-12",
+    "file": "06_Repositories/ssbmagazine/public/issues/2024/12.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "డిసెంబర్ 2024",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-01",
+   "thumbnail": "covers/2025/01.jpg",
+   "status": "adapted",
+   "source": {
+    "id": "edition-2025-02",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/02.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఫిబ్రవరి 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     42.0,
+     80.5,
+     552.2,
+     761.0
+    ]
+   },
+   "edit": {
+    "field": "printed month and year",
+    "from": "ఫిబ్రవరి 2025",
+    "to": "జనవరి 2025",
+    "spelling_from": "edition's own title line",
+    "method": "pdf-retypeset",
+    "removed": "live",
+    "font": "Kranthi",
+    "size_pt": 25.0,
+    "color": "#231f20",
+    "old_origin_pt": [
+     438.05,
+     263.75
+    ],
+    "new_origin_pt": [
+     437.76,
+     263.75
+    ],
+    "anchor": "center",
+    "collateral_px": 27
+   },
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-02",
+   "thumbnail": "covers/2025/02.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-02",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/02.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఫిబ్రవరి 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     42.0,
+     80.5,
+     552.2,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-03",
+   "thumbnail": "covers/2025/03.jpg",
+   "status": "original",
+   "source": {
+    "id": "2025-03-title",
+    "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "మార్చి 2025",
+    "design": "rainbow"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-04",
+   "thumbnail": "covers/2025/04.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-04",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/04.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఏప్రియల్ 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-05",
+   "thumbnail": "covers/2025/05.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-05",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/05.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మే 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     42.0,
+     80.5,
+     552.2,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-06",
+   "thumbnail": "covers/2025/06.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-06",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/06.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూన్ 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-07",
+   "thumbnail": "covers/2025/07.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-07",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/07.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూలై 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.7,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-08",
+   "thumbnail": "covers/2025/08.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-08",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/08.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఆగస్టు 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-09",
+   "thumbnail": "covers/2025/09.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-09",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/09.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "సెప్టెంబర్ 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.9,
+     80.5,
+     552.1,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": [],
+   "also_genuine": [
+    {
+     "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-09-title.pdf",
+     "page": 1,
+     "type": "title-artwork",
+     "colour": true
+    }
+   ]
+  },
+  {
+   "id": "2025-10",
+   "thumbnail": "covers/2025/10.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-10",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/10.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "అక్టోబర్ 2025",
+    "design": "page1-cycle2024"
+   },
+   "edition_cycle": 2024,
+   "source_cycle": 2024,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     20.5,
+     13.9,
+     530.7,
+     694.4
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-12",
+   "thumbnail": "covers/2025/12.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-12",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/12.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "డిసెంబర్ 2025",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2025-special-nov",
+   "thumbnail": "covers/2025/special-nov.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2025-special-nov",
+    "file": "06_Repositories/ssbmagazine/public/issues/2025/special-nov.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": null,
+    "design": "special"
+   },
+   "edition_cycle": null,
+   "source_cycle": null,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.7,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-01",
+   "thumbnail": "covers/2026/01.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-01",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/01.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జనవరి 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-02",
+   "thumbnail": "covers/2026/02.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-02",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/02.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఫిబ్రవరి 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-03",
+   "thumbnail": "covers/2026/03.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-03",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/03.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "మార్చి 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-04",
+   "thumbnail": "covers/2026/04.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-04",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/04.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఏప్రిల్ 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-06",
+   "thumbnail": "covers/2026/06.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-06",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/06.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూన్ 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-07",
+   "thumbnail": "covers/2026/07.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-07",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/07.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "జూలై 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-09",
+   "thumbnail": "covers/2026/09.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-09",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/09.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "సెప్టెంబర్ 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  }
+ ],
+ "genuine_same_month_covers": [
+  {
+   "edition": "2002-01",
+   "file": "04_Photos_Screenshots_and_Covers/Some covers/First cover as published.jpeg",
+   "page": null,
+   "type": "photo",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2002-04",
+   "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-a.jpg",
+   "page": null,
+   "type": "scan",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2002-11",
+   "file": "08_Archive_Data/sources/mls/organised/cover-art/cover-2002-jan-first.jpg",
+   "page": null,
+   "type": "scan",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2005-11",
+   "file": "04_Photos_Screenshots_and_Covers/Some covers/Nov 2005 80th birthday special 80 pages.jpeg",
+   "page": null,
+   "type": "photo",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2006-01",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+   "page": 2,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2006-06",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-06-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2006-12",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2006-01-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2007-09",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/misc-2007-balavikas_title_2007.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2007-12",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2007-12-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2008-11",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2008-11-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2011-05",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2011-05-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-05",
+   "file": "08_Archive_Data/sources/old-uploads/104695647-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-May-2012.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-06",
+   "file": "08_Archive_Data/sources/old-uploads/98438177-Title-Page.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-06",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2012-06-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": false,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-07",
+   "file": "08_Archive_Data/sources/old-uploads/98466319-Balavikas-Title-July-2012.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-08",
+   "file": "08_Archive_Data/sources/old-uploads/104519475-Balavikas-Title-Aug-2012-cover-pages.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-09",
+   "file": "08_Archive_Data/sources/old-uploads/104528625-Balavikas-Title-Sep-2012.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-10",
+   "file": "08_Archive_Data/sources/old-uploads/127127960-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-Octobber-2012.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-11",
+   "file": "08_Archive_Data/sources/old-uploads/127129345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-November-2012.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2012-12",
+   "file": "08_Archive_Data/sources/old-uploads/117854436-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-December-2012-Title-pages.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": false,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-01",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-01-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-02",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-02-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-03",
+   "file": "08_Archive_Data/sources/old-uploads/127001345-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-March-2013-title-pages.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-04",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-04-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": false,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-06",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-06-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-07",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-07-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-08",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-08-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-09",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-09-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-10",
+   "file": "08_Archive_Data/sources/old-uploads/171837410-Sathya-Sai-Balavikas-Telugu-Monthly-Magazine-Cover-pages-October-2013.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2013-11",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2013-11-title.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2014-01",
+   "file": "08_Archive_Data/sources/old-uploads/305204234-Balavikas-title-Jan-2014.pdf",
+   "page": 1,
+   "type": "printer-sheet",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2016-01",
+   "file": "08_Archive_Data/sources/old-uploads/302642372-Jan-2016-Titles-Final-Gateways-1.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2016-02",
+   "file": "08_Archive_Data/sources/old-uploads/302652040-Feb-2016-Balavikas-magazine-Titles.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2016-03",
+   "file": "08_Archive_Data/sources/old-uploads/305205822-Titles-Final-Gateways-1.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2020-01",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-01-title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2020-02",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2020-02-title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2023-11",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2023-11-title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": true
+  },
+  {
+   "edition": "2025-03",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2025-09",
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-09-title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": true
+  }
+ ],
+ "cycles_without_a_regular_cover": [
+  {
+   "cycle": 2003,
+   "span": "Nov 2003 to Oct 2004",
+   "editions": [
+    "2003-11",
+    "2003-12",
+    "2004-01",
+    "2004-02",
+    "2004-03",
+    "2004-04",
+    "2004-05",
+    "2004-06",
+    "2004-07",
+    "2004-08",
+    "2004-09",
+    "2004-10"
+   ],
+   "only_special_or_greyscale": [],
+   "borrowed_from": [
+    "2002-11-scan"
+   ],
+   "why": "nearest cycle with a regular cover"
+  },
+  {
+   "cycle": 2004,
+   "span": "Nov 2004 to Oct 2005",
+   "editions": [
+    "2004-11",
+    "2004-12",
+    "2005-01",
+    "2005-02",
+    "2005-03",
+    "2005-04",
+    "2005-05",
+    "2005-06",
+    "2005-07",
+    "2005-08",
+    "2005-09",
+    "2005-10"
+   ],
+   "only_special_or_greyscale": [],
+   "borrowed_from": [
+    "2002-11-scan"
+   ],
+   "why": "the Nov 2002 sunset design is assumed to have continued, rather than borrowing the nearer Jan 2006 baby design: the baby-in-hibiscus art first appears on the Nov 2005 80th-birthday special, and the 200th-edition centre spread (one cover per design, in order) shows no design between Nov 2002 and Nov 2005"
+  },
+  {
+   "cycle": 2010,
+   "span": "Nov 2010 to Oct 2011",
+   "editions": [
+    "2011-02",
+    "2011-03",
+    "2011-04",
+    "2011-05",
+    "2011-06",
+    "2011-07",
+    "2011-08",
+    "2011-09"
+   ],
+   "only_special_or_greyscale": [
+    "2011-05-sheet"
+   ],
+   "borrowed_from": [
+    "2012-05-sheet"
+   ],
+   "why": "nearest cycle with a regular cover"
+  }
+ ],
+ "references": [
+  {
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2018-covers-center-spread.pdf",
+   "what": "200th-edition centre spread showing earlier covers: Apr 2002 (blue), Nov 2002 (sunset), Nov 2005 (80th), Sep 2007 (baby-blue), Nov 2009 (children), Apr 2010 (sky, 100th), May 2011, Nov 2013, Dec 2014, Nov 2015. Wavy-cropped and small; used as evidence only."
+  },
+  {
+   "file": "08_Archive_Data/sources/mls/organised/title-covers/2018-08-title.pdf",
+   "what": "August 2018 (200th edition) special cover spread. No 2018 edition is on the site."
+  },
+  {
+   "file": "04_Photos_Screenshots_and_Covers/Some covers/First edition handwritten manuscript",
+   "what": "Hand-made mock-up of the first edition (sunset with lotuses); not a printed cover."
+  },
+  {
+   "file": "08_Archive_Data/sources/mls/organised/cover-art/back-cover-2015-12.jpg",
+   "what": "Back cover (December 2015), not a front cover."
+  },
+  {
+   "file": "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/November 2026 Cover pages 27.10.26.pdf",
+   "what": "November 2026 covers (future edition; not on the site)."
+  },
+  {
+   "file": "04_Photos_Screenshots_and_Covers/Nov_2026_Covers_and_Historic_Covers/SSBM new covers set 1.pdf",
+   "what": "New cover designs (not tied to a past edition)."
+  }
+ ]
+}

@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import { assetUrl } from "../lib/issues";
 import { useI18n } from "../i18n/context";
 
+// In date order. 2002-a.jpg prints April 2002; 2002-early.jpg prints
+// November 2002 (its source file is misnamed Jan 2002; see
+// scripts/covers/sources.json).
 const SLIDES = [
-  { src: "brand/cover-slideshow/2002-early.jpg", labelKey: "slide2002Early" as const },
-  { src: "brand/cover-slideshow/2002-a.jpg", labelKey: "slide2002" as const },
+  { src: "brand/cover-slideshow/2002-a.jpg", labelKey: "slide2002Apr" as const },
+  { src: "brand/cover-slideshow/2002-early.jpg", labelKey: "slide2002Nov" as const },
   { src: "brand/cover-slideshow/2014-12.jpg", labelKey: "slide2014" as const },
   { src: "brand/cover-slideshow/2015-11.jpg", labelKey: "slide2015" as const },
   { src: "brand/cover-slideshow/2020-11.jpg", labelKey: "slide2020" as const },
