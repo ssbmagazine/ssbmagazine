@@ -20,7 +20,9 @@ export function parseOriginList(value: string | undefined | null): string[] {
   if (!value) return [];
   const out: string[] = [];
   for (const raw of value.split(/[\s,]+/)) {
-    const candidate = raw.trim().toLowerCase().replace(/\/+$/, "");
+    let candidate = raw.trim().toLowerCase();
+    // Strip trailing slashes without a regex (linear on any input).
+    while (candidate.endsWith("/")) candidate = candidate.slice(0, -1);
     if (candidate && ORIGIN_RE.test(candidate) && !out.includes(candidate)) {
       out.push(candidate);
     }
