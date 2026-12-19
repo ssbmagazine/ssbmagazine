@@ -981,6 +981,64 @@
    },
    "dropped_because": "p25 holds the cover matter and production notes for the covers, p26 is blank"
   },
+  "2024-07": {
+   "status": "full",
+   "cover_source": "2024-07-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints జూలై 2024 (read by live text (Kranthi, anu7 layout))",
+   "drop_master": {
+    "trailing": 1
+   },
+   "dropped_because": "the last master page is the typed outer back cover text with production notes for the cover captions; the jacket shows the covers as printed"
+  },
+  "2024-08": {
+   "status": "full",
+   "cover_source": "2024-08-title",
+   "pages": {
+    "outer_front": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+     "page": 1,
+     "region": "page"
+    },
+    "inner_front": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+     "page": 2,
+     "region": "page"
+    },
+    "inner_back": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+     "page": 3,
+     "region": "page"
+    },
+    "outer_back": {
+     "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+     "page": 4,
+     "region": "page"
+    }
+   },
+   "evidence": "title PDF, pages 1-4 = outer front, inner front, inner back, outer back; front prints ఆగస్టు 2024 (read by live text (Kranthi, anu7 layout))"
+  },
   "2025-03": {
    "status": "full",
    "cover_source": "2025-03-title",

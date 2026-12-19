@@ -1,9 +1,9 @@
 {
  "_about": "Provenance of the edition cover thumbnails (public/covers). Internal record: never shown on the site. status: page1 = the edition PDF's own first page is its cover; original = a separate genuine cover of that month; adapted = no cover of its own survives, so the most likely cover was borrowed and its printed month and year re-set: same design cycle (nearest month); else the design a genuine press copy or special of that cycle shows; else the latest design from before the cycle, never a later one (rule: same-cycle / attested-design / earlier-design). Paths are relative to the handoff package root. Rebuild with scripts/covers/build.py.",
  "counts": {
-  "original": 35,
-  "adapted": 95,
-  "page1": 35
+  "original": 37,
+  "adapted": 94,
+  "page1": 37
  },
  "anchors": {
   "baby-blue": "center",
@@ -6077,16 +6077,46 @@
    "notes": []
   },
   {
+   "id": "2024-07",
+   "thumbnail": "covers/2024/07.jpg",
+   "status": "original",
+   "source": {
+    "id": "2024-07-title",
+    "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+    "page": 1,
+    "type": "title-artwork",
+    "printed": "జూలై 2024",
+    "design": "rainbow",
+    "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the July 2024 jacket (scripts/pdf/jackets.json)."
+   },
+   "edition_cycle": 2023,
+   "source_cycle": 2023,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     42.0,
+     80.5,
+     552.2,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
    "id": "2024-08",
    "thumbnail": "covers/2024/08.jpg",
-   "status": "adapted",
+   "status": "original",
    "source": {
-    "id": "edition-2024-10",
-    "file": "06_Repositories/ssbmagazine/public/issues/2024/10.pdf",
+    "id": "2024-08-title",
+    "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
     "page": 1,
-    "type": "edition-page1",
-    "printed": "అక్టోబర్ 2024",
-    "design": "page1-cycle2023"
+    "type": "title-artwork",
+    "printed": "ఆగస్టు 2024",
+    "design": "rainbow",
+    "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the August 2024 jacket (scripts/pdf/jackets.json)."
    },
    "edition_cycle": 2023,
    "source_cycle": 2023,
@@ -6100,27 +6130,7 @@
      761.0
     ]
    },
-   "edit": {
-    "field": "printed month and year",
-    "from": "అక్టోబర్ 2024",
-    "to": "ఆగస్టు 2024",
-    "spelling_from": "edition's own title line",
-    "method": "pdf-retypeset",
-    "removed": "live",
-    "font": "Kranthi",
-    "size_pt": 25.0,
-    "color": "#231f20",
-    "old_origin_pt": [
-     432.29,
-     263.75
-    ],
-    "new_origin_pt": [
-     432.1,
-     263.75
-    ],
-    "anchor": "left",
-    "collateral_px": 0
-   },
+   "edit": null,
    "confidence": "high",
    "notes": []
   },
@@ -6741,6 +6751,34 @@
    "notes": []
   },
   {
+   "id": "2026-08",
+   "thumbnail": "covers/2026/08.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-08",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/08.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "ఆగస్టు 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
    "id": "2026-09",
    "thumbnail": "covers/2026/09.jpg",
    "status": "page1",
@@ -6750,6 +6788,34 @@
     "page": 1,
     "type": "edition-page1",
     "printed": "సెప్టెంబర్ 2026",
+    "design": "page1-cycle2025"
+   },
+   "edition_cycle": 2025,
+   "source_cycle": 2025,
+   "crop": {
+    "unit": "pt",
+    "page": 1,
+    "box": [
+     41.8,
+     80.5,
+     552.0,
+     761.0
+    ]
+   },
+   "edit": null,
+   "confidence": "high",
+   "notes": []
+  },
+  {
+   "id": "2026-10",
+   "thumbnail": "covers/2026/10.jpg",
+   "status": "page1",
+   "source": {
+    "id": "edition-2026-10",
+    "file": "06_Repositories/ssbmagazine/public/issues/2026/10.pdf",
+    "page": 1,
+    "type": "edition-page1",
+    "printed": "అక్టోబర్ 2026",
     "design": "page1-cycle2025"
    },
    "edition_cycle": 2025,
@@ -7081,6 +7147,22 @@
    "type": "title-artwork",
    "colour": true,
    "in_edition_pdf": true
+  },
+  {
+   "edition": "2024-07",
+   "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
+  },
+  {
+   "edition": "2024-08",
+   "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+   "page": 1,
+   "type": "title-artwork",
+   "colour": true,
+   "in_edition_pdf": false
   },
   {
    "edition": "2025-03",

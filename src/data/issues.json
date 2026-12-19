@@ -2018,6 +2018,21 @@
     "pageCount": 28
   },
   {
+    "id": "2024-07",
+    "year": 2024,
+    "month": 7,
+    "type": "monthly",
+    "slug": "07",
+    "title": {
+      "te": "జూలై 2024",
+      "en": "July 2024"
+    },
+    "pdf": "issues/2024/07.pdf",
+    "cover": "covers/2024/07.jpg",
+    "pageCount": 25,
+    "pageOffset": 2
+  },
+  {
     "id": "2024-08",
     "year": 2024,
     "month": 8,
@@ -2029,7 +2044,8 @@
     },
     "pdf": "issues/2024/08.pdf",
     "cover": "covers/2024/08.jpg",
-    "pageCount": 24
+    "pageCount": 24,
+    "pageOffset": 2
   },
   {
     "id": "2024-10",
@@ -2327,6 +2343,20 @@
     "pageCount": 28
   },
   {
+    "id": "2026-08",
+    "year": 2026,
+    "month": 8,
+    "type": "monthly",
+    "slug": "08",
+    "title": {
+      "te": "ఆగస్టు 2026",
+      "en": "August 2026"
+    },
+    "pdf": "issues/2026/08.pdf",
+    "cover": "covers/2026/08.jpg",
+    "pageCount": 28
+  },
+  {
     "id": "2026-09",
     "year": 2026,
     "month": 9,
@@ -2338,6 +2368,20 @@
     },
     "pdf": "issues/2026/09.pdf",
     "cover": "covers/2026/09.jpg",
+    "pageCount": 28
+  },
+  {
+    "id": "2026-10",
+    "year": 2026,
+    "month": 10,
+    "type": "monthly",
+    "slug": "10",
+    "title": {
+      "te": "అక్టోబర్ 2026",
+      "en": "October 2026"
+    },
+    "pdf": "issues/2026/10.pdf",
+    "cover": "covers/2026/10.jpg",
     "pageCount": 28
   }
 ]

@@ -560,6 +560,39 @@
       "notes": "No May 2024 edition is on the site."
     },
     {
+      "id": "2024-06-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/June  title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 6, "text": "జూన్ 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026. No June 2024 edition is on the site."
+    },
+    {
+      "id": "2024-07-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 7, "text": "జూలై 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the July 2024 jacket (scripts/pdf/jackets.json)."
+    },
+    {
+      "id": "2024-08-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 8, "text": "ఆగస్టు 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the August 2024 jacket (scripts/pdf/jackets.json)."
+    },
+    {
       "id": "2025-03-title",
       "file": "08_Archive_Data/sources/mls/organised/title-covers/2025-03-title.pdf",
       "page": 1,
