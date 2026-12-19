@@ -103,3 +103,36 @@ export function issuesByYear(decade: number | null) {
 export function lastPageKey(id: string) {
   return `ssb:lastPage:${id}`;
 }
+
+const issuesById = new Map(issues.map((issue) => [issue.id, issue]));
+
+export function issueById(id: string) {
+  return issuesById.get(id) ?? null;
+}
+
+/** "April 2002"; a special edition gets its year when its title has none. */
+export function editionLabel(id: string, lang: Lang, fallbackYear?: number) {
+  const issue = issuesById.get(id);
+  if (!issue) return fallbackYear ? `${id} (${fallbackYear})` : id;
+  const title = issueTitle(issue, lang);
+  return /\d{4}/.test(title) ? title : `${title} ${issue.year}`;
+}
+
+/**
+ * Reader link for an edition, opened at a page. `masterPage` is a page of the
+ * master PDF (1-based), as the search API and the catalogue give it; the web
+ * PDF may have jacket pages in front (pageOffset), which are added here. This
+ * is the one place that turns a master page into a reader page.
+ */
+export function readerLink(id: string, masterPage?: number | null) {
+  const issue = issuesById.get(id);
+  if (!issue) return null;
+  const offset = Number.isInteger(issue.pageOffset) && (issue.pageOffset ?? 0) > 0 ? (issue.pageOffset as number) : 0;
+  const page = masterPage && masterPage > 0 ? masterPage + offset : null;
+  return page && page > 1 ? `${issuePath(issue)}?page=${page}` : issuePath(issue);
+}
+
+/** In-site article page (readable text, with a link to the original edition). */
+export function articlePath(articleId: string) {
+  return `/article/${encodeURIComponent(articleId)}`;
+}

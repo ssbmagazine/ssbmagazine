@@ -13,6 +13,12 @@ import { ThemeProvider } from "./theme/context";
 const ReaderPage = lazy(() =>
   import("./pages/ReaderPage").then((module) => ({ default: module.ReaderPage })),
 );
+const CataloguePage = lazy(() =>
+  import("./pages/CataloguePage").then((module) => ({ default: module.CataloguePage })),
+);
+const ArticlePage = lazy(() =>
+  import("./pages/ArticlePage").then((module) => ({ default: module.ArticlePage })),
+);
 
 export function App() {
   return (
@@ -28,6 +34,8 @@ export function App() {
                 <Route path="/subscribe" element={<SubscribePage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
                 <Route path="/search" element={<SearchPage />} />
+                <Route path="/catalogue" element={<CataloguePage />} />
+                <Route path="/article/:id" element={<ArticlePage />} />
               </Route>
               <Route path="/archive/:year/:slug" element={<ReaderPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

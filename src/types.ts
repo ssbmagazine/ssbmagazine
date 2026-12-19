@@ -13,4 +13,10 @@ export type Issue = {
   pdf: string;
   cover: string;
   pageCount: number | null;
+  /**
+   * Jacket pages put in front of master page 1 in the web PDF (default 0).
+   * Page numbers from the search API and the catalogue are master pages;
+   * readerLink() adds this to open the right page.
+   */
+  pageOffset?: number;
 };

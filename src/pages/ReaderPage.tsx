@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { IconMoon, IconSun } from "../components/Icons";
 import { PageThumb } from "../components/PageThumb";
@@ -16,8 +16,18 @@ import {
 } from "../lib/issues";
 import { pdfjs } from "../lib/pdf";
 
+/** ?page=N (1-based PDF page), as search results and the catalogue link to it. */
+function requestedPage(value: string | null): number | null {
+  if (!value || !/^\d{1,4}$/.test(value)) return null;
+  const page = Number(value);
+  return page >= 1 ? page : null;
+}
+
 export function ReaderPage() {
   const { year = "", slug = "" } = useParams();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const pageParam = requestedPage(searchParams.get("page"));
   const issue = findIssue(year, slug);
   const { lang, setLang, t, fmt } = useI18n();
   const { theme, toggleTheme } = useTheme();
@@ -33,6 +43,11 @@ export function ReaderPage() {
   const hopperRailRef = useRef<HTMLDivElement>(null);
   const jumpTargetRef = useRef<number | null>(null);
   const currentPageRef = useRef(1);
+  const pageParamRef = useRef(pageParam);
+  pageParamRef.current = pageParam;
+  /** A page to scroll to once the pages have their size (deep link or last page read). */
+  const [pendingJump, setPendingJump] = useState<number | null>(null);
+  const settleRef = useRef<(() => void) | null>(null);
 
   const neighbors = issue ? issueNeighbors(issue) : { prev: null, next: null };
   const pages = useMemo(() => Array.from({ length: pageCount }, (_, i) => i + 1), [pageCount]);
@@ -47,6 +62,7 @@ export function ReaderPage() {
     setCurrentPage(1);
     setZoom(1);
     setAspectRatio(1.4);
+    setPendingJump(null);
     jumpTargetRef.current = null;
     if (!issue) return;
 
@@ -72,11 +88,20 @@ export function ReaderPage() {
         }
         setPdf(doc);
         setPageCount(doc.numPages);
-        try {
-          const stored = Number(localStorage.getItem(lastPageKey(issue.id)));
-          if (stored >= 1 && stored <= doc.numPages) setCurrentPage(stored);
-        } catch {
-          /* ignore */
+        // A ?page= link wins over the page this reader last had open.
+        const linked = pageParamRef.current;
+        let start = linked !== null ? Math.min(linked, doc.numPages) : 0;
+        if (!start) {
+          try {
+            const stored = Number(localStorage.getItem(lastPageKey(issue.id)));
+            if (stored >= 1 && stored <= doc.numPages) start = stored;
+          } catch {
+            /* ignore */
+          }
+        }
+        if (start > 1) {
+          setCurrentPage(start);
+          setPendingJump(start);
         }
       })
       .catch(() => {
@@ -113,12 +138,27 @@ export function ReaderPage() {
     if (!pdf) return;
     const node = pagesRef.current;
     if (!node) return;
+    // Each callback only reports the pages that crossed a threshold, so keep
+    // every visible page's last ratio and pick the most visible of all of
+    // them (otherwise a page peeking in at the bottom can win over the page
+    // that fills the screen).
+    const ratios = new Map<number, number>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        const page = Number((visible?.target as HTMLElement | undefined)?.dataset.page);
+        for (const entry of entries) {
+          const n = Number((entry.target as HTMLElement).dataset.page);
+          if (!n) continue;
+          if (entry.isIntersecting) ratios.set(n, entry.intersectionRatio);
+          else ratios.delete(n);
+        }
+        let page = 0;
+        let best = 0;
+        for (const [n, ratio] of ratios) {
+          if (ratio > best || (ratio === best && n < page)) {
+            best = ratio;
+            page = n;
+          }
+        }
         if (!page) return;
         if (jumpTargetRef.current !== null) {
           if (page === jumpTargetRef.current) jumpTargetRef.current = null;
@@ -126,7 +166,7 @@ export function ReaderPage() {
         }
         setCurrentPage(page);
       },
-      { root: null, threshold: [0.35, 0.55, 0.75] },
+      { root: null, threshold: [0, 0.25, 0.5, 0.75, 1] },
     );
     node.querySelectorAll("[data-page]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -155,11 +195,43 @@ export function ReaderPage() {
     active?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [currentPage, pdf]);
 
+  // A new ?page= on the edition already open (another result in the same edition).
   useEffect(() => {
-    if (!pdf || currentPage <= 1) return;
-    const id = requestAnimationFrame(() => scrollToPage(currentPage, "auto"));
-    return () => cancelAnimationFrame(id);
-  }, [pdf]);
+    if (!pdf || pageParam === null) return;
+    setPendingJump(Math.min(pageParam, pdf.numPages));
+  }, [pageParam, pdf]);
+
+  // Jump once the pages have their size (width known), then once more after
+  // nearby pages have rendered (they can be taller or shorter than reserved),
+  // unless the reader has started to move around.
+  useEffect(() => {
+    if (!pdf || width < 40 || pendingJump === null) return;
+    const target = pendingJump;
+    const frame = requestAnimationFrame(() => {
+      setPendingJump(null);
+      scrollToPage(target, "auto");
+      settleJump(target);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pdf, width, pendingJump]);
+
+  useEffect(() => () => settleRef.current?.(), [issue]);
+
+  function settleJump(target: number) {
+    settleRef.current?.();
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const cancel = () => {
+      window.clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, cancel));
+      if (settleRef.current === cancel) settleRef.current = null;
+    };
+    const timer = window.setTimeout(() => {
+      cancel();
+      scrollToPage(target, "auto");
+    }, 450);
+    events.forEach((name) => window.addEventListener(name, cancel, { passive: true }));
+    settleRef.current = cancel;
+  }
 
   function scrollToPage(page: number, behavior?: ScrollBehavior) {
     if (pageCount < 1) return;
@@ -180,6 +252,19 @@ export function ReaderPage() {
       }, 500);
     }
   }
+
+  // Came from search, the catalogue or an article: the back button returns there.
+  const from = location.state as { back?: unknown; from?: unknown } | null;
+  const back =
+    typeof from?.back === "string" && from.back.startsWith("/")
+      ? from.from === "search"
+        ? { to: from.back, full: t.reader.backSearch, short: t.reader.backSearchShort }
+        : from.from === "catalogue"
+          ? { to: from.back, full: t.reader.backCatalogue, short: t.reader.backCatalogueShort }
+          : from.from === "article"
+            ? { to: from.back, full: t.reader.backArticle, short: t.reader.backArticleShort }
+            : null
+      : null;
 
   if (!issue) {
     return (
@@ -203,12 +288,12 @@ export function ReaderPage() {
           </Link>
           <Link
             className="btn solid reader-back"
-            to={`/archive#year-${issue.year}`}
-            aria-label={t.reader.backArchive}
+            to={back ? back.to : `/archive#year-${issue.year}`}
+            aria-label={back ? back.full : t.reader.backArchive}
           >
-            <span className="reader-back-full">{t.reader.backArchive}</span>
+            <span className="reader-back-full">{back ? back.full : t.reader.backArchive}</span>
             <span className="reader-back-short" aria-hidden="true">
-              ← {t.reader.backArchiveShort}
+              ← {back ? back.short : t.reader.backArchiveShort}
             </span>
           </Link>
         </div>

@@ -8,6 +8,7 @@ import { IconClose, IconMenu, IconMoon, IconSun } from "./Icons";
 const links = [
   { to: "/", key: "home" as const },
   { to: "/archive", key: "archive" as const },
+  { to: "/catalogue", key: "catalogue" as const },
   { to: "/about", key: "about" as const },
   { to: "/subscribe", key: "subscribe" as const },
   { to: "/resources", key: "resources" as const },
