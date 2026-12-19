@@ -379,7 +379,8 @@ export type Credit = { kind: "serial"; authors: string[] } | { kind: "individual
 export interface SearchHit {
   kind: CatalogKind | "article";
   edition: EditionRef;
-  article: { id: string; title: string } | null;
+  /** readable: the article view shows the piece as text (GET /api/article/:id). */
+  article: { id: string; title: string; readable: boolean } | null;
   /** Page to open in the reader (1-based), when known. */
   page: number | null;
   /** First and last page of the article (full-text hits). */
@@ -413,6 +414,10 @@ export function creditOf(row: Row): Credit {
     return { kind: "individual" };
   }
   return row.credit === "individual" ? { kind: "individual" } : null;
+}
+
+function articleRef(row: Row): { id: string; title: string; readable: boolean } {
+  return { id: str(row.article_id), title: str(row.article_title), readable: row.readable === 1 };
 }
 
 function edition(row: Row): EditionRef {
@@ -472,7 +477,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
     `SELECT c.entry_id, c.kind, c.text, c.page, c.series_number,
             highlight(${table}, 0, ?, ?) AS marked,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug,
-            a.article_id, a.title AS article_title, a.credit, a.credit_names
+            a.article_id, a.title AS article_title, a.credit, a.credit_names, a.readable
        FROM ${table}
       CROSS JOIN catalog c ON c.id = ${table}.rowid
       CROSS JOIN editions e ON e.id = c.edition_id
@@ -487,7 +492,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
     (row): SearchHit => ({
       kind: str(row.kind) as CatalogKind,
       edition: edition(row),
-      article: row.article_id ? { id: str(row.article_id), title: str(row.article_title) } : null,
+      article: row.article_id ? articleRef(row) : null,
       page: num(row.page),
       text: str(row.text),
       seriesNumber: num(row.series_number),
@@ -507,7 +512,7 @@ function articleHit(row: Row, marked: string, offset: number, extraMarks: Term[]
   return {
     kind: "article",
     edition: edition(row),
-    article: { id: str(row.article_id), title: str(row.article_title) },
+    article: articleRef(row),
     page: pageForOffset(row.page_starts == null ? null : str(row.page_starts), offset, startPage),
     pages: [startPage, num(row.end_page)],
     series: row.series == null ? null : str(row.series),
@@ -517,7 +522,7 @@ function articleHit(row: Row, marked: string, offset: number, extraMarks: Term[]
 }
 
 const ARTICLE_COLUMNS = `a.article_id, a.title AS article_title, a.series, a.start_page, a.end_page, a.page_starts,
-            a.credit, a.credit_names,
+            a.credit, a.credit_names, a.readable,
             instr(lower(a.body), ?) AS pos,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug`;
 

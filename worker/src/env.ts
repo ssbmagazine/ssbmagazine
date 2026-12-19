@@ -10,11 +10,14 @@ export interface Env {
   RL_SUGGEST?: RateLimit;
   /** One key for all readers: caps D1 reads per location (search.ts, SEARCH_ALL_KEY). */
   RL_SEARCH_ALL?: RateLimit;
+  /** Per reader, for /api/article/:id (article.ts). */
+  RL_ARTICLE?: RateLimit;
   ALLOWED_ORIGINS?: string;
   SUGGEST_MODE?: string;
   PDF_ALLOW_DIRECT?: string;
   PDF_CACHE_SECONDS?: string;
   SEARCH_CACHE_SECONDS?: string;
+  ARTICLE_CACHE_SECONDS?: string;
   DATA_VERSION?: string;
   DEBUG_METRICS?: string;
 }
@@ -27,6 +30,7 @@ export interface Config {
   pdfAllowDirect: boolean;
   pdfCacheSeconds: number;
   searchCacheSeconds: number;
+  articleCacheSeconds: number;
   dataVersion: string;
   debugMetrics: boolean;
 }
@@ -54,6 +58,7 @@ export function readConfig(env: Env): Config {
     pdfAllowDirect: flag(env.PDF_ALLOW_DIRECT, true),
     pdfCacheSeconds: seconds(env.PDF_CACHE_SECONDS, 86_400),
     searchCacheSeconds: seconds(env.SEARCH_CACHE_SECONDS, 300),
+    articleCacheSeconds: seconds(env.ARTICLE_CACHE_SECONDS, 300),
     dataVersion: (env.DATA_VERSION ?? "").trim().slice(0, 64) || "dev",
     debugMetrics: flag(env.DEBUG_METRICS, false),
   };
