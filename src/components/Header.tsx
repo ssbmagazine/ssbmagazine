@@ -8,6 +8,7 @@ import { IconClose, IconMenu, IconMoon, IconSun } from "./Icons";
 const links = [
   { to: "/", key: "home" as const },
   { to: "/archive", key: "archive" as const },
+  { to: "/catalogue", key: "catalogue" as const },
   { to: "/about", key: "about" as const },
   { to: "/subscribe", key: "subscribe" as const },
   { to: "/resources", key: "resources" as const },
@@ -37,11 +38,15 @@ export function Header() {
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
+    // Phone browsers fire resize as their toolbars show and hide while
+    // scrolling; only write the variable when the header's height really
+    // changed, so those resizes cost no restyle of the whole page.
+    let last = "";
     const sync = () => {
-      document.documentElement.style.setProperty(
-        "--header-offset",
-        `${el.getBoundingClientRect().height}px`,
-      );
+      const value = `${el.getBoundingClientRect().height}px`;
+      if (value === last) return;
+      last = value;
+      document.documentElement.style.setProperty("--header-offset", value);
     };
     sync();
     const ro = new ResizeObserver(sync);

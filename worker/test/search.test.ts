@@ -108,6 +108,15 @@ describe("catalogue (P1)", () => {
   });
 });
 
+describe("article ids for the article view", () => {
+  it("carries the public article id and whether the article view shows it as text", async () => {
+    const full = (await search({ q: "ప్రేమించ", mode: "fulltext" })).results[0];
+    expect(full.article).toEqual({ id: "01_prema", title: "ప్రేమ కథ", readable: true });
+    const cat = (await search({ q: "స్వా" })).results.find((h) => h.edition.id === "2013-05")!;
+    expect(cat.article).toEqual({ id: "03_dharmam", title: "ధర్మం", readable: false });
+  });
+});
+
 describe("full text (P2)", () => {
   it("substring-matches with the trigram index and maps the hit to its page", async () => {
     const body = await search({ q: "ప్రేమించ", mode: "fulltext" });
@@ -122,6 +131,13 @@ describe("full text (P2)", () => {
       page: 4, // the word sits after the page-4 offset
     });
     expect(highlighted(hit).join("")).toContain("ప్రేమించ");
+  });
+
+  it("finds the same hits when a phone keyboard adds an invisible joiner", async () => {
+    const plain = ids(await search({ q: "ప్రేమించ", mode: "fulltext" }));
+    expect(plain).toHaveLength(1);
+    expect(ids(await search({ q: "ప్రేమించ\u200C", mode: "fulltext" }))).toEqual(plain);
+    expect(ids(await search({ q: "ప్రేమించ\u200D", mode: "fulltext" }))).toEqual(plain);
   });
 
   it("puts a hit on the first page when the word opens the article", async () => {

@@ -16,6 +16,7 @@ import {
   shortTermCandidates,
   prefixMatch,
   snippetParts,
+  stripJoiners,
   tokenize,
   trigramMatch,
   wordMatch,
@@ -134,9 +135,20 @@ describe("search parameters", () => {
     if (!r.ok) expect(r.error).toBe(error);
   });
 
-  it("drops control and bidi characters but keeps ZWNJ", () => {
+  it("drops control and bidi characters and stray joiners", () => {
     const r = parse(`q=${encodeURIComponent("\u202Eస్వా\u200Cమి\u0000")}`);
-    expect(r.ok && r.params.q).toBe("స్వా\u200Cమి");
+    expect(r.ok && r.params.q).toBe("స్వామి");
+  });
+
+  it("drops a trailing ZWNJ or ZWJ (phone keyboards) but keeps a joiner after a virama", () => {
+    for (const q of ["సుప్రజ\u200C", "సుప్రజ\u200D", "\u200Cసుప్రజ", "సుప్రజ\u200C\u200C"]) {
+      const r = parse(`q=${encodeURIComponent(q)}`);
+      expect(r.ok && r.params.q).toBe("సుప్రజ");
+    }
+    const r = parse(`q=${encodeURIComponent("బాలవికాస్\u200Cలో సుప్రజ\u200C")}`);
+    expect(r.ok && r.params.q).toBe("బాలవికాస్\u200Cలో సుప్రజ");
+    expect(stripJoiners("స్\u200C")).toBe("స్");
+    expect(stripJoiners("స్\u200Dక")).toBe("స్\u200Dక");
   });
 
   it("ignores kind outside the catalogue (the research UI always sends it)", () => {

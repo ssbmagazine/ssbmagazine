@@ -25,6 +25,7 @@
  */
 import type { Config, Env } from "./env.ts";
 import { clientKey, json, jsonError, methodNotAllowed, tooManyRequests, withinLimit } from "./http.ts";
+import { stripJoiners } from "./search.ts";
 import generated from "./suggest-words.json";
 
 const RL_PERIOD_SECONDS = 60;
@@ -180,7 +181,7 @@ export async function googleCandidates(text: string, num: number): Promise<strin
   if (!Array.isArray(first) || !Array.isArray(first[1])) throw new UpstreamError("unexpected reply");
   return (first[1] as unknown[])
     .filter((c): c is string => typeof c === "string")
-    .map((c) => c.normalize("NFC").trim())
+    .map((c) => stripJoiners(c.normalize("NFC")).trim())
     .filter((c) => TELUGU_RE.test(c));
 }
 

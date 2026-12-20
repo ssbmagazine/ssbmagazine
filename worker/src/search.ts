@@ -17,9 +17,10 @@
  *   so operators (AND/OR/NOT/NEAR, column filters, ^, parentheses) are
  *   literal text and malformed input cannot reach the LIKE fallback path.
  *   A trailing * on a word still asks for a prefix match in unicode61 modes.
- * - Authors (decision D): a hit names only serial authors from the
- *   export's allowlist (credit {kind: "serial", authors}); any other
- *   bylined piece is {kind: "individual"}, with no name. The exact
+ * - Authors (names shown, 20 Dec 2026): a hit names the authors the
+ *   catalogue names (credit {kind: "serial", authors}; the kind keeps its
+ *   old name); a byline it does not name, a child's for example, is
+ *   {kind: "individual"}, with no name. The exact
  *   full-text index has no authors column (scripts/export_d1.py).
  * - Results are paginated (limit + page, at most LIMITS.maxWindow deep) and
  *   carry the page to open.
@@ -135,13 +136,25 @@ function codePoints(s: string): number {
   return n;
 }
 
-/** Removes control and invisible formatting characters; keeps ZWNJ/ZWJ, which Telugu spelling uses. */
+/**
+ * Drops the invisible joiners (ZWNJ U+200C, ZWJ U+200D) that phone keyboards
+ * add at a word's end or after a vowel ("సుప్రజ\u200C" found nothing). A joiner
+ * stays only where Telugu spelling puts one and the index holds it: right
+ * after a virama and before a Telugu letter ("బాలవికాస్\u200Cలో").
+ */
+export function stripJoiners(text: string): string {
+  return text.replace(/(?<!\u0C4D)[\u200C\u200D]|[\u200C\u200D](?![\u0C00-\u0C7F])/gu, "");
+}
+
+/** Removes control and invisible formatting characters, and stray joiners (stripJoiners). */
 function cleanText(raw: string): string {
-  return raw
-    .normalize("NFC")
-    .replace(/(?![\u200C\u200D])[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return stripJoiners(
+    raw
+      .normalize("NFC")
+      .replace(/(?![\u200C\u200D])[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
 }
 
 /** Splits cleaned text into search words; quotes and stars are syntax, not text. */
@@ -373,13 +386,14 @@ export interface EditionRef {
   title: string;
 }
 
-/** Who wrote a piece: serial authors by name, anyone else never named. */
+/** Who wrote a piece: the catalogue's named authors by name; a child or a hidden person never named. */
 export type Credit = { kind: "serial"; authors: string[] } | { kind: "individual" } | null;
 
 export interface SearchHit {
   kind: CatalogKind | "article";
   edition: EditionRef;
-  article: { id: string; title: string } | null;
+  /** readable: the article view shows the piece as text (GET /api/article/:id). */
+  article: { id: string; title: string; readable: boolean } | null;
   /** Page to open in the reader (1-based), when known. */
   page: number | null;
   /** First and last page of the article (full-text hits). */
@@ -413,6 +427,10 @@ export function creditOf(row: Row): Credit {
     return { kind: "individual" };
   }
   return row.credit === "individual" ? { kind: "individual" } : null;
+}
+
+function articleRef(row: Row): { id: string; title: string; readable: boolean } {
+  return { id: str(row.article_id), title: str(row.article_title), readable: row.readable === 1 };
 }
 
 function edition(row: Row): EditionRef {
@@ -472,7 +490,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
     `SELECT c.entry_id, c.kind, c.text, c.page, c.series_number,
             highlight(${table}, 0, ?, ?) AS marked,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug,
-            a.article_id, a.title AS article_title, a.credit, a.credit_names
+            a.article_id, a.title AS article_title, a.credit, a.credit_names, a.readable
        FROM ${table}
       CROSS JOIN catalog c ON c.id = ${table}.rowid
       CROSS JOIN editions e ON e.id = c.edition_id
@@ -487,7 +505,7 @@ export async function searchCatalog(db: D1Database, params: SearchParams): Promi
     (row): SearchHit => ({
       kind: str(row.kind) as CatalogKind,
       edition: edition(row),
-      article: row.article_id ? { id: str(row.article_id), title: str(row.article_title) } : null,
+      article: row.article_id ? articleRef(row) : null,
       page: num(row.page),
       text: str(row.text),
       seriesNumber: num(row.series_number),
@@ -507,7 +525,7 @@ function articleHit(row: Row, marked: string, offset: number, extraMarks: Term[]
   return {
     kind: "article",
     edition: edition(row),
-    article: { id: str(row.article_id), title: str(row.article_title) },
+    article: articleRef(row),
     page: pageForOffset(row.page_starts == null ? null : str(row.page_starts), offset, startPage),
     pages: [startPage, num(row.end_page)],
     series: row.series == null ? null : str(row.series),
@@ -517,7 +535,7 @@ function articleHit(row: Row, marked: string, offset: number, extraMarks: Term[]
 }
 
 const ARTICLE_COLUMNS = `a.article_id, a.title AS article_title, a.series, a.start_page, a.end_page, a.page_starts,
-            a.credit, a.credit_names,
+            a.credit, a.credit_names, a.readable,
             instr(lower(a.body), ?) AS pos,
             e.id AS edition_id, e.title AS edition_title, e.year, e.month, e.slug`;
 

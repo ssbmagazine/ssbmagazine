@@ -3,6 +3,7 @@
  *
  *   /pdf/issues/YYYY/<slug>.pdf  edition PDFs from the private R2 bucket
  *   /api/search                  catalogue and full-text search (D1)
+ *   /api/article/:id             one article for the in-site article view (D1)
  *   /api/suggest                 phonetic Telugu suggestions (Google Input Tools, local fallback)
  *   /api/health                  liveness; ?deep=1 also checks D1
  *   everything else              the SPA (Workers Static Assets)
@@ -10,6 +11,7 @@
  * Only /api/* and /pdf/* run the Worker first (wrangler.jsonc); other paths
  * are served by the asset store, with headers from the generated _headers.
  */
+import { ARTICLE_PREFIX, handleArticle } from "./article.ts";
 import { readConfig, type Config, type Env } from "./env.ts";
 import { clientKey, errorClass, json, jsonError, methodNotAllowed, tooManyRequests, withinLimit } from "./http.ts";
 import { handlePdf } from "./pdf.ts";
@@ -54,6 +56,7 @@ async function route(request: Request, env: Env, cfg: Config, ctx: ExecutionCont
     if (classifyRequestSource(request, []) === "foreign") {
       return [jsonError(403, "forbidden", "This API is only for this site."), "api"];
     }
+    if (pathname.startsWith(ARTICLE_PREFIX)) return [await handleArticle(request, env, cfg, ctx), "api"];
     switch (pathname) {
       case "/api/search":
         return [await handleSearch(request, env, cfg, ctx), "api"];

@@ -3,10 +3,12 @@
 For each edition in src/data/issues.json:
   page1    the edition PDF opens with its own cover: cropped to the cover edge.
   original a separate genuine cover of the same month exists (sources.json).
-  adapted  no cover of its own: the most likely cover is borrowed (same design
-           cycle, nearest month; otherwise the nearest cycle) and its printed
-           month and year are re-set to the edition's, in the spelling that
-           edition itself prints.
+  adapted  no cover of its own: the most likely cover is borrowed and its
+           printed month and year are re-set to the edition's, in the spelling
+           that edition itself prints. Editor's order: a cover of the same
+           design cycle (nearest month); else the design that a genuine cover
+           of that cycle (a press copy or a special) shows; else the latest
+           design from before the cycle. Never a later design.
 
 Writes public/covers/YYYY/<slug>.jpg (480 px wide, cropped to the trim),
 scripts/covers/manifest.json, and QA sheets under scripts/covers/output/qa/.
@@ -46,11 +48,21 @@ RENDER_SCALE = 2  # render at 2x the thumbnail width, then downsample
 PAGE1_COVER_SATURATION = 12.0  # mean chroma (0-255) of page 1; contents pages are near grey
 
 # Homepage carousel: file name -> source id.
+# One slide per cover design (genuine covers only, never adapted ones).
 SLIDESHOW = {
+    "2002-01.jpg": "2002-01-photo",
     "2002-early.jpg": "2002-11-scan",
     "2002-a.jpg": "2002-04-scan",
+    "2005-11.jpg": "2005-11-photo",
+    "2006-01.jpg": "2006-01-sheet",
+    "2007-12.jpg": "2007-12-sheet",
+    "2008-11.jpg": "2008-11-sheet",
+    "2011-05.jpg": "2011-05-sheet",
+    "2012-05.jpg": "2012-05-sheet",
+    "2013-11.jpg": "2013-11-sheet",
     "2014-12.jpg": "2014-12-title",
     "2015-11.jpg": "2015-11-title",
+    "2020-01.jpg": "2020-01-title",
     "2020-11.jpg": "2020-11-title",
     "2023-11.jpg": "2023-11-title",
     "2025-11.jpg": "2025-11-title",
@@ -184,12 +196,39 @@ def edition_cycle(e: dict) -> int | None:
     return cycle_of(e["year"], e["month"]) if e["month"] else None
 
 
+def attested_designs(cyc: int, sources: dict) -> dict[str, list[str]]:
+    """Designs that a genuine cover of this cycle shows, also where that cover
+    cannot be borrowed itself (black-plate press copies, specials) -> ids."""
+    out: dict[str, list[str]] = {}
+    for s in sources.values():
+        d = s.get("design")
+        if s.get("cycle") == cyc and d and not d.startswith("page1-") and d != "special":
+            out.setdefault(d, []).append(s["id"])
+    return out
+
+
+def adapt_rule(e: dict, s: dict, sources: dict) -> str:
+    """Which step of the editor's order picked an adapted cover."""
+    cyc = edition_cycle(e)
+    if s["cycle"] == cyc:
+        return "same-cycle"
+    if s.get("design") in attested_designs(cyc, sources):
+        return "attested-design"
+    return "earlier-design" if s["cycle"] < cyc else "later-design"
+
+
 def choose(e: dict, sources: dict, cycle_sources: dict | None = None) -> tuple[str, dict, list[dict]]:
     """Status and source for an edition: page1, original or adapted.
 
-    cycle_sources (sources.json) names the source to borrow for a design cycle
-    that has no cover of its own, where the evidence points away from the
-    nearest cycle.
+    The editor's order for an edition without a genuine colour cover of its own:
+    1. a cover of the same design cycle (Nov-Oct), nearest month;
+    2. otherwise, if a genuine cover of that cycle survives only as a black-plate
+       press copy or a special, the same design from the nearest cycle that has it
+       in colour (the design is attested for the cycle);
+    3. otherwise the latest design from before the cycle. A later design is never
+       used, and a design is not assumed to have run on for years beyond that.
+    cycle_sources (sources.json) names the source for a cycle where a person
+    decided otherwise from the evidence.
     """
     if not e["month"]:
         page1 = [s for s in sources.values() if s.get("edition") == e["id"]]
@@ -213,9 +252,24 @@ def choose(e: dict, sources: dict, cycle_sources: dict | None = None) -> tuple[s
     if forced:
         return "adapted", sources[forced["source"]], []
     bases = [s for s in sources.values() if s.get("ym") and not s.get("special_only") and not s.get("greyscale")]
-    bases.sort(key=lambda s: (abs(s["cycle"] - cyc), abs(month_index(*s["ym"]) - idx),
-                              s["ym"][0] != e["year"], QUALITY[s["source_type"]], s["id"]))
-    return "adapted", bases[0], []
+
+    def nearest(cands: list[dict]) -> dict:
+        return sorted(cands, key=lambda s: (abs(s["cycle"] - cyc), abs(month_index(*s["ym"]) - idx),
+                                            s["ym"][0] != e["year"], QUALITY[s["source_type"]], s["id"]))[0]
+
+    same = [s for s in bases if s["cycle"] == cyc]
+    if same:
+        return "adapted", nearest(same), []
+    attested = attested_designs(cyc, sources)
+    same_design = [s for s in bases if s.get("design") in attested]
+    if same_design:
+        return "adapted", nearest(same_design), []
+    earlier = [s for s in bases if s["cycle"] < cyc]
+    if not earlier:
+        raise SystemExit(f"{e['id']}: no cover from its design cycle or before it; add a source "
+                         "(a later design is never used)")
+    latest = max(month_index(*s["ym"]) for s in earlier)
+    return "adapted", nearest([s for s in earlier if month_index(*s["ym"]) == latest]), []
 
 
 def design_anchors(sources: dict, lines: dict) -> dict:
@@ -400,7 +454,10 @@ def confidence(e: dict, s: dict, status: str, sources: dict) -> str:
     dc = abs(s["cycle"] - edition_cycle(e))
     dm = abs(month_index(*s["ym"]) - month_index(e["year"], e["month"]))
     if dc:
-        # Another cycle's cover; better when the same design is known before and after the gap.
+        # Another cycle's cover: medium when a genuine cover of the edition's own
+        # cycle shows the same design, or the design is known before and after the gap.
+        if s.get("design") in attested_designs(edition_cycle(e), sources):
+            return "medium"
         return "medium" if bracketed(e, s, sources) else "low"
     return "high" if dm <= 2 else "medium"
 
@@ -508,9 +565,20 @@ def build(only: set[str] | None, qa: bool) -> dict:
                     zb = _zoom_box(c, ml)
                     side_by_side(e["id"], before, img, zb, QA_DIR / "adapted" / f"{e['id']}.jpg")
             if entry["source_cycle"] != entry["edition_cycle"]:
-                entry["notes"].append(
-                    f"no cover survives from design cycle {entry['edition_cycle']} (Nov {entry['edition_cycle']}"
-                    f" to Oct {entry['edition_cycle'] + 1}); borrowed from cycle {entry['source_cycle']}")
+                rule = adapt_rule(e, s, sources)
+                entry["rule"] = rule
+                if rule == "attested-design":
+                    ids = ", ".join(attested_designs(edition_cycle(e), sources)[s["design"]])
+                    entry["notes"].append(
+                        f"no colour cover survives from design cycle {entry['edition_cycle']} (Nov "
+                        f"{entry['edition_cycle']} to Oct {entry['edition_cycle'] + 1}), but {ids} shows the "
+                        f"'{s['design']}' design in it; the colour cover of that design comes from cycle "
+                        f"{entry['source_cycle']}")
+                else:
+                    entry["notes"].append(
+                        f"no cover survives from design cycle {entry['edition_cycle']} (Nov {entry['edition_cycle']}"
+                        f" to Oct {entry['edition_cycle'] + 1}); the latest design before it is used (cycle "
+                        f"{entry['source_cycle']})")
                 forced = cycle_sources.get(str(entry["edition_cycle"]))
                 if forced and forced.get("note"):
                     entry["notes"].append(forced["note"])
@@ -556,12 +624,17 @@ def build(only: set[str] | None, qa: bool) -> dict:
             gaps.append({"cycle": cyc, "span": f"Nov {cyc} to Oct {cyc + 1}", "editions": eds,
                          "only_special_or_greyscale": sorted(s["id"] for s in cycles_with.get(cyc, [])),
                          "borrowed_from": borrowed,
-                         "why": (cycle_sources.get(str(cyc)) or {}).get("note", "nearest cycle with a regular cover")})
+                         "why": (cycle_sources.get(str(cyc)) or {}).get("note") or (
+                             "design attested in this cycle by " + "; ".join(
+                                 f"{d}: {', '.join(i)}" for d, i in attested_designs(cyc, sources).items())
+                             if attested_designs(cyc, sources) else "latest design before this cycle")})
     manifest = {
         "_about": ("Provenance of the edition cover thumbnails (public/covers). Internal record: never shown on the "
                    "site. status: page1 = the edition PDF's own first page is its cover; original = a separate "
                    "genuine cover of that month; adapted = no cover of its own survives, so the most likely cover "
-                   "(same design cycle, nearest month) was borrowed and its printed month and year re-set. "
+                   "was borrowed and its printed month and year re-set: same design cycle (nearest month); else "
+                   "the design a genuine press copy or special of that cycle shows; else the latest design from "
+                   "before the cycle, never a later one (rule: same-cycle / attested-design / earlier-design). "
                    "Paths are relative to the handoff package root. Rebuild with scripts/covers/build.py."),
         "counts": dict(collections.Counter(m["status"] for m in entries)),
         "anchors": anchors,

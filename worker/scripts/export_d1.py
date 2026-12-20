@@ -24,81 +24,56 @@ Row ids are year-major (year * 100000 + n, in the source order), so the
 Worker can limit a year or decade search to a rowid range that FTS5 applies
 inside the index.
 
-Children's names must not appear in public output, and only serial authors
-are named (editor's decision D): adults who write a recurring column or
-series. Every other bylined piece is credited only as an "individual
-contribution", without a name. So by default:
-  * catalogue entries of kind "author" are NOT exported, and no article
-    is credited to a name. --authors-allowlist PATH names serial authors:
-    either the search repo's catalogue/out/catalogue.json (its "authors"
-    are the named serial authors, with "aliases" and per-article "ref"s;
-    entries with "author": null or "contribution": "individual" are never
-    named) or a text file with one name per line; one-word spellings are
-    ignored. A serial author's catalogue entries are kept, and their byline
-    lines only in pieces credited to them (never in protected pieces);
-    everyone else stays scrubbed;
-  * articles get a credit: "serial" (with credit_names, the serial
-    authors' names), "individual" (a byline was found and removed, or the
-    catalogue lists the piece as an individual contribution) or NULL;
-  * byline lines are removed from article bodies: lines equal to a detected
-    author name of that article, short dash-led lines ("- name, town."),
-    standalone bylines ("<initials>. <name> <name>, <town>[, <state>].",
-    also with a title of address or "సేకరణ :", or split over two lines;
-    without initials only among the first three or last two lines), lines
-    with a child marker: a school grade ("9వ తరగతి", "7th class"), a student
-    or Balvikas group marker ("బాలవికాస్ విద్యార్థిని", "ద్వితీయవర్గం,"), a
-    child's title opening the line ("చి॥", "కుమారి") or an age closing it
-    ("9 సం॥"), and the short line just before or after such a line when it
-    looks like the rest of that byline ("<name>,");
-  * withheld by default: protected pieces (catalogue/series.json:
-    children's and readers' sections, protected titles), competition
-    entries (a competition label near the top), pieces a child wrote (a
-    child's byline at the top or the end, or a short line closing a
-    paragraph inside it, "గ్రూప్ 3 విద్యార్థిని" too) and pieces a parent
-    signed ("<name>, పేరెంట్, <town>" near the top or the end; the
-    catalogue's parent_byline) are exported WITHOUT body text and under a
-    generic title ("పాఠకుల రచన", "పోటీ రచన", "బాలల రచన"); their pages stay
-    in the edition PDF;
-  * in the other pieces, lines that could name a person are dropped by
-    default, and only the credited serial author's byline is kept: credit
-    lines ("సమర్పణ :", "రచన :", "బొమ్మ :", also at the end of a long line),
-    "<initials>. <name>, <place>." and "<name>, <place>." lines, a
-    "శ్రీమతి <name>," block of roles at the top, sign-offs ("- ఆశీస్సులతో -
-    <name>"), "<name> (<role>), <town>." lines, bylines at the end of a
-    line after a wide gap or " - ", names from the catalogue's review list
-    (catalogue/out/authors_review.csv, --review-csv) where a byline stands,
-    winners lists and prize results ("మొదటి బహుమతి “<title>” ..."), lists
-    of children closed by "మొదలైన ... పిల్లలు", letter signatures ("ఇట్లు"),
-    mail headers ("From:"), the two lines either side of a child marker,
-    and lines that the blanking left as no more than initials and blanks;
-  * the edition's front matter (contents list and masthead, which name
-    every contributor, children included) is exported without its text;
-    the contents are in the catalogue;
-  * detected author names are blanked ("…") wherever they occur: bodies,
-    titles, series and catalogue text; initials with a short name ("కె.
-    రవి") only together; a name that is a whole open title, or common
-    words, is left alone. Children's names found in any child's byline
-    (also glued, "సాయి<name>") and uncleared adults
-    (catalogue/authors.local.json, --local-authors; matched with vowel
-    length folded, and one letter off after initials or before their
-    place) are blanked everywhere. Children named in running text are
-    blanked too: "<name> అనే అబ్బాయి", a writer's own children and
-    grandchildren ("మా అమ్మాయి <name>", "మా పిల్లలు (<name>, <name>)"),
-    "<role> పాత్ర వేస్తున్న <name>", "ఒక అమ్మాయి పేరు <name>". Other adults
-    named in running text follow ONE switch, the catalogue's
-    settings.running_text_names in series.json ("children_and_uncleared":
-    they stay; "unnamed": they are blanked too); --running-text-adults
-    overrides it, the manifest records which, and load-d1.mjs refuses a
-    remote load when the export and series.json disagree;
+Names are shown (20 Dec 2026; this replaces the editor's decision D, under
+which only serial authors were named): contributors declared that their
+names would be printed, so names and bylines stay and are searchable, and
+no piece is withheld whole for privacy (front matter included). Only a
+child's name is hidden, plus the people catalogue/authors.local.json hides
+("visibility": "hidden"; --local-authors) and contact details. In detail
+(see worker/README.md, "Privacy: names shown"):
+  * credits come from the search repo's catalogue/out/catalogue.json
+    (--catalogue-json): the authors it names (every adult it can tell
+    apart) are credited by name for the articles it credits to them
+    (credit "serial", credit_names; the kind keeps its old name); a byline
+    it does not name, a child's for example, is "individual"; a one-word
+    spelling never names anyone;
+  * a child is someone clearly marked as one in byline position: a class
+    or grade, an age of 17 or under, a Balvikas student or group marker,
+    a child's title ("చి॥", "కుమారి"); adult markers win (a title of
+    address, "గారు", an adult role such as "గురువు" or "ఉపాధ్యాయిని");
+    a class or an age in running text is not a byline;
+  * child byline lines are dropped, with the "<name>," line next to one
+    that holds the rest of it, and competition prize and winners lines;
+    in a children's piece (a children's section of series.json, a
+    story-competition entry, a piece with a child's byline) every
+    byline-shaped line without an adult marker too, and a children's
+    section piece shows its section's name as its title; lines the
+    blanking left as initials and blanks go as well;
+  * a child's name inside a longer line is blanked ("…"), only the name
+    next to the marker: after a child's title, "నా పేరు" in a children's
+    piece, a child illustrator's credit, lists of students and lists closed
+    by "మొదలైన ... పిల్లలు", "<name> అనే అబ్బాయి", a writer's own children
+    ("మా అమ్మాయి <name>"), "<role> పాత్ర వేస్తున్న <name>" and the like.
+    The rare words and the word sequence of every child's name the rules
+    find are blanked wherever else they occur (also glued, "సాయి<name>");
+    named authors' words never are;
+  * the people authors.local.json hides are blanked everywhere (matched
+    with vowel length folded, and one letter off after initials or before
+    their place). Other adults named in running text follow ONE switch,
+    the catalogue's settings.running_text_names in series.json
+    ("children_and_hidden": they stay; "unnamed": they are blanked too);
+    --running-text-adults overrides it, the manifest records which, and
+    load-d1.mjs refuses a remote load when the export and series.json
+    disagree;
   * catalogue entries that carry a school grade are dropped.
 Contact details are never exported, whatever the options: e-mail addresses,
 UPI ids, phone and account numbers and bank details. A short line that has
 one is dropped (an address block); in a longer line only the detail is cut.
-What stays uncertain is resolved by dropping, not listed: privacy_review.json
-lists only pieces that lost most of their text (to check nothing valuable
-went) and the serial-author list (to confirm it), with review.html as a
-local page to read them. `load-d1.mjs --remote` refuses an export with open
-review items unless it is given --reviewed=<data_version> of this export, or
+What stays uncertain is resolved by the rules, not listed: names stay
+unless a child marker is clear. privacy_review.json lists only pieces that
+lost most of their text and titles left blank (to check nothing valuable
+went), with review.html as a local page to read them. `load-d1.mjs
+--remote` refuses an export with open review items unless it is given --reviewed=<data_version> of this export, or
 a reviewed.json next to it that records data_version and the SHA-256 of
 privacy_review.json (manifest.json has both). It also needs sweep.json from
 scripts/privacy_sweep.py (run at the end of the export unless --no-sweep):
@@ -117,6 +92,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import difflib
 import hashlib
 import html
 import importlib.util
@@ -976,11 +952,12 @@ def _competition_byline(text: str) -> bool:
 
 @dataclass
 class Protection:
-    """Children's and readers' sections and story-competition entries, where
-    nobody is named (decision D). The same rules as the search repo's
-    catalogue (catalogue/series.json: series with a protected "audience",
-    protected_title_patterns, competition_label_patterns), read from there
-    when it is present (see load_protection)."""
+    """Children's sections and story-competition entries, where the child
+    rules hide byline-shaped lines that no adult marker clears (child_drops).
+    The same rules as the search repo's catalogue (catalogue/series.json:
+    series with a protected "audience", protected_title_patterns,
+    competition_label_patterns), read from there when it is present (see
+    load_protection)."""
 
     section_keys: tuple = ()
     title_res: tuple = ()
@@ -1059,8 +1036,7 @@ def section_key(text: str | None) -> str:
 # Built-in copy of the catalogue's rules (catalogue/series.json), used when
 # that file is not available.
 DEFAULT_PROTECTED_SECTIONS = (
-    "నా బొమ్మ", "నా బొమ్మలు", "మీ పేజీ", "మీ పేజి", "మీ పేరు", "ఈ నెల బాల", "అభిప్రాయ వేదిక", "నా అభిప్రాయం",
-    "స్వామితో నా అనుభవం", "నా అనుభవం", "కథల పోటీ", "కథలపోటి", "పిల్లలతో ముఖాముఖి", "ముఖాముఖి",
+    "నా బొమ్మ", "నా బొమ్మలు", "పిల్లలతో ముఖాముఖి", "ముఖాముఖి", "పల్లెసీమలు - పిల్లగాలులు",
     "క్విజ్ సమాధానాలు", "జవాబులు", "సమాధానాలు",
 )
 DEFAULT_PROTECTED_TITLE_PATTERNS = (
@@ -1073,6 +1049,8 @@ DEFAULT_PROTECTED_TITLE_PATTERNS = (
     r"బహుమతి\s*పొందిన",
     r"మా\s*బొమ్మకు\s*మీ\s*(?:రచన|కథ)",
     r"బొమ్మ\s*మాది.{0,12}కథ\s*మీది",
+    r"(?:పిల్లలు|బాలలు|చిన్నారులు|విద్యార్[థధ]ులు)\s*(?:గీసిన|వేసిన)\s*(?:చిత్రాలు|బొమ్మలు)",
+    r"^\s*నా\s*బొమ్మ",
 )
 DEFAULT_COMPETITION_LABELS = (
     r"కథల\s*పోటీ.{0,60}(?:బహుమతి|ప్రచురణ|ఎన్నుకొ|ఎంపిక)",
@@ -1126,7 +1104,7 @@ def load_protection(path: Path | None) -> Protection:
         return default_protection()
     data = json.loads(path.read_text(encoding="utf-8"))
     settings = data.get("settings") or {}
-    audiences = set(settings.get("protected_audiences") or ["children", "readers"])
+    audiences = set(settings.get("protected_audiences") or ["children"])
     names: dict = {}
     for s in data.get("series") or []:
         if isinstance(s, dict) and s.get("audience") in audiences:
@@ -1346,6 +1324,37 @@ def in_byline_position(line: str, pattern: NamePattern) -> bool:
 CHILD_WORDS_RE = re.compile(
     r"(?<![" + TE + r"])(?:చి\s*(?:॥|ll|\|\|)|చిరంజీవ(?:ి|ులు)|బాలిక|బాలుడు|విజేతలు|[బభ]హుమతులు)"
 )
+# CHILD_LINE_RE without the ages: names next to an age are a child's only in
+# a byline (_child_marker), not in running text ("రాముడు 14సం॥ అరణ్య వాసం",
+# "సత్యానికి 12 సంవత్సరాల వయస్సు", "బాల వికాస్‌లో నా 9సం॥రాల").
+CHILD_LINE_NAMED_RE = re.compile(
+    BEFORE + r"(?:బాలిక|చిన్నారి|చిన్నారులు)" + AFTER
+    + r"|విద్యార్[థధ][ిు]|తరగతి|క్లాసు"
+    + r"|(?:గ్రూప[్ు]|" + BEFORE + r"group)\s*[-–]?\s*\d|\d\s*వ?\s*గ్రూప"
+    + r"|(?:ప్రథమ|ద్వితీయ|తృతీయ)\s*వర్గ",
+    re.IGNORECASE,
+)
+# A title of address just before a name: an adult.
+ADULT_BEFORE_RE = re.compile(r"(?:శ్రీమతి|శ్రీ|డా\s*॥|డా\.|డాక్టర్|sri|shri|smt|dr|mrs|mr)\.?\s*$", re.IGNORECASE)
+# Names shown: a list of children closed by "మొదలైన పిల్లలు", "వంటి
+# చిన్నారులు" (one word may stand between: "మొదలైన చాలామంది పిల్లలు").
+CHILD_LIST_INLINE_RE = re.compile(
+    r"(?<![" + TE + r"])(?:మొదలైన|మొదలగు|వంటి|తదితర)\s+(?:\S+\s+)?"
+    r"(?:పిల్లలు|పిల్లల|విద్యార్[థధ]ులు|చిన్నారులు|బాలలు|బాలబాలికలు)(?![" + TE + r"])"
+)
+CHILD_LIST_REACH = 220
+# "ఆ ఊరి పిల్లలు <name>, ...": the words for children are not names.
+_KID_PLURAL_WORD_RE = re.compile(r"^(?:పిల్లల|పిల్లలు|పిల్లలంతా|విద్యార్[థధ]ులు|విద్యార్[థధ]ినులు|చిన్నారులు|బాలలు|బాలబాలికలు)$")
+# A prize with the entry's title in quotes, then the winner: "మొదటి బహుమతి
+# “<title>” <name>, <town>.(...)" (PRIZE_LABEL_RE needs a colon).
+PRIZE_QUOTED_RE = re.compile(
+    r"(?:ప్రథమ|ద్వితీయ|తృతీయ|మొదటి|రెండవ|మూడవ|నాల్గవ|ప్రత్యేక|ప్రోత్సాహక)\s*[బభ]హుమతి\S*\s*[:\-–ః]?\s*"
+    r"[“\"‘'][^”\"’'\n]{1,80}[”\"’']+[ \t]*"
+)
+# A dash-led signature right before a child's marker: "... -<name> (B.V
+# student)", "- <name>,\n8వ తరగతి".
+DASH_SIGNED_RE = re.compile(r"[-–—][ \t]*((?:" + _INITIAL + r")*[" + TE + r"A-Za-z\u200c]{2,}(?:[ \t]+(?:" + _INITIAL
+                            + r")*[" + TE + r"A-Za-z\u200c]{2,}){0,2})[ \t]*[,(]?[ \t]*\n?[ \t]*\(?[ \t]*$")
 CHILD_LINE_RE = re.compile(
     BEFORE + r"(?:బాలిక|బాలుడు|చిన్నారి|చిన్నారులు)" + AFTER
     + r"|విద్యార్[థధ][ిు]|తరగతి|క్లాసు"
@@ -1500,7 +1509,7 @@ RUNNING_TEXT_ADULTS = ("keep", "blank")
 # means blank. --running-text-adults overrides it for one export (the
 # manifest records which), and load-d1.mjs refuses a remote load whose
 # policy differs from series.json.
-RUNNING_TEXT_NAMES = {"children_and_uncleared": "keep", "unnamed": "blank"}
+RUNNING_TEXT_NAMES = {"children_and_hidden": "keep", "children_and_uncleared": "keep", "unnamed": "blank"}
 ADULT_TITLE_RE = re.compile(
     BEFORE + r"(?:శ్రీమతి|శ్రీ|డా\s*॥|డా\.|డాక్టర్|ప్రొ\s*॥|ప్రొఫెసర్|sri|shri|smt|dr|mrs|mr|prof)\.?\s*",
     re.IGNORECASE,
@@ -1575,12 +1584,16 @@ def inline_edits(
     approved: Approved | None = None,
     word_articles: dict | None = None,
     adults: str = "keep",
+    piece: str | None = None,
 ) -> list[tuple[int, int, str]]:
     """(start, end, reason) spans of names inside lines to blank (see above).
     word_articles: in how many articles each word occurs (common words are
-    not names); approved: serial authors, never blanked by the rules that
+    not names); approved: named authors, never blanked by the rules that
     could hit an adult; adults: RUNNING_TEXT_ADULTS policy ("blank" also
-    blanks adults named in running text)."""
+    blanks adults named in running text); piece: piece_kind. Under the
+    names-shown policy "నా పేరు <name>" is a child's only in a children's
+    piece (CHILD_KINDS), a writer's own child or relative is blanked only
+    there and in a parent's piece, and gurus' names are not blanked."""
     word_articles = word_articles or {}
     keep = approved.spans_in(text) if approved else []
     out: list[tuple[int, int, str]] = []
@@ -1628,6 +1641,15 @@ def inline_edits(
         if _title_position(text, m.start()):
             add_name(m.end(), "child_title", child=False)
     for m in NAA_PERU_RE.finditer(text):
+        if piece not in CHILD_KINDS:
+            # "నా పేరు <name>" is a child's when a child marker is on its
+            # line or the next ("నా పేరు <name>. నాకు 2వ తరగతి ...").
+            ls = text.rfind("\n", 0, m.start()) + 1
+            le = text.find("\n", m.end())
+            le2 = text.find("\n", le + 1) if le >= 0 else -1
+            near = text[ls: (le2 if le2 >= 0 else len(text)) if le >= 0 else len(text)]
+            if not (GRADE_RE.search(near) or STUDENT_RE.search(near) or LATIN_CHILD_RE.search(near)):
+                continue
         if "?" in text[m.end(): m.end() + QUESTION_REACH].split("\n")[0]:
             continue  # "నా పేరు చెప్తారా?": a riddle, not a name
         nxt = name_after(text, m.end(), 1)
@@ -1657,6 +1679,8 @@ def inline_edits(
         # first part of uncommon words (later ones may be a common name such
         # as "రాధ" on their own). A guru may be "<name> గారు".
         gurus = bool(m.group("gurus"))
+        if gurus:
+            continue  # gurus are adults: named
         parts = []
         e = m.end()
         while len(parts) < LIST_AFTER_PARTS:
@@ -1759,7 +1783,7 @@ def inline_edits(
             for s2, e2 in items:
                 add(s2, e2, reason, guard=False)
 
-    for m in KIN_RE.finditer(text):
+    for m in (KIN_RE.finditer(text) if piece in PIECE_KINDS else ()):
         own = m.group("whose") in ("మా", "నా") or m.group(0).rstrip().endswith("(")
         name_items(m.end(), "kin_name", min_items=1 if own else KIN_LIST_MIN)
     for m in ROLE_PLAY_RE.finditer(text):
@@ -1771,9 +1795,101 @@ def inline_edits(
         if found and re.match(r"\s*\)", text[found[1]:]) and not common(found[2][0]):
             add(found[0], found[1], "child_bracket")
     for m in ILLUSTRATOR_RE.finditer(text):
-        found = name_after(text, m.end())
-        if found:
-            add(found[0], found[1], "illustrator")
+        # An illustration credit names children (and the children who wrote
+        # with them): every name on the credit line.
+        line_end = text.find("\n", m.end())
+        line_end = len(text) if line_end < 0 else line_end
+        e = m.end()
+        credit: list[tuple[int, int, bool, bool]] = []  # (start, end, after a role label, an adult)
+        while e < line_end:
+            label = _BYLINE_LABEL_RE.match(text[e:line_end])
+            e = e + label.end() if label else e
+            found = name_after(text, e)
+            if not found or found[0] >= line_end:
+                break
+            s2, e2, words = found
+            adult = bool(ADULT_BEFORE_RE.search(text[max(0, s2 - 12): s2]) or ADULT_HEAD_RE.match(text[s2:e2])
+                         or _is_adult(text, e2, words))
+            credit.append((s2, min(e2, line_end), bool(label), adult))
+            j = re.compile(r"[ \t]*(?:[,;]|మరియు|\.)?[ \t]*").match(text, e2)
+            if not j or j.end() == e2:
+                break
+            e = j.end()
+        if len(credit) == 2 and not credit[1][2]:
+            credit.pop()  # "బొమ్మలు : <name>, <town>"
+        for s2, e2, _, adult in credit:
+            if not adult:
+                add(s2, e2, "illustrator")
+    for m in PRIZE_QUOTED_RE.finditer(text):
+        # the winner after the entry's title, to the end of the line or a bracket
+        line_end = text.find("\n", m.end())
+        line_end = len(text) if line_end < 0 else line_end
+        stop = text.find("(", m.end(), line_end)
+        end = stop if stop >= 0 else line_end
+        if not ADULT_HEAD_RE.match(text[m.end(): end]) and WORD_RE.search(text[m.end(): end]):
+            add(m.end(), end, "winners", guard=False)
+    for m in CHILD_LIST_INLINE_RE.finditer(text):
+        # "<name>, <name>, <name> మొదలైన పిల్లలు": back to the sentence's start
+        lo = max(0, m.start() - CHILD_LIST_REACH)
+        before = text[lo: m.start()]
+        cut = max((c.end() for c in SENTENCE_CUT_RE.finditer(before)), default=0)
+        seg_start = lo + cut
+        items = list(re.finditer(r"[^,;]+", text[seg_start: m.start()]))
+        named = 0
+        for k, item in enumerate(reversed(items)):
+            words = [(w.start() + seg_start + item.start(), w.end() + seg_start + item.start(), w.group(0))
+                     for w in _NAME_WORD_RE.finditer(item.group(0))]
+            while words and (common(words[0][2]) or is_stop(words[0][2]) or words[0][2] in _NOT_NAMES
+                             or words[0][2] in KID_WORDS or _KID_PLURAL_WORD_RE.match(words[0][2])
+                             or words[0][2].endswith(_VERB_ENDINGS + KIN_NOT_NAME_END)):
+                words.pop(0)
+            whole = len(_NAME_WORD_RE.findall(item.group(0)))
+            if not words:
+                if whole and k:
+                    break  # prose: the list began after it
+                continue  # blanks or numbers left by an earlier pass
+            if whole > 3 and k:
+                # "ఆ ఊరి పిల్లలు <name>, ...": only the first item's last word
+                last = words[-1]
+                if not (last[2].endswith(_VERB_ENDINGS + KIN_NOT_NAME_END) or common(last[2])
+                        or is_stop(last[2]) or last[2] in _NOT_NAMES
+                        or ADULT_BEFORE_RE.search(text[max(0, last[0] - 12): last[0]])):
+                    add(last[0], last[1], "child_list", guard=False)
+                break
+            if any(w[2].endswith(_VERB_ENDINGS) for w in words):
+                break
+            if ADULT_BEFORE_RE.search(text[max(0, words[0][0] - 12): words[0][0]]):
+                continue
+            add(words[-min(2, len(words))][0], words[-1][1], "child_list", guard=False)
+            named += 1
+            if whole > 3:
+                break  # "ఆ ఊరి పిల్లలు <name>, ...": the list's first item ends the run
+    for m in GRADE_RE.finditer(text):
+        # "<name> 9వ తరగతి", "<name>, 7వ తరగతి", "<name> అనే 7వ తరగతి విద్యార్థి":
+        # the one or two rare words right before a class are a child's name.
+        before = re.search(r"((?:" + _INITIAL + r")*" + _TE_WORD + r"{2,}(?:[ \t]+(?:" + _INITIAL + r")*" + _TE_WORD
+                           + r"{2,})?)[ \t]*,?[ \t]*(?:(?:అనే|అన్న)[ \t]+)?$", text[max(0, m.start() - 60): m.start()])
+        if not before:
+            continue
+        base = max(0, m.start() - 60)
+        words = before.group(1).split()
+        start = base + before.start(1)
+        while words and (common(words[0]) or is_stop(words[0]) or words[0] in KID_WORDS or words[0] in _NOT_NAMES
+                         or words[0].endswith(_VERB_ENDINGS + KIN_NOT_NAME_END + _CASE_ENDINGS)):
+            start = text.index(words[0], start) + len(words[0])
+            start = _GAP_RE.match(text, start).end()
+            words.pop(0)
+        if not words or common(words[-1]) or words[-1].endswith(_VERB_ENDINGS + _CASE_ENDINGS) \
+                or ADULT_BEFORE_RE.search(text[max(0, start - 12): start]):
+            continue
+        end = start + len(" ".join(words)) if text[start:].startswith(" ".join(words)) else base + before.end(1)
+        add(start, end, "child_grade")
+    for m in _child_markers_iter(text):
+        # a dash-led signature right before a child's marker
+        sig = DASH_SIGNED_RE.search(text[max(0, m.start() - 60): m.start()])
+        if sig:
+            base = max(0, m.start() - 60)
+            add(base + sig.start(1), base + sig.end(1), "child_signed", guard=False)
     if adults == "blank":
         # Adults in running text (RUNNING_TEXT_ADULTS): a name after a title
         # of address, and the name before "గారు", unless its words are
@@ -1795,12 +1911,21 @@ def inline_edits(
     all_lines = text.split("\n")
     for k, line in enumerate(all_lines):
         # A line about a child, or next to one ("... ఎస్.<name>, ఎమ్.<name>,\n... మొదలైన పిల్లలు").
+        # (An age counts only in a byline, _child_marker; "రాముడు 14సం॥" is not one.)
         near = "\n".join(all_lines[max(0, k - 1): k + 2])
-        if CHILD_LINE_RE.search(near) or CHILD_NEAR_RE.search(near):
+        if CHILD_LINE_NAMED_RE.search(near) or CHILD_NEAR_RE.search(near) or _child_marker(line.strip()):
             for m in INITIALS_NAME_RE.finditer(line):
                 if line.startswith("సం", m.start()):
                     continue  # "సం॥" (year), not an initial
+                if common(re.split(r"\s*[.॥]", m.group(0), maxsplit=1)[0]):
+                    continue  # "... కథ. <name>": a sentence's last word, not an initial
                 end = m.end()
+                if line.startswith(("సర్", "సార్"), m.start()):
+                    continue  # "సర్. సి.వి. రామన్": "Sir", a title, not an initial
+                past = end + len(re.match(r"[\s.॥" + BLANK + r"]*", line[end:]).group(0))
+                if ADULT_BEFORE_RE.search(line[: m.start()]) or _is_adult(line, end, [m.group(0)]) \
+                        or _is_adult(line, past, [m.group(0)]):
+                    continue  # "శ్రీమతి <initials>. <name>", "<name> గారు" (also after a blank): an adult
                 # and a second word when the name ends there ("<initials>. <name> <surname>,")
                 two = re.match(r"\s+" + _TE_WORD + r"{2,}(?=\s*(?:[,;.)]|$))", line[end:])
                 add(pos + m.start(), pos + end + (two.end() if two else 0), "child_line")
@@ -1919,52 +2044,56 @@ def name_parts(line: str, reason: str) -> list[str]:
 
 def child_name_parts(
     text: str,
-    protected: bool,
+    kind: str | bool | None,
     protection: Protection,
     approved: Approved,
     word_articles: dict,
     title_keys: set = frozenset(),
 ) -> list[str]:
     """The children's names the rules find in one source text: the name
-    parts of the lines the line rules drop as a child's, a protected piece's
-    or a competition entrant's byline, of a child's byline in Latin letters
-    ("<name> (B.V student)") and of an e-mail sender ("From: <name>"), and
-    the names inline_edits blanks. A dropped line that is an article's title
-    (title_keys: section_key of the titles of pieces that are not protected)
-    is not a name, nor is a line after a child's marker line (the school or
-    the town), nor a question."""
-    dropped = byline_lines(text, set(), protected=protected, protection=protection)
+    parts of the lines child_drops drops (a child's byline, the name line
+    next to it, prize and winners lines, the bylines of a children's
+    piece), and the names inline_edits blanks. kind: piece_kind (True is
+    taken as "children"). A dropped line that is an article's title
+    (title_keys: section_key of the titles of pieces that are not
+    children's) is not a name, nor is a line after a child's marker line
+    (the school or the town), nor a question."""
+    kind = "children" if kind is True else (kind or None)
+    dropped = child_drops(text, kind, protection)
     found = []
     for k, (s, e, reason) in enumerate(dropped):
+        reason = {"child_piece": "protected"}.get(reason, reason)
         if reason not in CHILD_WORD_REASONS or section_key(text[s:e]) in title_keys:
             continue
         if text[s:e].rstrip().endswith("?"):
             continue  # a question ("నా పేరు చెప్పగలరా?"), not a byline
         if reason == "neighbour":
             nxt = dropped[k + 1] if k + 1 < len(dropped) else None
-            if not (nxt and nxt[2] in CHILD_ANCHORS and not text[e:nxt[0]].strip()):
+            if not (nxt and nxt[2] in CHILD_ANCHORS + ("student",) and not text[e:nxt[0]].strip()):
                 continue
         found += name_parts(text[s:e], reason)
-    for line in text.split("\n"):
-        t = line.strip()
-        if t and len(t) <= CHILD_PIECE_LINE_MAX and LATIN_CHILD_RE.search(t) and not SENTENCE_INSIDE_RE.search(t):
-            found += name_parts(t, "student")
-        mail = MAIL_FROM_RE.match(t)
-        if mail:
-            found += _short_part(re.split(r"[<\[(]", t[mail.end():])[0])
-    found += [text[s:e] for s, e, reason in inline_edits(text, approved, word_articles)
+    found += [text[s:e] for s, e, reason in inline_edits(text, approved, word_articles, piece=kind)
               if reason not in IN_PLACE_ONLY]
     return found
+
+
+# English words a child's byline in Latin letters carries that are not
+# names ("Child of the month", "B.V. Student, Class 5").
+LATIN_NOT_NAMES = frozenset(
+    "Child Children Student Students Class Group Std Standard Grade Balvikas Bal Vikas Sai Sri Sathya School "
+    "The Of And Month Page Year Years Old Age Boy Girl Kids Kid".split()
+)
 
 
 def child_name_words(parts: list[str], word_articles: dict, serial_words: set = frozenset()) -> set[str]:
     """The rare words of children's names (child_name_parts): in at most
     CHILD_WORD_MAX_ARTICLES articles, 3 or more code points, not a title,
-    holy name or byline word, nor part of a serial author's name."""
+    holy name or byline word, nor part of a named author's name."""
     return {
         w for part in parts for w in WORD_RE.findall(part)
         if word_articles.get(w, 0) <= CHILD_WORD_MAX_ARTICLES and code_points(w) >= 3
         and not is_stop(w) and w not in serial_words and not w[0].islower()
+        and w.capitalize() not in LATIN_NOT_NAMES
     }
 
 
@@ -2030,7 +2159,9 @@ LATIN_CHILD_RE = re.compile(
     + r"|స్టూడెంట్",
     re.IGNORECASE,
 )
-ALUMNI_RE = re.compile(r"పూర్వ\s*" + STUDENT_WORD)
+# A former student, or a college student: not clearly a child.
+ALUMNI_RE = re.compile(r"పూర్వ\s*" + STUDENT_WORD + r"|అల్యూమ|alumn|కళాశాల|కాలేజ|డిగ్రీ|ఇంజనీరింగ్|college|degree"
+                       r"|engineering", re.IGNORECASE)
 GROUP_BYLINE_RE = re.compile(
     r"(?:గ్రూప[్ు]|" + BEFORE + r"group)\s*[-–]?\s*\d\s*(?:[,)]|" + STUDENT_WORD + r")", re.IGNORECASE)
 CHILD_PIECE_HEAD = 4
@@ -2044,7 +2175,7 @@ CHILD_PIECE_MIDDLE_MAX = 60
 CHILD_PIECE_TITLE_MAX = 40
 # Labels shown for a withheld piece that has no section name of its own.
 WITHHELD_TITLES = {"protected": "పాఠకుల రచన", "child": "బాలల రచన", "competition": "పోటీ రచన",
-                   "parent": "పాఠకుల రచన"}
+                   "parent": "పాఠకుల రచన", "children": "బాలల రచన"}
 # A parent's piece about their own child ("<name>, పేరెంట్, <town>"), as the
 # catalogue reads it (build_catalogue.parent_byline): the role is a comma
 # part of a byline in the index, or of a short line among the first
@@ -2063,6 +2194,13 @@ SENTENCE_INSIDE_RE = re.compile(r"[" + TE + r"A-Za-z]{4,}[.!?]\s+[" + TE + r"A-Z
 SPEAKER_RE = re.compile(r"^[^,:ః]{1,25}[:ః]")
 
 
+def _child_markers_iter(text: str):
+    """Every child marker of the kinds a byline carries (LATIN_CHILD_RE,
+    CHILD_TITLE-free): "B.V. student", "8వ తరగతి", "బాలవికాస్ విద్యార్థి"."""
+    for rx in (LATIN_CHILD_RE, GRADE_RE, re.compile(r"బాలవికాస్?\s*" + STUDENT_WORD)):
+        yield from rx.finditer(text)
+
+
 def _child_marker(text: str) -> re.Match | None:
     return (
         GRADE_RE.search(text) or LATIN_CHILD_RE.search(text) or CHILD_TITLE_RE.search(text)
@@ -2078,8 +2216,8 @@ def child_byline_marker(line: str, before: str = "") -> bool:
     if not s or len(s) > CHILD_PIECE_LINE_MAX or ALUMNI_RE.search(s):
         return False
     marker = _child_marker(s)
-    if not marker:
-        return False
+    if not marker or _PLURAL_KIDS_RE.search(s):
+        return False  # no marker, or many children ("బాలవికాస్ విద్యార్థినీ, విద్యార్థులు")
     if s.startswith("నేను") and GRADE_RE.search(s):
         return True  # "నేను 9వ తరగతి ...": the child tells the story
     if re.search(r"నా\s*$", s[: marker.start()]):
@@ -2146,6 +2284,163 @@ def withheld_kind(title: str | None, series: str | None, lines: list[str], prote
     if parent_piece(lines, bylines):
         return "parent"
     return None
+
+
+# --- Names shown (20 Dec 2026; replaces decision D) -------------------------
+# Contributors declared that their names would be printed, so names and
+# bylines are shown and searchable, and no piece is withheld whole for
+# privacy (front matter included). Only a child's name is hidden:
+#   * a child's byline line (child_byline_line: a class, student, age or
+#     child's-title marker where a byline has it, not in running text), and
+#     the "<name>," line right next to one that holds its name;
+#   * names the inline rules tie to a child (inline_edits);
+#   * in a children's piece (piece_kind: a children's section, a story-
+#     competition entry, a piece with a child's byline), every byline-shaped
+#     line that no adult marker clears, and the piece's title gives way to
+#     its section's name; in a parent's piece, the writer's own child named
+#     after "మా అబ్బాయి" and the like (kin names).
+# Adult markers win over child markers (adult_byline): a title of address
+# before the name, "గారు" after it, or an adult role in the byline.
+CHILD_KINDS = ("children", "competition", "child")
+PIECE_KINDS = CHILD_KINDS + ("parent",)
+# The title of address that opens an adult's byline; not "శ్రీ సత్యసాయి ..."
+# (a school, a centre) and not a name that begins with "శ్రీ" ("శ్రీనివాస్").
+ADULT_HEAD_RE = re.compile(
+    r"^(?:శ్రీమతి|శ్రీ|డా\s*॥|డా\.|డాక్టర్|ప్రొ\s*॥|ప్రొఫెసర్|కీ\s*॥\s*శే\s*॥?|sri|shri|smt|dr|mrs|mr|prof)"
+    r"(?![" + TE + r"A-Za-z])\.?\s*(?!సత్య|సాయి|షిర్డీ|పుట్టపర్తి)",
+    re.IGNORECASE,
+)
+ADULT_ROLE_RE = re.compile(
+    r"^(?:బాలవికాస్\s*|బా\s*\.?\s*వి\s*\.?\s*)?(?:గురువు|గురువులు|గురుమాత|కన్వీనర్|కన్వీనరు|కో-?ఆర్డినేటర్|కోఆర్డినేటర్"
+    r"|సంపాదకులు|సంపాదకురాలు|ఉపాధ్యాయుడు|ఉపాధ్యాయిని|ఉపాధ్యాయులు|ప్రధానోపాధ్యాయ\S*|లెక్చరర్|రిటైర్డ్\S*"
+    r"|విశ్రాంత\S*|అధ్యక్ష\S*|కార్యదర్శి|పేరెంట్\S*|parents?|ఇన్\u200c?చార్జ్|ఇంచార్జ్|టీచర్|guru|convener|convenor"
+    r"|teacher|పూర్వ\s*" + STUDENT_WORD + r"\S*|ex-?student)(?![" + TE + r"A-Za-z])",
+    re.IGNORECASE,
+)
+# The role closing a byline part: "బాలవికాస్ గ్రూప్ 3 గురువు", "8వ తరగతి ఉపాధ్యాయిని".
+ADULT_ROLE_END_RE = re.compile(r"(?:^|\s)" + ADULT_ROLE_RE.pattern[1:] + r"\s*$", re.IGNORECASE)
+_GARU_RE = re.compile(r"గార(?:ు|ి|ికి|ూ)(?![" + TE + r"])")
+_BYLINE_LABEL_RE = re.compile(r"^\s*[-–—(\[]*\s*" + _ROLE)
+
+
+def adult_byline(line: str) -> bool:
+    """Does the first person of a byline line carry an adult marker: a
+    title of address before the name ("శ్రీమతి <name>, <town>"), "గారు"
+    after it, or an adult role next to it ("<name>, బాలవికాస్ గురువు")? An
+    adult marker wins over a child marker on the same line ("<name>, 8వ
+    తరగతి ఉపాధ్యాయిని")."""
+    s = line.strip().lstrip("-–—([ ").strip()
+    label = _BYLINE_LABEL_RE.match(s)
+    if label:
+        s = s[label.end():]
+    if ADULT_HEAD_RE.match(s):
+        return True
+    parts = [p.strip(" .-–—:;()[]") for p in re.split(r"[,;(]", s)]
+    if parts and _GARU_RE.search(parts[0]):
+        return True
+    return any(ADULT_ROLE_RE.match(p) or ADULT_ROLE_END_RE.search(p) for p in parts[1:4] if p) or bool(
+        parts and re.search(r"[-–]\s*" + ADULT_ROLE_RE.pattern[1:], parts[0], re.IGNORECASE))
+
+
+# Many children ("విద్యార్థినీ, విద్యార్థులు", "గ్రూప్ 2 పిల్లలకు"): not one child's byline.
+_PLURAL_KIDS_RE = re.compile(r"పిల్లల|విద్యార్[థధ]ు|విద్యార్[థధ]ినీ|గ్రూప్స్|గ్రూపులు|బాలబాలిక")
+_INITIAL_WORD_RE = re.compile(r"^(?:[" + TE + r"]{1,3}|[A-Za-z]{1,2})\.$")
+
+
+def _byline_shaped(line: str) -> bool:
+    """A line shaped like one person's byline: a role label, a dash, or two
+    or more comma parts, each part of at most four words (initials aside);
+    no quoted words (a heading such as "బాలవికాస్ విద్యార్థి - ‘నీట్’
+    విజయం"), no former students and no plural of children. Running text
+    that mentions a Balvikas group ("వీటిలో గ్రూప్ 1, 2, 3 విభాగాలలో ...")
+    is not one."""
+    s = line.strip()
+    if re.search(r"[“”‘’\"]", s) or ALUMNI_RE.search(s) or _PLURAL_KIDS_RE.search(s):
+        return False
+    s = re.sub(r"^\([^)]{0,80}\)\s*", "", s)  # "(స్వామి చెప్పిన కథ ఆధారంగా) సమర్పణః ..."
+    label = _BYLINE_LABEL_RE.match(s)
+    body = s[label.end():].lstrip(" :ః-–—") if label else s.lstrip("-–—( ")
+    parts = [p for p in re.split(r"[,;]", body) if p.strip()]
+    if not parts or any(len([w for w in p.split() if not _INITIAL_WORD_RE.match(w)]) > 4 for p in parts):
+        return False
+    if not (CHILD_TITLE_RE.match(s) or len(s) <= 30 or s.endswith((",", ".", ";", ")", ":"))):
+        return False  # running text goes on: "బాలవికాస్ గ్రూప్ -1 శ్లోకాలు, ... అంశాలను"
+    return bool(label) or s.startswith(("-", "–", "—", "(")) or len(parts) >= 2
+
+
+def child_byline_line(line: str, before: str = "") -> bool:
+    """A child's byline line under the names-shown policy: a child marker in
+    byline position (child_byline_marker) that no adult marker overrules."""
+    return child_byline_marker(line, before) and not adult_byline(line)
+
+
+def piece_kind(title: str | None, series: str | None, lines: list[str], protection: Protection,
+               ends: set[int] = frozenset(), bylines: set[str] = frozenset()) -> str | None:
+    """What kind of piece this is for the child rules (nothing is withheld):
+    "children" (a children's section or title, Protection), "competition"
+    (a story-competition label near its top), "child" (a child's byline,
+    child_piece), "parent" (signed by a parent, parent_piece), or None."""
+    kind = withheld_kind(title, series, lines, protection, ends, bylines)
+    return "children" if kind == "protected" else kind
+
+
+def child_drops(body: str, kind: str | None = None, protection: Protection | None = None
+                ) -> list[tuple[int, int, str]]:
+    """(start, end, reason) of the lines that hide a child's name, under the
+    names-shown policy: child byline lines (child_byline_line), prize and
+    winners lines (byline_lines' "competition"), the name line right next
+    to a child's byline, and in a children's piece (kind in CHILD_KINDS)
+    every byline-shaped line without an adult marker ("child_piece"). Adult
+    bylines and lines that only mention a class or an age in running text
+    stay."""
+    child = kind in CHILD_KINDS
+    lines = _lines(body)
+    texts = [t for _, _, t in lines]
+    nonempty = [i for i, t in enumerate(texts) if t.strip()]
+    prev = {i: (nonempty[k - 1] if k else None) for k, i in enumerate(nonempty)}
+    nxt = {i: (nonempty[k + 1] if k + 1 < len(nonempty) else None) for k, i in enumerate(nonempty)}
+    by_start = {s: i for i, (s, _, _) in enumerate(lines)}
+    found = {by_start[s]: reason for s, _, reason in byline_lines(body, set(), protected=child, protection=protection)
+             if s in by_start}
+    keep: dict[int, str] = {}
+    for i in nonempty:
+        t = texts[i]
+        before = texts[prev[i]] if prev[i] is not None else ""
+        reason = found.get(i)
+        if child_byline_line(t, before):
+            keep[i] = reason if reason in CHILD_ANCHORS else "student"
+        elif reason == "competition":
+            if not adult_byline(t):
+                keep[i] = reason
+        elif reason in ("student", "child") and not adult_byline(t) and _byline_shaped(t):
+            # "సమర్పణ : <name>, బాలవికాస్ గ్రూప్ ,", "చి॥ <name>": a short byline
+            # with a student or child title (byline_lines), no adult marker
+            keep[i] = reason
+        elif child and reason in ("byline", "dash", "name", "protected", "serial_elsewhere"):
+            if not adult_byline(t):
+                keep[i] = "child_piece"
+    for i, reason in list(keep.items()):
+        if reason not in CHILD_ANCHORS and reason != "student":
+            continue
+        t = texts[i]
+        marker = _child_marker(t.strip())
+        marker_only = bool(marker) and not _significant_words(
+            t.strip()[: marker.start()] + " " + t.strip()[marker.end():])
+        for side, j in (("before", prev[i]), ("after", nxt[i])):
+            if j is None or j in keep or adult_byline(texts[j]):
+                continue
+            if marker_only:
+                take = side == "before" or neighbour_is_byline(texts[j], t, side)
+            elif side == "before":
+                # the byline's start runs on into this line ("<name>,\n8వ తరగతి, <town>");
+                # a heading above a byline that names the child stays
+                n = texts[j].rstrip()
+                take = (n.endswith((",", "-", "–")) or _marker_first(t)) and neighbour_is_byline(texts[j], t, side)
+            else:
+                take = t.rstrip().endswith((",", "-", "–")) and neighbour_is_byline(texts[j], t, side)
+            if take:
+                keep[j] = "neighbour"
+    return [(lines[i][0], lines[i][1], reason) for i, reason in sorted(keep.items())]
 
 
 def paragraph_ends(text: str) -> tuple[list[str], set[int]]:
@@ -2633,7 +2928,7 @@ def default_byline_edits(
 DROP_REASONS = (
     "name", "dash", "grade", "student", "child", "age", "byline", "neighbour", "competition", "protected",
     "serial_elsewhere", "flagged", "mail_header", "signature", "winners_block", "byline_default", "credit_cut",
-    "name_line", "child_list", "tail_byline", "residue",
+    "name_line", "child_list", "tail_byline", "residue", "child_piece",
 )
 # A piece that keeps less than HEAVY_DROP_SHARE of its text (and had at least
 # HEAVY_DROP_MIN_CHARS) is listed for review: did anything of value go?
@@ -2745,7 +3040,9 @@ LOCAL_AUTHORS = Path("catalogue") / "authors.local.json"
 
 
 def load_local_entries(path: Path | None) -> list[tuple[list[str], str]]:
-    """(spellings, place) of each uncleared adult in authors.local.json."""
+    """(spellings, place) of each person authors.local.json hides
+    ("visibility": "hidden"; names are shown by default, and its "review"
+    entries only merge spellings)."""
     if not path or not path.is_file():
         return []
     try:
@@ -2755,7 +3052,7 @@ def load_local_entries(path: Path | None) -> list[tuple[list[str], str]]:
     authors = data.get("authors") if isinstance(data, dict) else data
     entries: list[tuple[list[str], str]] = []
     for author in authors if isinstance(authors, list) else []:
-        if isinstance(author, dict):
+        if isinstance(author, dict) and author.get("visibility") == "hidden":
             names = [clean_name(n) for n in [author.get("name"), *_alias_names(author.get("aliases") or [])]
                      if isinstance(n, str) and clean_name(n)]
             place = author.get("place") if isinstance(author.get("place"), str) else ""
@@ -3094,6 +3391,606 @@ def without_contacts(text: str | None) -> tuple[str | None, list[str]]:
 FRONT_MATTER_IDS = frozenset({"00_front_matter"})
 
 
+# ---------------------------------------------------------------- article view
+#
+# /api/article/:id shows a piece as text only when that text is reliably the
+# piece's own, whole and cleanly decoded; otherwise the site opens the PDF
+# (README, "Article view"). The index cuts articles by page: a body is every
+# block of the pages from the contents page's start page to the next entry's,
+# so pieces that share a page share a body, and a piece that runs on past its
+# last page leaves its tail at the top of the next piece's body. Every rule
+# below is a reason NOT to show the text; the thresholds come from the
+# distribution over the full archive (manifest article_view.distribution).
+
+# Front/back matter and the whole-edition fallback (article_builder.py).
+SPECIAL_ARTICLE_IDS = frozenset({"00_front_matter", "99_back_matter", "00_full_edition"})
+READ_REASONS = ("withheld", "low_quality", "no_text")
+QUALITY_REPORT = Path("archive") / "quality_report.json"
+# Shown text (after the scrub) shorter than this is a caption, a drawing's
+# label or a fragment: two or three sentences at most (archive, cut text: 75
+# pieces under 100 characters, 21 from 100 to 199, then 21 from 200 to 249,
+# 24 to 299 and 71 to 399).
+READ_MIN_CHARS = 200
+# The privacy scrub may drop lines; a piece that kept less than this share of
+# its characters reads as a cut-up text (archive: 131 pieces under 0.8, 14
+# of them under 0.5; 179 from 0.8 to 0.9, the rest above).
+READ_MIN_KEPT = 0.8
+# Names the scrub replaced with "…" in the piece, at most: a text with more
+# gaps reads badly (archive: 1,872 pieces with none, 392 one, 115 two, 54
+# three, 91 more).
+READ_MAX_BLANKS = 3
+# Decoding slips in the shown text: at most this many, and at most this many
+# per 1,000 Telugu letters (see garbles(); archive: 2,379 pieces with none,
+# 125 with one, 20 with more; a single slip in a short piece is rate > 0.5).
+READ_MAX_GARBLES = 1
+READ_MAX_GARBLE_RATE = 0.5
+# The title must start within this many letters (Telugu letters, Latin
+# letters and digits) of the body's start, or open a heading line further in.
+TITLE_HEAD_KEYS = 120
+# Text before a heading that is still a label (a section name over the title,
+# "మీ పేజి :"), not the previous piece's tail: at most this many letters, and
+# no line ending a sentence.
+LABEL_MAX_KEYS = 30
+_SENTENCE_END_RE = re.compile(r"[.?!।॥)\"”’]\s*$")
+_CLOSED_END_RE = re.compile(r"(?:[.?!।॥)\]\"”’»…:;]|సమాప్తం|సశేషం|శాంతిః)\s*$")
+_SIGN_OFF_END_RE = re.compile(r"^\s*[-–—]\s*\S.{0,30}$")
+_KEY_DROP_RE = re.compile(r"[^\u0c00-\u0c7fA-Za-z0-9]+")
+
+TE_LETTER = r"[\u0c00-\u0c7f]"
+# Leftover glyph bytes (qa_metrics.py in the search repo): Latin-1, Latin
+# extended, Greek, maths and symbol-font characters touching a Telugu letter.
+# Curly quotes are left out: "‘సాయి’కి" (quote, then a case ending) is how
+# the magazine prints a quoted word (334 of 400 such hits in the archive).
+_GLYPH_CLASS = r"[\u0080-\u00bf\u00c0-\u024f\u0370-\u03ff\u2200-\u22ff\uf000-\uf0ff]"
+_CONTROL_CLASS = r"[\x00-\x08\x0b-\x1f\x7f\ue000-\uefff\uf100-\uf8ff]"
+GARBLE_RE = re.compile(
+    rf"(?<={TE_LETTER}){_GLYPH_CLASS}|{_GLYPH_CLASS}(?={TE_LETTER})"
+    # one Latin letter inside a Telugu word (a loanword "EAMCETలో" is a run)
+    rf"|(?<={TE_LETTER})[A-Za-z](?={TE_LETTER})"
+    rf"|(?<={TE_LETTER}){_CONTROL_CLASS}|{_CONTROL_CLASS}(?={TE_LETTER})"
+    # ళ-vattu after another consonant (a misread Anu 6 glyph), X్X్X
+    r"|[\u0c15-\u0c32\u0c34-\u0c39][\u0c3e-\u0c4c\u0c55\u0c56]*\u0c4d\u0c33"
+    r"|([\u0c15-\u0c39])\u0c4d\1\u0c4d\1"
+    # a vowel sign or virama cut off from its consonant (at a word's start)
+    r"|(?:^|(?<=[\s\u200c\u200d.,;:!?\-—–\"'()]))[\u0c3e-\u0c4d\u0c55\u0c56\u0c01-\u0c03]",
+    re.MULTILINE,
+)
+
+
+# Titles are compared on their letters only, with vowel length, ఱ/ర and
+# థ/ధ folded (the contents page and the page heading often differ there).
+_HEAD_FOLD = {**_FOLD, ord("\u0c25"): "\u0c27"}
+
+
+def text_key(text: str | None) -> str:
+    """Letters and digits only (Telugu, Latin), Latin lower-cased: for comparing titles."""
+    return _KEY_DROP_RE.sub("", text or "").lower()
+
+
+def head_key(text: str | None) -> str:
+    """text_key, folded for comparing a title with a heading."""
+    return text_key(text).translate(_HEAD_FOLD)
+
+
+def _key_map(text: str) -> tuple[str, list[int]]:
+    """head_key(text) and, for each of its characters, the offset in text."""
+    chars, where = [], []
+    for i, ch in enumerate(text):
+        if not _KEY_DROP_RE.match(ch):
+            f = ch.lower().translate(_HEAD_FOLD)
+            if f:
+                chars.append(f)
+                where.append(i)
+    return "".join(chars), where
+
+
+def garbles(text: str) -> int:
+    """Decoding slips: leftover glyph bytes, control or private-use characters
+    and impossible sign sequences next to Telugu letters."""
+    return sum(1 for _ in GARBLE_RE.finditer(text or ""))
+
+
+def telugu_letters(text: str) -> int:
+    return sum(1 for ch in text or "" if "\u0c00" <= ch <= "\u0c7f")
+
+
+HEADING_SIMILARITY = 0.8
+
+
+def find_heading(title: str | None, body: str, lines_only: bool = False) -> tuple[int, int, bool] | None:
+    """Where the piece's own heading is in its body: (start of its line,
+    letters before it, at the top?). None: not found.
+
+    The title (its first 16 letters, compared on head_key) either starts
+    within TITLE_HEAD_KEYS letters of the body's start, or opens a heading
+    line: a line that is not much more than the title. Otherwise the first
+    heading-sized line that reads like the title (difflib ratio at least
+    HEADING_SIMILARITY: "సంక్రాంతి సంబరం" for "సంక్రాంతి సంభరం"). A title of
+    two or three letters must be a line of its own. lines_only: heading
+    lines only, also at the top."""
+    tk = head_key(title)
+    if len(tk) < 2:
+        return None
+    key, where = _key_map(body)
+    if len(tk) >= 4:
+        needle = tk[:16]
+        pos = key.find(needle)
+        while pos != -1:
+            at = where[pos]
+            line_start = body.rfind("\n", 0, at) + 1
+            line_end = body.find("\n", at)
+            line_key = head_key(body[line_start:line_end if line_end != -1 else len(body)])
+            heading_line = line_key.startswith(needle) and len(line_key) <= len(tk) + 12
+            if heading_line or (pos <= TITLE_HEAD_KEYS and not lines_only):
+                return line_start, pos, pos <= TITLE_HEAD_KEYS
+            pos = key.find(needle, pos + 1)
+    offset = 0
+    seen = 0
+    for line in body.split("\n"):
+        line_key = head_key(line)
+        if line_key and (line_key == tk or (
+                len(tk) >= 6 and len(tk) // 2 <= len(line_key) <= len(tk) + 12
+                and difflib.SequenceMatcher(None, line_key, tk, autojunk=False).ratio() >= HEADING_SIMILARITY)):
+            return offset, seen, seen <= TITLE_HEAD_KEYS
+        seen += len(line_key)
+        offset += len(line) + 1
+    return None
+
+
+def heading_of(titles, body: str, lines_only: bool = False) -> tuple[int, int, bool] | None:
+    """find_heading with the first of several spellings of a title that is found."""
+    for title in titles:
+        found = find_heading(title, body, lines_only)
+        if found:
+            return found
+    return None
+
+
+def label_only(prefix: str) -> bool:
+    """Text before a heading that is a label over it, not another piece's tail."""
+    if len(text_key(prefix)) > LABEL_MAX_KEYS:
+        return False
+    return not any(_SENTENCE_END_RE.search(line) for line in prefix.split("\n") if line.strip())
+
+
+@dataclass
+class Segment:
+    """How the index cut one article out of its edition's pages."""
+
+    group: tuple = ()  # pieces with the same body (their pages are the same), itself included
+    overlap: bool = False  # its pages overlap another piece's without the same body: no clean cut
+    spills: bool = False  # the next page does not open with the next piece's heading (or a label over it)
+    next_group: tuple = ()  # the pieces that start on the next page
+
+
+def segments(arts: list[tuple[str, str, int | None, int | None, str]]) -> dict[str, Segment]:
+    """Per article id of ONE edition: (id, title, start page, end page, source body)."""
+    normal = [a for a in arts if a[0] not in SPECIAL_ARTICLE_IDS]
+    out = {a[0]: Segment() for a in arts}
+    same: dict[str, list[str]] = {}
+    for a in normal:
+        if a[4].strip():
+            same.setdefault(a[4], []).append(a[0])
+    for a in normal:
+        seg = out[a[0]]
+        group = same.get(a[4], []) if a[4].strip() else []
+        if len(group) > 1:
+            seg.group = tuple(group)
+        if a[2] and a[3]:
+            for b in normal:
+                if b is not a and b[0] not in group and b[2] and b[3] and a[2] <= b[3] and b[2] <= a[3]:
+                    seg.overlap = True
+                    break
+    starts: dict[int, list] = {}
+    for a in arts:
+        if a[0] not in FRONT_MATTER_IDS and a[2]:
+            starts.setdefault(int(a[2]), []).append(a)
+
+    def opens_cleanly(group: list) -> bool:
+        if any(b[0] in SPECIAL_ARTICLE_IDS for b in group):
+            return False
+        found = [f for f in (find_heading(b[1], b[4]) for b in group) if f]
+        return bool(found) and label_only(group[0][4][:min(f[0] for f in found)])
+
+    for a in normal:
+        nxt = starts.get(int(a[3]) + 1) if a[3] else None
+        if nxt:
+            out[a[0]].next_group = tuple(b[0] for b in nxt)
+            out[a[0]].spills = not opens_cleanly(nxt)
+    return out
+
+
+ITEM_RE = re.compile(
+    r"^\s*(?:\(?\d{1,3}\s*[.)]|[\u0c05-\u0c14]\s*[.)]|[A-Za-z]\s*[.)]|[-–•●*]\s)"  # 1. 2) (3) అ) a. - •
+    r"|^\s*[^\s:ః.]{1,20}(?:\s[^\s:ః.]{1,20})?\s*[:ః]"  # a label or speaker: up to two words and a colon
+)
+VERSE_END_RE = re.compile(r"(?:॥|।|\|\|)\s*$")
+_INNER_SENTENCE_RE = re.compile(r"[.?!।]\s+\S")
+_FOLIO_RE = re.compile(r"^\s*\d{1,3}\s*$")
+_MONTHS = ("జనవరి|ఫిబ్రవరి|మార్చి|ఏప్రిల్|ఏప్రియల్|మే|జూన్|జూలై|జులై|ఆగస్టు|ఆగష్టు|ఆగస్ట్|సెప్టెంబర్|సెప్టెంబరు|"
+           "అక్టోబర్|అక్టోబరు|నవంబర్|నవంబరు|డిసెంబర్|డిసెంబరు")
+_FOOTER_RE = re.compile(r"^\s*(?:\d{1,3}\s+)?(?:" + _MONTHS + r")\s*[-,]?\s*\d{4}(?:\s+\d{1,3})?\s*$")
+_TE_COMBINING = re.compile(r"^[\u0c00-\u0c04\u0c3c\u0c3e-\u0c56\u0c62\u0c63]")
+_WORD_TAIL_RE = re.compile(r"([\u0c00-\u0c7f\u200c\u200d]+|[A-Za-z]+)(-?)$")
+_WORD_HEAD_RE = re.compile(r"^([\u0c00-\u0c7f\u200c\u200d]+|[A-Za-z]+)")
+
+
+_ORNAMENT_RE = re.compile(r"^[A-Za-z](?:\s+[A-Za-z])*$")
+
+
+def furniture(line: str) -> bool:
+    """Page furniture, not text: a page number, a month-and-year footer, a
+    line without a letter or digit, single Latin letters (an ornament font:
+    "V", "P P P P")."""
+    return bool(_FOLIO_RE.match(line) or _FOOTER_RE.match(line) or _ORNAMENT_RE.match(line)
+                or not re.search(r"[\u0c00-\u0c7fA-Za-z0-9]", line))
+
+
+# Running heads and feet ("సత్యసాయి బాలవికాస్", "ప్రత్యేక సంచిక 2025"): a
+# short line on at least this many of an edition's page ranges, and on at
+# least this share of them.
+RUNNING_LINE_MAX = 40
+RUNNING_MIN_PIECES = 3
+RUNNING_MIN_SHARE = 0.25
+
+
+def _line_norm(line: str) -> str:
+    return re.sub(r"\s+", " ", line).strip()
+
+
+def running_lines(bodies) -> set[str]:
+    """The running heads and feet of ONE edition, from its articles' bodies
+    (a body is the text of the article's pages; same bodies count once)."""
+    distinct = {b for b in bodies if b.strip()}
+    seen: dict[str, int] = {}
+    for body in distinct:
+        for line in {_line_norm(line) for line in body.split("\n")}:
+            if line and code_points(line) <= RUNNING_LINE_MAX:
+                seen[line] = seen.get(line, 0) + 1
+    need = max(RUNNING_MIN_PIECES, RUNNING_MIN_SHARE * len(distinct))
+    return {line for line, n in seen.items() if n >= need}
+
+
+def midline_words(texts) -> set[str]:
+    """Words seen inside a line (not first or last on it): whole words, never
+    the halves of a word that a line break cut."""
+    out: set[str] = set()
+    for text in texts:
+        for line in text.split("\n"):
+            words = WORD_RE.findall(line)
+            out.update(words[1:-1])
+    return out
+
+
+def _joint(left: str, right: str, words: set[str]) -> tuple[str, str]:
+    """How two lines of one paragraph meet: (left, separator). The separator
+    is a space, or nothing where the line break cut a word (a vowel sign
+    opens the next line, or the halves make a word seen whole elsewhere while
+    one of them is not a word); a hyphen at the break goes when the halves
+    make a known word."""
+    if _TE_COMBINING.match(right):
+        return left, ""
+    tail, head = _WORD_TAIL_RE.search(left), _WORD_HEAD_RE.match(right)
+    if tail and head:
+        a, hyphen, b = tail.group(1), tail.group(2), head.group(1)
+        if a + b in words and (hyphen or not (a in words and b in words)):
+            return (left[: tail.start(2)], "") if hyphen else (left, "")
+        if hyphen and a[-1:].isascii():
+            return left, ""  # "well-" + "known": the hyphen stays
+    return left, " "
+
+
+def keep_lines(lines: list[str]) -> bool:
+    """Verse or a list: lines are kept as printed."""
+    if len(lines) < 2:
+        return False
+    if sum(1 for line in lines if ITEM_RE.match(line)) * 5 >= len(lines) * 3:
+        return True
+    lengths = [code_points(line) for line in lines]
+    return (sum(lengths) / len(lengths) <= 40 and max(lengths) <= 60
+            and not any(_INNER_SENTENCE_RE.search(line) for line in lines))
+
+
+def same_heading(line: str, title: str | None) -> bool:
+    """A line that only repeats the title (the heading the site shows anyway)."""
+    lk, tk = head_key(line), head_key(title)
+    if not lk or not tk:
+        return False
+    if lk == tk or (lk.startswith(tk) and len(lk) <= len(tk) + 2):
+        return True
+    return len(tk) >= 6 and abs(len(lk) - len(tk)) <= 3 and \
+        difflib.SequenceMatcher(None, lk, tk, autojunk=False).ratio() >= HEADING_SIMILARITY
+
+
+def paragraphs(body: str, title: str | None, words: set[str],
+               running: set[str] = frozenset()) -> tuple[list[str], str]:
+    """Display paragraphs from a (scrubbed, cut) body, and the same text with
+    each joined line break put back, for the privacy checks.
+
+    Blank lines part paragraphs; the lines of one are joined (_joint), except
+    verse and lists, whose lines stay apart ("\n" inside the paragraph;
+    render with white-space: pre-line), and before a list item, a label or
+    after a verse end. Page furniture, the edition's running heads and feet
+    (running_lines) and a first line that only repeats the title are left
+    out."""
+    shown: list[str] = []
+    check: list[str] = []
+    for block in re.split(r"\n[ \t]*\n", body):
+        lines = [re.sub(r"[ \t]+", " ", line).strip() for line in block.split("\n")]
+        lines = [line for line in lines if line and not furniture(line) and line not in running]
+        if not shown and lines and same_heading(lines[0], title):
+            lines = lines[1:]
+        if not lines:
+            continue
+        if keep_lines(lines):
+            shown.append("\n".join(lines))
+            check.append("\n".join(lines))
+            continue
+        text = mark = lines[0]
+        for prev, line in zip(lines, lines[1:]):
+            if ITEM_RE.match(line) or VERSE_END_RE.search(prev):
+                text, mark = text + "\n" + line, mark + "\n" + line
+                continue
+            # The decision depends only on the end of the left text, the same in both.
+            text, sep = _joint(text, line, words)
+            mark, _ = _joint(mark, line, words)
+            text += sep + line
+            mark += ("\n" if sep else "") + line
+        shown.append(text)
+        check.append(mark)
+    return shown, "\n\n".join(check)
+
+
+def load_quality(path: Path | None) -> dict[str, str] | None:
+    """Edition id -> status from the search repo's archive/quality_report.json
+    ("indexed-good", "indexed-degraded", ...). None: no report."""
+    if not path or not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {str(e.get("edition_id")): str(e.get("status")) for e in data.get("editions") or [] if isinstance(e, dict)}
+
+
+def load_series_refs(path: Path | None) -> dict[str, tuple[str, str, str | None]]:
+    """Catalogue article ref -> (series id, name, gloss), from catalogue.json."""
+    if not path or not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for ser in data.get("series") or [] if isinstance(data, dict) else []:
+        if not isinstance(ser, dict) or not isinstance(ser.get("id"), str) or not isinstance(ser.get("name"), str):
+            continue
+        gloss = ser.get("gloss") if isinstance(ser.get("gloss"), str) else None
+        for entry in ser.get("entries") or []:
+            if isinstance(entry, dict) and isinstance(entry.get("ref"), str):
+                out.setdefault(entry["ref"], (ser["id"], ser["name"], gloss))
+    return out
+
+
+# Checks that keep a piece's text off the article view, by the reason shown.
+# The first reason that has a check holding wins (withheld, then no_text,
+# then low_quality).
+VIEW_CHECKS = {
+    "withheld": ("front_matter", "withheld_piece", "scrub_dropped", "scrub_blanked", "privacy_recheck"),
+    "no_text": ("short",),
+    "low_quality": ("not_a_piece", "no_quality_report", "edition_not_in_report", "edition_degraded",
+                    "needs_review", "shared_pages", "runs_on", "no_heading", "ends_open", "continued_inside",
+                    "other_answers", "magazine_notice", "garbled"),
+}
+# The indexer's review flags (qa_metrics.article_review_flags) that mean the
+# text itself is doubtful; empty_body is "short" anyway, author_uncertain is
+# not about the text.
+DOUBT_FLAGS = frozenset({"unmapped_glyph", "glyph_split_matra", "layout_gap", "toc_mismatch", "unreadable_flags"})
+_BUCKETS = {
+    "garbles": (0, 1, 2, 3, 4, 5),
+    "garbles_per_1000_letters": (0, 0.25, 0.5, 1, 2),
+    "kept_share": (0.5, 0.6, 0.7, 0.8, 0.9, 0.95),
+    "blanks_added": (0, 1, 2, 3, 5, 10),
+    "chars_shown": (50, 100, 200, 300, 500, 1000),
+}
+
+
+def new_view_stats() -> dict:
+    return {"reasons": {"readable": 0, **{r: 0 for r in READ_REASONS}},
+            "checks": {c: 0 for cs in VIEW_CHECKS.values() for c in cs},
+            "only_check": {c: 0 for cs in VIEW_CHECKS.values() for c in cs},
+            "distribution": {name: {} for name in _BUCKETS}}
+
+
+def _bucket(name: str, value: float) -> str:
+    edges = _BUCKETS[name]
+    if name in ("kept_share", "chars_shown"):  # [lo, hi)
+        lo = None
+        for edge in edges:
+            if value < edge:
+                return f"<{edge}" if lo is None else f"{lo}-{edge}"
+            lo = edge
+        return f">={edges[-1]}"
+    for edge in edges:  # counts and rates: exact for the first edge, then (lo, hi]
+        if value <= edge:
+            return str(edge) if edge == edges[0] or name == "garbles" else f"<={edge}"
+    return f">{edges[-1]}"
+
+
+def sorted_buckets(name: str, dist: dict) -> dict:
+    """A distribution's buckets in the order of their edges."""
+    order = {}
+    for i, edge in enumerate(_BUCKETS[name]):
+        for label in (str(edge), f"<{edge}", f"<={edge}"):
+            order.setdefault(label, 2 * i)
+        for label in (f">={edge}", f">{edge}"):
+            order.setdefault(label, 2 * i + 1)
+    for label in dist:
+        if "-" in label:  # "lo-hi": just under hi
+            order[label] = order.get(f"<{label.split('-')[1]}", 0)
+    return {k: dist[k] for k in sorted(dist, key=lambda k: (order.get(k, 99), k))}
+
+
+def view_reason(checks: list[str]) -> str | None:
+    for reason, names in VIEW_CHECKS.items():
+        if any(c in checks for c in names):
+            return reason
+    return None
+
+
+def count_view(stats: dict, reason: str | None, checks: list[str], measures: dict | None) -> None:
+    stats["reasons"][reason or "readable"] += 1
+    for c in checks:
+        stats["checks"][c] += 1
+    if len(checks) == 1:
+        stats["only_check"][checks[0]] += 1
+    if measures:
+        for name, value in measures.items():
+            dist = stats["distribution"][name]
+            key = _bucket(name, value)
+            dist[key] = dist.get(key, 0) + 1
+
+
+def piece_text(article_id: str, seg: Segment, items: dict) -> tuple[str | None, str | None]:
+    """The piece's own text, cut from its scrubbed body: (text, None), or
+    (None, the check that fails). items: article id -> (spellings of its
+    title, scrubbed body, withheld?) for the pieces of one edition.
+
+    The text starts at the piece's heading (what comes before it is the
+    previous piece's tail or a label). Pieces that share their pages are
+    cut at each other's heading lines, which must all be found. A piece
+    whose tail runs on to the next page (the next page does not open with
+    the next piece's heading) is not cut at all: what is at the top of that
+    page may as well be a "continued from" part of any other piece."""
+    titles, body, _ = items[article_id]
+    if seg.overlap:
+        return None, "shared_pages"
+    if seg.group:
+        heads = {}
+        for mid in seg.group:
+            found = heading_of(items[mid][0], body, lines_only=True) if mid in items else None
+            if not found:
+                return None, "shared_pages"
+            heads[mid] = found[0]
+        if len(set(heads.values())) != len(heads):
+            return None, "shared_pages"
+        later = [h for h in heads.values() if h > heads[article_id]]
+        if later:
+            return body[heads[article_id]:min(later)], None  # the next piece on the page follows
+        text = body[heads[article_id]:]
+    else:
+        found = heading_of(titles, body)
+        if not found:
+            return None, "no_heading"
+        text = body[found[0]:]
+    if seg.spills:
+        return None, "runs_on"
+    return text, None
+
+
+def ends_closed(paras: list[str]) -> bool:
+    """The shown text ends the way a piece ends: a sentence end, a closing
+    bracket or quote, a closing word, a short sign-off ("- సంపాదకులు"), or
+    verse or a list (lines kept as printed). Otherwise it stops
+    mid-sentence: the rest is elsewhere."""
+    if not paras:
+        return False
+    last = paras[-1].split("\n")
+    return bool(_CLOSED_END_RE.search(last[-1]) or _SIGN_OFF_END_RE.match(last[-1])) or keep_lines(last)
+
+
+# A line that heads or closes a puzzle's answers ("జవాబులు 13 పేజిలో",
+# "17వ పేజీ లోని ... జవాబులు"): answers are printed on another piece's page.
+ANSWERS_LINE_MAX = 80
+ANSWERS_LINE_RE = re.compile(
+    r"^\W{0,3}జవాబు|జవాబు(?:లు)?\W{0,3}$"  # a line that opens or closes with "answers"
+    r"|(?:పేజ|పుట)\S*.{0,30}జవాబు|జవాబు\S*\s*:?\s*\d{1,3}\s*(?:వ\s*)?(?:పేజ|పుట)"  # "answers on page 13"
+)
+ANSWERS_TITLE_RE = re.compile(r"క్విజ్|quiz|జవాబు|ప్రశ్న|పజిల్|puzzle|నుడికట్టు|పదబంధ|చెప్పుకోండి|పోటీ|ఆట", re.IGNORECASE)
+
+
+# The magazine's own notices (subscriptions, how to pay), printed in a gap
+# of whatever page has room ("చందాదారులకు సూచన", "Annual subscription").
+NOTICE_RE = re.compile(r"subscription|చందా|మనీ\s*ఆర్డర్|money\s*order|\bD\.\s*D\.", re.IGNORECASE)
+
+
+def continued_into(arts: list, segs: dict[str, Segment], words: set[str], running: set[str]) -> set[str]:
+    """Pieces of ONE edition (arts as for segments()) that may hold the rest
+    of the piece before them: that piece's source text stops mid-sentence
+    (ends_closed), so its tail is printed further on, most likely on the
+    next page, under or beside the next piece."""
+    out: set[str] = set()
+    for a in arts:
+        if a[0] in SPECIAL_ARTICLE_IDS or not a[4].strip():
+            continue
+        paras, _ = paragraphs(a[4], a[1], words, running)
+        if paras and not ends_closed(paras):
+            out.update(segs[a[0]].next_group)
+    return out
+
+
+def article_view(article_id: str, kind: str | None, status: str | None, flags: set[str], body: str,
+                 text: str | None, cut_check: str | None, title: str | None, source_text: str, words: set[str],
+                 stats: dict, running: set[str] = frozenset(),
+                 continued: bool = False) -> tuple[str | None, list[str], list[str], str]:
+    """(reason or None when the text is shown, the checks that hold,
+    paragraphs, the text the privacy checks read).
+
+    body and title are the scrubbed ones, text the piece's own text cut from
+    the body (piece_text; None with cut_check, the check that failed),
+    source_text the source body, for how much the scrub took out.
+    Paragraphs are returned only when the text is shown."""
+    checks: list[str] = []
+    if article_id in FRONT_MATTER_IDS:
+        checks.append("front_matter")
+    elif article_id in SPECIAL_ARTICLE_IDS:
+        checks.append("not_a_piece")
+    if kind:
+        checks.append("withheld_piece")
+    has_source = bool(source_text.strip())
+    kept = len(body.strip()) / max(1, len(source_text.strip()))
+    blanks = max(0, body.count(BLANK) - source_text.count(BLANK))
+    if has_source and kept < READ_MIN_KEPT and not checks:
+        checks.append("scrub_dropped")
+    if blanks > READ_MAX_BLANKS:
+        checks.append("scrub_blanked")
+    if article_id in FRONT_MATTER_IDS or kind:
+        count_view(stats, view_reason(checks), checks, None)
+        return view_reason(checks), checks, [], ""
+    if status is None:
+        checks.append("no_quality_report")
+    elif status == "missing":
+        checks.append("edition_not_in_report")
+    elif status != "indexed-good":
+        checks.append("edition_degraded")
+    if flags & DOUBT_FLAGS:
+        checks.append("needs_review")
+    if cut_check:
+        checks.append(cut_check)
+    if continued:
+        checks.append("continued_inside")
+    paras, check_text = paragraphs(body if text is None else text, title, words, running)
+    shown = "\n".join(paras)
+    n_garbles = garbles(shown)
+    letters = telugu_letters(shown)
+    rate = n_garbles * 1000 / letters if letters else 0.0
+    if n_garbles > READ_MAX_GARBLES or rate > READ_MAX_GARBLE_RATE:
+        checks.append("garbled")
+    if len(shown) < READ_MIN_CHARS:
+        checks.append("short")
+    elif not cut_check and not ends_closed(paras):
+        checks.append("ends_open")
+    if not ANSWERS_TITLE_RE.search(title or "") and any(
+            len(line) <= ANSWERS_LINE_MAX and ANSWERS_LINE_RE.search(line) for p in paras for line in p.split("\n")):
+        checks.append("other_answers")
+    if any(NOTICE_RE.search(p) for p in paras):
+        checks.append("magazine_notice")
+    reason = view_reason(checks)
+    measures = None
+    if has_source and article_id not in SPECIAL_ARTICLE_IDS:
+        measures = {"garbles": n_garbles, "garbles_per_1000_letters": rate, "kept_share": kept,
+                    "blanks_added": blanks, "chars_shown": len(shown)}
+    count_view(stats, reason, checks, measures)
+    return reason, checks, ([] if reason else paras), ("" if reason else check_text)
+
+
 # ---------------------------------------------------------------- writer
 
 
@@ -3162,6 +4059,31 @@ def fts_rowids(conn: sqlite3.Connection, table: str, cols: str) -> dict:
         return {tuple(r[1:]): r[0] for r in conn.execute(f"SELECT rowid, {cols} FROM {table}")}
     except sqlite3.OperationalError:
         return {}
+
+
+def public_article_ids(conn: sqlite3.Connection) -> dict[tuple[str, str], str]:
+    """(edition id, source article id) -> the public article id of the export
+    and of /api/article/:id: "<edition id>-aNN", NN counting the edition's
+    articles from 01 (two digits at least: "a07", "a100") in the order of the
+    source's articles_body_fts rowid (the indexer's insert order; an article
+    missing there comes last), then articles.rowid.
+
+    The ONE rule for these ids. The search repo's catalogue copies it
+    (catalogue/build_catalogue.py, export_article_ids, the "aid" of each
+    entry) and its tests check the two agree on the real index;
+    privacy_sweep.py keeps its own copy on purpose (it shares no code with
+    the exporter). The ids are positional: re-indexing an edition (the
+    indexer deletes and re-inserts its articles) can renumber it, so links
+    to /article/<id> hold for one data_version."""
+    order = fts_rowids(conn, "articles_body_fts", "edition_id, article_id")
+    rows = sorted(conn.execute("SELECT rowid, edition_id, id FROM articles"),
+                  key=lambda r: (r[1], order.get((r[1], r[2]), 10**12), r[0]))
+    out: dict[tuple[str, str], str] = {}
+    count: dict[str, int] = {}
+    for _, edition_id, article_id in rows:
+        count[edition_id] = count.get(edition_id, 0) + 1
+        out[(edition_id, article_id)] = f"{edition_id}-a{count[edition_id]:02d}"
+    return out
 
 
 def load_issues(path: Path | None) -> dict[str, dict]:
@@ -3374,7 +4296,13 @@ def export(args) -> dict:
     conn = sqlite3.connect(f"file:{src}?mode=ro", uri=True)
     normalize = load_normalizer(Path(args.search_repo)) if args.search_repo else None
     issues = load_issues(None if args.no_issues_json else Path(args.issues_json))
-    allowlist = load_allowlist(Path(args.authors_allowlist) if args.authors_allowlist else None)
+    # Named authors and series: the catalogue's catalogue.json (names shown:
+    # every adult it names; credits follow its article refs).
+    if args.catalogue_json:
+        series_path = Path(args.catalogue_json)
+    else:
+        series_path = Path(args.search_repo) / "catalogue" / "out" / "catalogue.json" if args.search_repo else None
+    allowlist = load_allowlist(series_path if series_path and series_path.is_file() else None)
     approved = Approved(allowlist.names, allowlist.display)
     config = (Path(args.catalogue_config) if args.catalogue_config
               else Path(args.search_repo) / "catalogue" / "series.json" if args.search_repo else None)
@@ -3404,7 +4332,7 @@ def export(args) -> dict:
     local_entries = load_local_entries(local_path) if scrub and local_loaded else []
     local_names = [name for names, _ in local_entries for name in names]
     if scrub and not local_loaded:
-        warn(f"no {LOCAL_AUTHORS}: uncleared adults are not blanked; load-d1.mjs refuses a remote load")
+        warn(f"no {LOCAL_AUTHORS}: the people it hides are not blanked; load-d1.mjs refuses a remote load")
     # The catalogue's review list (git-ignored): names that mark a byline.
     if args.review_csv:
         review_path = Path(args.review_csv)
@@ -3496,11 +4424,43 @@ def export(args) -> dict:
     ]
     rows.sort(key=lambda r: (editions[r[1]][1], order.get((r[1], r[2]), 10**12), r[0]))
 
-    # Withheld pieces (see withheld_kind), how many articles each word is
-    # in, and children's names to blank wherever they occur, from the source
-    # text before any scrubbing; front matter included, as its contents list
-    # names children.
-    withheld: dict[tuple[str, str], str] = {}
+    # Article view (README, "Article view"): the indexer's review flags, the
+    # quality report's edition status, how cleanly each piece was cut out of
+    # its pages, and the catalogue's series.
+    columns = {r[1] for r in conn.execute("PRAGMA table_info(articles)")}
+    review_flags: dict[tuple[str, str], set[str]] = {}
+    if "review_flags_json" in columns:
+        for edition_id, article_id, flags_json in conn.execute(
+            "SELECT edition_id, id, review_flags_json FROM articles"
+        ):
+            try:
+                flags = json.loads(flags_json or "[]")
+            except json.JSONDecodeError:
+                flags = ["unreadable_flags"]
+            review_flags[(edition_id, article_id)] = {f for f in flags if isinstance(f, str)}
+    if args.quality_report:
+        quality_path = Path(args.quality_report)
+        if not quality_path.is_file():
+            raise SystemExit(f"--quality-report {quality_path}: no such file")
+    else:
+        quality_path = Path(args.search_repo) / QUALITY_REPORT if args.search_repo else None
+    quality = load_quality(quality_path)
+    if quality is None:
+        warn(f"no {QUALITY_REPORT}: no article is shown as text (article view)")
+    series_refs = load_series_refs(series_path)
+    by_edition: dict[str, list] = {}
+    for _, edition_id, article_id, title, _, start, end, body in rows:
+        by_edition.setdefault(edition_id, []).append(
+            (article_id, clean_text(title), start, end, clean_text(body)))
+    segs = {edition_id: segments(arts) for edition_id, arts in by_edition.items()}
+    running = {edition_id: running_lines(a[4] for a in arts) for edition_id, arts in by_edition.items()}
+    continued: set[tuple[str, str]] = set()  # filled once the words are known (continued_into)
+
+    # Children's pieces (piece_kind; nothing is withheld whole), how many
+    # articles each word is in, and children's names to blank wherever they
+    # occur, from the source text before any scrubbing; front matter
+    # included, as its contents list names children.
+    withheld: dict[tuple[str, str], str] = {}  # (edition, article) -> piece_kind
     word_articles: dict[str, int] = {}
     texts = []
     for _, edition_id, article_id, title, series, _, _, body in rows:
@@ -3508,21 +4468,23 @@ def export(args) -> dict:
         kind = None
         if scrub and article_id not in FRONT_MATTER_IDS:
             lines, ends = paragraph_ends(text)
-            kind = withheld_kind(clean_text(title), clean_text(series) or None, lines, protection, ends,
-                                 names_by_article.get((edition_id, article_id), set()))
+            kind = piece_kind(clean_text(title), clean_text(series) or None, lines, protection, ends,
+                              names_by_article.get((edition_id, article_id), set()))
             if kind:
                 withheld[(edition_id, article_id)] = kind
         for word in set(WORD_RE.findall(text)):
             word_articles[word] = word_articles.get(word, 0) + 1
         texts.append((text, kind))
 
+    words_whole = midline_words(text for text, _ in texts)
+    for edition_id, arts in by_edition.items():
+        continued.update((edition_id, article_id) for article_id in continued_into(
+            arts, segs[edition_id], words_whole, running[edition_id]))
     word_editions: dict[str, set] = {}
-    open_titles = {
-        tuple(WORD_RE.findall(clean_text(r[3]))) for r in rows if (r[1], r[2]) not in withheld
-    } - {()}
-    patterns = prepare_names(conn, rows, all_names, approved, word_editions, open_titles) if scrub else []
+    # Names shown: no detected author name is blanked as such (the blanker
+    # stays for the checks, empty).
+    patterns: list[NamePattern] = []
     blanker = NameBlanker(patterns)
-    name_forms = {p.words for p in patterns if p.blank}
 
     child_parts: list[str] = []
     child_words: set[str] = set()
@@ -3534,41 +4496,37 @@ def export(args) -> dict:
         serial_words = {w for name in approved.names for w in WORD_RE.findall(name)}
         review_names = load_review_names(review_path, serial_words) if review_loaded else set()
         title_keys = {section_key(r[3]) for r in rows
-                      if withheld.get((r[1], r[2])) not in ("protected", "competition")} - {""}
+                      if withheld.get((r[1], r[2])) not in ("children", "competition")} - {""}
         for (_, edition_id, article_id, *_rest), (text, kind) in zip(rows, texts):
-            parts = child_name_parts(text, kind in ("protected", "competition"), protection, approved,
-                                     word_articles, title_keys)
+            parts = child_name_parts(text, kind, protection, approved, word_articles, title_keys)
             child_parts += parts
             # In the piece itself a child's name goes even when it is a commoner word.
             own = {w for part in parts for w in WORD_RE.findall(part)
                    if code_points(w) >= 3 and not is_stop(w) and w not in serial_words
-                   and word_articles.get(w, 0) <= ARTICLE_CHILD_WORD_ARTICLES and not w[0].islower()}
+                   and word_articles.get(w, 0) <= ARTICLE_CHILD_WORD_ARTICLES and not w[0].islower()
+                   and w.capitalize() not in LATIN_NOT_NAMES}
             if own:
                 article_child_words[(edition_id, article_id)] = own
         child_words = child_name_words(child_parts, word_articles, serial_words)
         places = collect_places(
             [(text, names_by_article.get((r[1], r[2]), set())) for r, (text, _) in zip(rows, texts)], word_articles)
-        # Words that make "<name>, <word>" a byline wherever it stands: rare
-        # words of detected (non-serial) authors' and children's names, and
-        # every word of an uncleared adult's name.
-        byline_words = {
-            w for name in all_names if name not in approved for w in _significant_words(name)
-            if word_articles.get(w, 0) <= COMMON_WORD_DF
-        } | child_words | {
+        # Words of children's names and of the people authors.local.json hides.
+        byline_words = child_words | {
             w for part in child_parts for w in _significant_words(part) if word_articles.get(w, 0) <= COMMON_WORD_DF
         } | {w for name in local_names for w in _significant_words(name)}
     child_blanker = WordBlanker(child_words)
     sequence_blanker = SequenceBlanker(sequence_patterns(set(child_parts), approved, word_articles), approved.spans_in)
     local_blanker = LocalBlanker(local_entries, word_articles, approved.spans_in)
 
-    def scrub_inline(text: str):
-        """Inline names, rare child-context words, children's name sequences
-        and uncleared adults' names; (text, count, offset map)."""
+    def scrub_inline(text: str, piece: str | None = None):
+        """Inline children's names, rare child-context words, children's name
+        sequences and the names authors.local.json hides; piece: piece_kind.
+        (text, count, offset map)."""
         maps = []
         count = 0
         own_blanks = [m.start() for m in re.finditer(BLANK, text)]
         for _ in range(6):
-            edits = inline_edits(text, approved, word_articles, adults=args.running_text_adults)
+            edits = inline_edits(text, approved, word_articles, adults=args.running_text_adults, piece=piece)
             if not edits:
                 break
             text, n, remap = inline_blank(text, edits)
@@ -3615,22 +4573,23 @@ def export(args) -> dict:
         return len(found or ())
 
     ids = YearIds()
-    per_edition: dict[str, int] = {}
+    public_ids = public_article_ids(conn)
     row_ids: dict[tuple[str, str], int] = {}
     article_rows = []
+    views: dict[str, list] = {}  # public id -> article_view row (paragraphs as a list until written)
+    view_inputs: list[tuple] = []
+    view_check_text: dict[str, str] = {}  # public id -> the shown text with its line breaks, for the checks
+    view_stats = new_view_stats()
     review: list[dict] = []
     review_pages: list[dict] = []  # for review.html (local only)
     privacy = {
         "lines_dropped": {reason: 0 for reason in DROP_REASONS},
-        "withheld_pieces": {kind: 0 for kind in WITHHELD_TITLES},
-        "withheld_lines": 0,
-        "byline_names": {"rare": 0, "recurring": 0},
+        "child_rule_pieces": {kind: 0 for kind in PIECE_KINDS},
         "articles_changed": 0,
         "names_blanked": 0,
         "titles_changed": 0,
         "catalog_entries_dropped": 0,
         "catalog_entries_changed": 0,
-        "front_matter_lines_dropped": 0,
         "contact_details": {**{kind: 0 for kind in CONTACT_KINDS}, "lines": 0},
         "names_blanked_inline": 0,
         "titles_withheld": 0,
@@ -3653,6 +4612,7 @@ def export(args) -> dict:
     for (_, edition_id, article_id, title, series, start, end, body), (_, kind) in zip(rows, texts):
         year = editions[edition_id][1]
         body = clean_text(body)
+        source_text = body
         page_blocks = []
         if start and end and end >= start:
             for page in range(int(start), int(end) + 1):
@@ -3666,14 +4626,10 @@ def export(args) -> dict:
                 starts[0][1] = 0
             else:
                 starts.insert(0, [int(start), 0])
-        if scrub and article_id in FRONT_MATTER_IDS:
-            privacy["front_matter_lines_dropped"] += sum(1 for line in body.split("\n") if line.strip())
-            body, starts = "", starts[:1]
         if kind:
-            # Withheld: no body text (the edition and page still lead to the PDF).
-            privacy["withheld_pieces"][kind] += 1
-            privacy["withheld_lines"] += sum(1 for line in body.split("\n") if line.strip())
-            body, starts = "", starts[:1]
+            # A children's, competition, child's or parent's piece: searchable,
+            # with the child rules for its kind (nothing is withheld whole).
+            privacy["child_rule_pieces"][kind] += 1
         contact, found = contact_edits(body)
         if contact:
             body, remap = apply_edits(body, contact)
@@ -3686,37 +4642,22 @@ def export(args) -> dict:
         for k in cut_title + cut_series:
             privacy["contact_details"][k] += 1
         ref = ids.take(year)
-        per_edition[edition_id] = per_edition.get(edition_id, 0) + 1
-        public_id = article_id if args.keep_source_ids else f"{edition_id}-a{per_edition[edition_id]:02d}"
+        public_id = article_id if args.keep_source_ids else public_ids[(edition_id, article_id)]
         detected = names_by_article.get((edition_id, article_id), set())
-        # Decision D: a serial author (allowlist) is named; any other byline
-        # is only marked as an individual contribution, never named.
+        # Names shown: the authors the catalogue names (every adult it can
+        # tell apart, catalogue.json) are credited by name; a byline the
+        # catalogue does not name (a child, someone hidden) is only marked as
+        # an individual contribution.
         cref = article_ref(edition_id, article_id)
         refs_seen.add(cref)
-        if kind:
-            serial = []
-        elif allowlist.refs:
+        if allowlist.refs:
             serial = sorted(allowlist.refs.get(cref, ()))
         else:
             serial = sorted({approved.display_for(n) for n in detected if n in approved})
         drops = []
         if scrub:
             changed = False
-            if not kind:
-                credited = set(serial)
-                drops = byline_lines(body, {n for n in detected if n not in approved}, name_forms, approved,
-                                     credited=credited, protection=protection)
-                for s, e, reason in drops:
-                    if reason == "byline":
-                        rare = name_editions(byline_shape(body[s:e]) or "") <= RARE_NAME_EDITIONS
-                        privacy["byline_names"]["rare" if rare else "recurring"] += 1
-
-                def keep_line(line: str) -> bool:
-                    return bool(approved) and approved.byline_display(line) in credited
-
-                drops = drops + flagged_lines(body) \
-                    + default_byline_edits(body, places, byline_words, keep_line, word_articles, review_names) \
-                    + name_line_drops(body, blanker)
+            drops = child_drops(body, kind, protection)
             if drops:
                 edits, counts = combine_drops(drops)
                 for reason, n in counts.items():
@@ -3733,7 +4674,7 @@ def export(args) -> dict:
                                    "kept_percent": int(kept_share * 100)})
                     review_pages.append({"article": public_id, "edition": edition_id, "title": None,
                                          "page": int(start) if start else None, "lines": marked_lines(before, edits)})
-            body, inline_n, remap = scrub_inline(body)
+            body, inline_n, remap = scrub_inline(body, kind)
             if inline_n:
                 privacy["names_blanked_inline"] += inline_n
                 starts = [[p, remap(o)] for p, o in starts]
@@ -3745,36 +4686,37 @@ def export(args) -> dict:
                 starts = [[p, remap(o)] for p, o in starts]
                 changed = True
             own_residual[public_id] = (own_blanker, body)
-            body, blanked, remap = blanker.blank_with_map(body)
-            if blanked:
-                privacy["names_blanked"] += blanked
-                starts = [[p, remap(o)] for p, o in starts]
-                changed = True
             for _ in range(3):
-                # Lines left with only blanks and initials go; that can bring
-                # other lines together, so the inline rules look again.
-                residue = residue_edits(body)
+                # Lines left with only blanks and initials go, and a line the
+                # blanks made into a child's byline; that can bring other
+                # lines together, so the inline rules look again.
+                residue = residue_edits(body) + [
+                    (s, e, "") for s, e, reason in child_drops(body, None, protection)
+                    if reason in CHILD_ANCHORS + ("student",)]
                 if not residue:
                     break
-                body, remap = apply_edits(body, residue)
+                body, remap = apply_edits(body, [(s, e, "") for s, e in merge_spans([(s, e) for s, e, _ in residue])])
                 starts = [[p, remap(o)] for p, o in starts]
                 privacy["lines_dropped"]["residue"] += len(residue)
-                for blank_more in (scrub_inline, own_blanker.blank_with_map, blanker.blank_with_map):
+                for blank_more in (lambda t: scrub_inline(t, kind), own_blanker.blank_with_map):
                     body, n, remap = blank_more(body)
                     if n:
                         privacy["names_blanked_inline"] += n
                         starts = [[p, remap(o)] for p, o in starts]
             privacy["articles_changed"] += changed
-            new_title = withheld_title(kind, title, series, protection) if kind else title
+            # A children's piece shows its section's name, as its own title
+            # may name the child ("నా బొమ్మ-<name>, <town>").
+            new_title = withheld_title("protected", title, series, protection) if kind == "children" else title
+            if kind == "children" and new_title == WITHHELD_TITLES["protected"]:
+                new_title = WITHHELD_TITLES["children"]
             withheld_t = new_title != title
             source_title = title
             new_title, n1, n3 = scrub_text(new_title)
-            if GRADE_RE.search(new_title):
-                new_title, n1 = BLANK, n1 + 1
-            if kind and BLANK in new_title:
-                # a section title that names someone: the generic label instead
-                new_title = WITHHELD_TITLES[kind]
-            elif not kind and not has_content(new_title):
+            if child_byline_line(new_title):
+                new_title, n1 = WITHHELD_TITLES["child"], n1 + 1
+            if kind == "children" and BLANK in new_title:
+                new_title = WITHHELD_TITLES["children"]
+            elif not has_content(new_title):
                 # Nothing of the title is left (a name, or words the rules
                 # took for one): listed, so a person can restore a title.
                 review.append({"edition": edition_id, "article": public_id,
@@ -3794,12 +4736,25 @@ def export(args) -> dict:
                 review_pages[-1]["title"] = title
         if serial:
             credit, credit_names = "serial", json.dumps(serial, ensure_ascii=False)
-        elif kind or detected or drops or cref in allowlist.individual_refs:
+        elif detected or drops or cref in allowlist.individual_refs:
             credit, credit_names = INDIVIDUAL, None
         else:
             credit, credit_names = None, None
         credits[credit or "none"] += 1
         row_ids[(edition_id, article_id)] = ref
+        # Article view (decided after this loop, when every scrubbed body is known).
+        view_title = None if not has_content(title or "") else title
+        ser = series_refs.get(cref)
+        if ser and scrub:
+            name, n1, n2 = scrub_text(ser[1])
+            ser = ser if not (n1 or n2) and has_content(name or "") else None
+        views[public_id] = [
+            public_id, edition_id, int(start) if start else 1, int(end) if end else None, view_title,
+            ser[0] if ser else None, ser[1] if ser else None, ser[2] if ser else None,
+            credit, credit_names, 0, None, [],
+        ]
+        view_inputs.append((public_id, edition_id, article_id, kind, body, source_text, view_title,
+                            (clean_text(source_title if scrub else title), view_title or "")))
         article_rows.append(
             [
                 ref,
@@ -3813,12 +4768,33 @@ def export(args) -> dict:
                 body,
                 credit,
                 credit_names,
+                0,
             ]
         )
+    # Article view: each piece's own text, cut from the scrubbed bodies of its
+    # edition (piece_text), and whether it is shown (article_view).
+    items: dict[str, dict] = {}
+    for public_id, edition_id, article_id, kind, body, _, view_title, titles in view_inputs:
+        items.setdefault(edition_id, {})[article_id] = (titles, body, article_id in FRONT_MATTER_IDS)
+    art_index = {row[2]: row for row in article_rows}
+    for public_id, edition_id, article_id, kind, body, source_text, view_title, _ in view_inputs:
+        text, cut_check = None, None
+        if article_id not in SPECIAL_ARTICLE_IDS:
+            text, cut_check = piece_text(article_id, segs.get(edition_id, {}).get(article_id, Segment()),
+                                         items[edition_id])
+        reason, _, paras, check_text = article_view(
+            article_id, None, None if quality is None else quality.get(edition_id, "missing"),
+            review_flags.get((edition_id, article_id), set()), body, text, cut_check, view_title, source_text,
+            words_whole, view_stats, running.get(edition_id, set()), (edition_id, article_id) in continued)
+        view = views[public_id]
+        view[10], view[11], view[12] = (0, reason, []) if reason else (1, None, paras)
+        art_index[public_id][11] = view[10]
+        if not reason:
+            view_check_text[public_id] = check_text
     if allowlist.refs:
         unmatched = len(set(allowlist.refs) - refs_seen)
         if unmatched:
-            warn(f"{unmatched} serial-author article ref(s) in the allowlist match no exported article "
+            warn(f"{unmatched} named-author article ref(s) in catalogue.json match no exported article "
                  "(catalogue built from another database?)")
 
     # Catalogue, in the source FTS order, with year-major ids.
@@ -3841,21 +4817,18 @@ def export(args) -> dict:
         if kind not in ("heading", "author", "series") or not text.strip():
             continue
         if kind == "author" and not args.unsafe_include_all_authors:
-            # Serial authors only, under the name the allowlist shows; with
-            # the catalogue's list, only where the catalogue credits them
-            # (it does not name anyone in children's or readers' pieces).
+            # The authors the catalogue names, under the name it shows, and
+            # only where it credits them (it names no child).
             shown = approved.display_for(text)
             if shown and allowlist.refs and article_id:
                 if shown not in allowlist.refs.get(article_ref(edition_id, article_id), ()):
                     shown = None
-            if shown and article_id and (edition_id, article_id) in withheld:
-                shown = None
             if not shown:
                 authors_skipped += 1
                 continue
             text = shown
         elif scrub and kind != "author":
-            if GRADE_RE.search(text):
+            if child_byline_line(text):
                 privacy["catalog_entries_dropped"] += 1
                 continue
             withheld_t = public_titles.get((edition_id, article_id)) if kind == "heading" and article_id else None
@@ -3893,36 +4866,64 @@ def export(args) -> dict:
         )
     conn.close()
 
-    if scrub and approved:
-        # One item: the editor confirms the serial authors named (decision D).
-        n_serial = len({shown for names in allowlist.refs.values() for shown in names} or set(approved.display.values()))
-        review.append({"reason": "serial_authors", "authors": n_serial, "articles": credits["serial"]})
-        review_pages.append({"serial_authors": sorted(
-            {shown for names in allowlist.refs.values() for shown in names} or set(approved.display.values()))})
-
     # Sanity checks on what is exported: no contact detail, and (scrubbed)
     # no grade line, child's byline, blank-able name or withheld body left.
+    def view_texts(view: list) -> list[str]:
+        """The article view's own texts: title, series name and gloss, and the
+        paragraphs with their joined line breaks put back (paragraphs())."""
+        return [view[4] or "", view[6] or "", view[7] or "", "\n" + view_check_text.get(view[0], "")]
+
     residual_contacts = sum(
         len(contact_spans(text or "")) for row in article_rows for text in (row[8], row[3], row[4])
-    ) + sum(len(contact_spans(row[5])) for row in catalog)
+    ) + sum(len(contact_spans(row[5])) for row in catalog) + sum(
+        len(contact_spans(text)) for view in views.values() for text in view_texts(view)[:3])
     privacy["residual_contact_details"] = residual_contacts
     if residual_contacts:
         raise SystemExit(f"{residual_contacts} contact detail(s) left in the export; fix export_d1.py")
     if scrub:
-        # (where, text): an article's body, title and series, a catalogue entry's text.
-        exported = [(row[2], text) for row in article_rows for text in (row[3], row[4] or "")]
-        exported += [(f"catalog:{row[1]}", row[5]) for row in catalog if row[4] != "author"]
-        exported += [(row[2], "\n" + row[8]) for row in article_rows]  # bodies, marked by a leading newline
         checks = {
-            "grade_lines": lambda t: sum(1 for line in t.split("\n") if GRADE_RE.search(line)),
+            "child_byline_titles": lambda t: 0 if t.startswith("\n") else int(child_byline_line(t)),
             "blanked_names": lambda t: len(blanker.spans(t)),
             "child_words": lambda t: len(child_blanker.spans(t)),
             "inline_names": lambda t: len(inline_edits(t, approved, word_articles, adults=args.running_text_adults)),
             "child_sequences": lambda t: len(sequence_blanker.spans(t)),
             "local_names": lambda t: len(local_blanker.spans(t)),
-            "child_byline_lines": lambda t: sum(1 for line in t.split("\n") if child_byline_marker(line))
+            "child_byline_lines": lambda t: sum(1 for line in t.split("\n") if child_byline_line(line))
             if t.startswith("\n") else 0,
         }
+        # The paragraphs join lines (and some words a line break cut): the
+        # same checks again on what the article view shows. Anything found
+        # keeps the piece's text off the view (the body was clean, so this
+        # can only come from a join).
+        index = {row[2]: row for row in article_rows}
+        for public_id, view in views.items():
+            if not view[12]:
+                continue
+            shown = "\n" + view_check_text[public_id]
+            display = "\n".join(view[12])
+            own = own_residual.get(public_id)
+            fired = [name for name, count in checks.items() if count(shown)]
+            if own and (own[0].spans(shown) or own[0].spans(display)):
+                fired.append("own_child_words")
+            if contact_spans(display):
+                fired.append("contacts")
+            for name in fired:
+                by_check = view_stats.setdefault("privacy_recheck_by_check", {})
+                by_check[name] = by_check.get(name, 0) + 1
+            if fired:
+                view[10], view[11], view[12] = 0, "withheld", []
+                index[public_id][11] = 0
+                view_check_text.pop(public_id, None)
+                view_stats["reasons"]["readable"] -= 1
+                view_stats["reasons"]["withheld"] += 1
+                view_stats["checks"]["privacy_recheck"] += 1
+                view_stats["only_check"]["privacy_recheck"] += 1
+        # (where, text): an article's body, title and series, a catalogue
+        # entry's text, the article view's texts.
+        exported = [(row[2], text) for row in article_rows for text in (row[3], row[4] or "")]
+        exported += [(f"catalog:{row[1]}", row[5]) for row in catalog if row[4] != "author"]
+        exported += [(row[2], "\n" + row[8]) for row in article_rows]  # bodies, marked by a leading newline
+        exported += [(f"view:{public_id}", text) for public_id, view in views.items() for text in view_texts(view)]
         residual = {}
         residual_where: dict[str, list[str]] = {}
         for check, count in checks.items():
@@ -3932,8 +4933,10 @@ def export(args) -> dict:
                 if n:
                     residual[check] += n
                     residual_where.setdefault(check, []).append(where)
-        residual["withheld_bodies"] = sum(1 for row, (_, kind) in zip(article_rows, texts) if kind and row[8].strip())
-        residual["own_child_words"] = sum(len(b.spans(text)) for b, text in own_residual.values())
+        residual["own_child_words"] = sum(len(b.spans(text)) for b, text in own_residual.values()) + sum(
+            len(own_residual[pid][0].spans("\n".join(view[12]))) for pid, view in views.items()
+            if view[12] and pid in own_residual)
+        residual["view_contact_details"] = sum(len(contact_spans("\n".join(v[12]))) for v in views.values())
         reasons: dict[str, int] = {}
         for item in review:
             reasons[item["reason"]] = reasons.get(item["reason"], 0) + 1
@@ -3963,17 +4966,25 @@ def export(args) -> dict:
     writer = SqlWriter(args.max_statement_bytes)
     writer.insert_rows("editions", ["id", "year", "month", "slug", "title"], list(editions.values()))
     art_cols = ["id", "edition_id", "article_id", "title", "series", "start_page", "end_page", "page_starts", "body",
-                "credit", "credit_names"]
-    small = []
-    for row in article_rows:
-        values = "(" + ", ".join(sql_literal(v) for v in row) + ")"
-        if len(values.encode()) + 400 > args.max_statement_bytes:
-            writer.insert_rows("articles", art_cols, small)
-            small = []
-            writer.insert_long("articles", art_cols, row, "body", "id")
-        else:
-            small.append(row)
-    writer.insert_rows("articles", art_cols, small)
+                "credit", "credit_names", "readable"]
+    view_cols = ["id", "edition_id", "page", "page_end", "title", "series_id", "series_name", "series_gloss",
+                 "credit", "credit_names", "readable", "reason", "paragraphs"]
+    view_rows = [view[:12] + [json.dumps(view[12], ensure_ascii=False, separators=(",", ":")) if view[12] else None]
+                 for view in views.values()]
+    for table, cols, table_rows, long_col, key_col in (
+        ("articles", art_cols, article_rows, "body", "id"),
+        ("article_view", view_cols, view_rows, "paragraphs", "id"),
+    ):
+        small = []
+        for row in table_rows:
+            values = "(" + ", ".join(sql_literal(v) for v in row) + ")"
+            if len(values.encode()) + 400 > args.max_statement_bytes:
+                writer.insert_rows(table, cols, small)
+                small = []
+                writer.insert_long(table, cols, row, long_col, key_col)
+            else:
+                small.append(row)
+        writer.insert_rows(table, cols, small)
     writer.insert_rows(
         "catalog",
         ["id", "entry_id", "edition_id", "article_ref", "kind", "text", "page", "series_number"],
@@ -3985,7 +4996,7 @@ def export(args) -> dict:
     authors_policy = (
         "all-UNSAFE-local-only"
         if args.unsafe_include_all_authors
-        else (f"allowlist-{allowlist.source}" if allowlist else "none")
+        else (f"names-shown-{allowlist.source}" if allowlist else "names-shown-none")
     )
     meta = {
         "data_version": data_version,
@@ -3999,6 +5010,7 @@ def export(args) -> dict:
         "authors": authors_policy,
         "bylines": "kept-UNSAFE-local-only" if args.keep_bylines else "scrubbed",
         "article_ids": "source-UNSAFE-local-only" if args.keep_source_ids else "opaque",
+        "readable": str(view_stats["reasons"]["readable"]),
     }
     meta_writer = SqlWriter(args.max_statement_bytes)
     meta_writer.insert_rows("meta", ["key", "value"], [[k, v] for k, v in meta.items()])
@@ -4046,7 +5058,7 @@ def export(args) -> dict:
             "privacy": privacy if scrub else None,
             "contact_details": {**privacy["contact_details"], "left": privacy["residual_contact_details"]},
             "protection": protection.source,
-            "authors_allowlist": {
+            "named_authors": {
                 "source": allowlist.source,
                 "names": len(allowlist.names),
                 "skipped_not_named": allowlist.skipped,
@@ -4054,6 +5066,20 @@ def export(args) -> dict:
                 "individual_refs": len(allowlist.individual_refs),
             },
             "credits": credits,
+            "article_view": {
+                "rules": {"min_chars": READ_MIN_CHARS, "min_kept_share": READ_MIN_KEPT,
+                          "max_blanks_added": READ_MAX_BLANKS, "max_garbles": READ_MAX_GARBLES,
+                          "max_garbles_per_1000_letters": READ_MAX_GARBLE_RATE, "title_head_letters": TITLE_HEAD_KEYS,
+                          "label_max_letters": LABEL_MAX_KEYS, "heading_similarity": HEADING_SIMILARITY,
+                          "running_line_max": RUNNING_LINE_MAX, "running_min_pieces": RUNNING_MIN_PIECES,
+                          "running_min_share": RUNNING_MIN_SHARE, "answers_line_max": ANSWERS_LINE_MAX},
+                "quality_report": None if quality is None else str(quality_path),
+                "series_source": str(series_path) if series_refs else None,
+                "series_refs": len(series_refs),
+                "with_series": sum(1 for v in views.values() if v[5]),
+                **view_stats,
+                "distribution": {name: sorted_buckets(name, dist) for name, dist in view_stats["distribution"].items()},
+            },
         }
     )
     if largest > 100_000:
@@ -4062,11 +5088,10 @@ def export(args) -> dict:
     html_path = out / "review.html"
     if scrub:
         review_doc = {
-            "about": "What a person confirms before a public import (see worker/README.md, 'Withheld by "
-                     "default'). heavy_drop: the export removed more than half of this piece's text; check "
-                     "in review.html (local only) that nothing of value went. blank_title: nothing of the "
-                     "title is left. serial_authors: the serial authors this export names. No text or name "
-                     "is copied here.",
+            "about": "What a person confirms before a public import (see worker/README.md, 'Review before "
+                     "a public load'). heavy_drop: the export removed more than half of this piece's text; "
+                     "check in review.html (local only) that nothing of value went. blank_title: nothing of "
+                     "the title is left. No text or name is copied here.",
             "data_version": data_version,
             "items": review,
         }
@@ -4118,20 +5143,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--catalogue-config",
                     help="the catalogue's series.json, for its protected sections and competition labels "
                          "(default: <search-repo>/catalogue/series.json, else a built-in copy)")
-    ap.add_argument("--authors-allowlist",
-                    help="serial authors who may be named (decision D): the search repo's "
-                         "catalogue/out/catalogue.json, or a text file with one name per line")
     ap.add_argument("--local-authors",
-                    help="uncleared adults to blank everywhere (default: <search-repo>/catalogue/authors.local.json; "
-                         "git-ignored, on the editor's machine)")
+                    help="people to hide everywhere (\"visibility\": \"hidden\"; default: "
+                         "<search-repo>/catalogue/authors.local.json; git-ignored, on the editor's machine)")
     ap.add_argument("--review-csv",
                     help="the catalogue's review list: names of contributors it does not name mark bylines "
                          "(default: <search-repo>/catalogue/out/authors_review.csv; git-ignored)")
     ap.add_argument("--running-text-adults", choices=RUNNING_TEXT_ADULTS,
                     help="adults named in running text: keep or blank (names after a title of address and "
                          "before గారు). Default: the catalogue's settings.running_text_names in series.json "
-                         "(children_and_uncleared = keep, unnamed = blank), else keep. An override is recorded "
+                         "(children_and_hidden = keep, unnamed = blank), else keep. An override is recorded "
                          "in the manifest, and load-d1.mjs refuses a remote load that differs from series.json")
+    ap.add_argument("--quality-report",
+                    help="the search repo's per-edition quality report, for the article view (default: "
+                         "<search-repo>/archive/quality_report.json; without it no article is shown as text)")
+    ap.add_argument("--catalogue-json",
+                    help="the catalogue (catalogue/out/catalogue.json): the authors it names are credited by "
+                         "name, and the article view names its series (default: <search-repo>/catalogue/out/"
+                         "catalogue.json)")
     ap.add_argument("--unsafe-include-all-authors", action="store_true",
                     help="LOCAL PARITY CHECKS ONLY: export every author entry (includes children's bylines)")
     ap.add_argument("--keep-bylines", action="store_true",
@@ -4149,8 +5178,6 @@ def main(argv: list[str] | None = None) -> int:
                          "refuses a remote load")
     args = ap.parse_args(argv)
 
-    if args.authors_allowlist and args.unsafe_include_all_authors:
-        ap.error("--authors-allowlist and --unsafe-include-all-authors are exclusive")
     if not 64 <= args.pgsz <= 65536:
         ap.error("--pgsz must be 64..65536")
     if not 10_000 <= args.max_statement_bytes <= 100_000:
@@ -4177,17 +5204,17 @@ def main(argv: list[str] | None = None) -> int:
     p = stats["privacy"]
     if p:
         d = p["lines_dropped"]
-        w = p["withheld_pieces"]
-        print(f"  privacy: withheld (no body text) {w['protected']} protected / {w['competition']} competition / "
-              f"{w['child']} child's / {w['parent']} parent's pieces ({p['withheld_lines']} lines); front matter "
-              f"{p['front_matter_lines_dropped']} lines; titles withheld {p['titles_withheld']}")
+        w = p["child_rule_pieces"]
+        print(f"  privacy (names shown; nothing withheld whole): child rules for {w['children']} children's / "
+              f"{w['competition']} competition / {w['child']} child's / {w['parent']} parent's pieces; "
+              f"children's titles replaced {p['titles_withheld']}")
         print("  privacy: lines dropped " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in d.items() if v)
               + f"; in {p['articles_changed']} articles")
         print(f"  privacy: blanked {p['names_blanked']} detected name(s) ({p['name_patterns']} patterns), "
               f"{p['names_blanked_inline']} inside lines, and {p['child_words_blanked']} child-name words, "
-              f"{p['child_sequences_blanked']} child-name sequences, {p['local_names_blanked']} uncleared adults' names; "
+              f"{p['child_sequences_blanked']} child-name sequences, {p['local_names_blanked']} hidden people's names; "
               f"running text adults: {p['running_text_adults']} (from {p['running_text_policy']['from']}); "
-              f"uncleared adults list "
+              f"hidden list (authors.local.json) "
               f"{'loaded' if p['local_authors']['loaded'] else 'MISSING'}")
         print("  privacy residual (must be 0): "
               + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in p["residual"].items()))
@@ -4198,13 +5225,17 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  contact details cut: {cd['email']} e-mail/UPI, {cd['phone']} phone/account number, "
           f"{cd['bank']} bank detail, {cd['address']} house address ({cd['lines']} lines dropped); "
           f"left (must be 0): {cd['left']}")
-    al, cr = stats["authors_allowlist"], stats["credits"]
-    print(f"  authors: allowlist {al['source']} ({al['names']} spellings, {al['article_refs']} article refs); "
-          f"articles credited to a serial author {cr['serial']}, individual contributions {cr['individual']}, "
+    al, cr = stats["named_authors"], stats["credits"]
+    print(f"  authors: catalogue {al['source']} ({al['names']} spellings, {al['article_refs']} article refs); "
+          f"articles credited by name {cr['serial']}, unnamed individual contributions {cr['individual']}, "
           f"no byline {cr['none']}")
     total = sum(stats["files"].values())
     print(f"  SQL: {total / 1e6:.1f} MB in {stats['statements']} statements "
           f"(largest {stats['largest_statement_bytes']} bytes); FTS5 pgsz {stats['pgsz']}")
+    av = stats["article_view"]
+    print("  article view: shown as text " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in av["reasons"].items())
+          + "; checks " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in av["checks"].items() if v)
+          + f"; with a series {av['with_series']}")
     if "check_db" in stats:
         c = stats["check_db"]
         print(f"  check DB: {c['bytes'] / 1e6:.1f} MB, {c['total_rows']} rows in all tables (integrity OK)")

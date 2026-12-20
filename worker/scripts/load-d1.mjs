@@ -20,14 +20,15 @@
 // manifest's meta.data_version), or a reviewed.json next to the export
 // holding {"data_version": ..., "privacy_review_sha256": ...}. A new export
 // has a new data_version, so an old confirmation never passes it. The export
-// must also have been made with the uncleared-adults list
-// (catalogue/authors.local.json), and the independent privacy sweep
+// must also have been made with the list of people to hide
+// (catalogue/authors.local.json, "visibility": "hidden"; names are shown by
+// default, only children's names are hidden), and the independent privacy sweep
 // (scripts/privacy_sweep.py, run by export_d1.py) must have written a
 // sweep.json for this very 02_data.sql with no findings, of every kind it
 // checks today (SWEEP_KINDS). The running-text policy the export applied
 // (manifest privacy.running_text_policy) must be the one the catalogue's
-// series.json sets in settings.running_text_names ("children_and_uncleared"
-// = keep, "unnamed" = blank; --series-json PATH, default
+// series.json sets in settings.running_text_names ("children_and_hidden",
+// the names-shown policy, = keep; "unnamed" = blank; --series-json PATH, default
 // <--search-repo>/catalogue/series.json): one switch for both.
 //
 // Each file runs as one `wrangler d1 execute --file` call.
@@ -43,10 +44,10 @@ const FILES = ["01_tables.sql", "02_data.sql", "03_fts.sql", "04_fts_trigram.sql
 // What privacy_sweep.py must have checked (an older sweep.json lacks some).
 const SWEEP_KINDS = [
   "child_names", "local_names", "marker_pairs", "marker_lines", "child_named", "kin_named",
-  "child_lists", "parent_pieces", "bylines", "prize_titles", "contacts",
+  "child_lists", "prize_titles", "contacts",
 ];
 // settings.running_text_names in series.json -> the export's running_text_policy.adults.
-const RUNNING_TEXT_NAMES = { children_and_uncleared: "keep", unnamed: "blank" };
+const RUNNING_TEXT_NAMES = { children_and_hidden: "keep", children_and_uncleared: "keep", unnamed: "blank" };
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -109,7 +110,7 @@ function checkForRemote() {
   if (manifest.contact_details?.left) refuse(`${manifest.contact_details.left} contact detail(s) left in the export.`);
   if (!privacy.local_authors?.loaded) {
     refuse(
-      "this export was made without catalogue/authors.local.json, so uncleared adults were not blanked. " +
+      "this export was made without catalogue/authors.local.json, so the people it hides were not blanked. " +
         "Re-run export_d1.py where that file is (or with --local-authors PATH).",
     );
   }

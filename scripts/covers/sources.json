@@ -1,5 +1,5 @@
 {
-  "_about": "Curated front-cover sources (read-only files; paths relative to the handoff package root). 'printed' is what the cover itself prints, read from live text where the PDF has it, otherwise read by eye (read_by). File names are not trusted. 'special_only' covers carry a one-off banner or design and are used only for their own edition. 'greyscale' sources are black-plate press copies: they confirm the printed month but are not used as thumbnails. Regions: sheet-front = bottom-right quadrant of a 1080x1440 printer sheet (fixed crop marks); artwork = largest placed image on the page, minus bleed; image = whole photo/scan, auto-trimmed. cycle_sources names the cover to borrow for a design cycle with no cover of its own when the evidence points away from the nearest cycle. spelling_overrides gives an edition's printed month spelling, read by eye, where the decoder misreads its title line.",
+  "_about": "Curated front-cover sources (read-only files; paths relative to the handoff package root). 'printed' is what the cover itself prints, read from live text where the PDF has it, otherwise read by eye (read_by). File names are not trusted. 'special_only' covers carry a one-off banner or design and are used only for their own edition. 'greyscale' sources are black-plate press copies: they confirm the printed month but are not used as thumbnails. Regions: sheet-front = bottom-right quadrant of a 1080x1440 printer sheet (fixed crop marks); artwork = largest placed image on the page, minus bleed; image = whole photo/scan, auto-trimmed. cycle_sources names the cover to borrow for a design cycle with no cover of its own where a person decided from the evidence (otherwise build.py applies the editor's order: same cycle, then a design a press copy or special of that cycle attests, then the latest earlier design, never a later one). spelling_overrides gives an edition's printed month spelling, read by eye, where the decoder misreads its title line.",
   "designs": {
     "2002-orange": "First edition (Jan 2002): Swami in a halo, lotus pond, one-colour orange print, no month printed",
     "2002-blue": "Same layout as 2002-orange in blue; month bottom-left (Apr 2002)",
@@ -8,7 +8,7 @@
     "baby-blue": "Baby in a red hibiscus, Swami top right, violet-blue background (Jan 2006 to Sep 2007)",
     "baby-pink": "Same artwork on a pink-to-yellow background (Dec 2007, Jan 2008)",
     "children-2008": "Swami seated with children, violet background (Nov 2008; also Nov 2009 per the 200th-edition spread)",
-    "sky": "Girl praying under a sunset sky; month centred bottom-left above the price (Apr 2010, May 2012 to Oct 2013)",
+    "sky": "Girl praying under a sunset sky; month centred bottom-left above the price (Apr 2010, Oct 2011 black plate, May 2012 to Oct 2013)",
     "2011-05-special": "Avatar-conclusion special (May 2011): Swami with a young man, banner",
     "clouds-2013": "Swami's face in clouds, baby lower right (Nov 2013, Jan 2014)",
     "clouds-2014-banner": "clouds-2013 with a '12th spring' banner (Feb 2014, black plate only)",
@@ -204,6 +204,18 @@
       "read_by": "visual (outlined text)",
       "design": "2011-05-special",
       "special_only": true
+    },
+    {
+      "id": "2011-10-grey",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/extracted/attachments_2011_09_26/BALAVIKAS_TITLE - Oct_2011.pdf",
+      "alt_files": ["08_Archive_Data/sources/inbox/2026-12-19/zips/attachments_2011_09_26.zip (member BALAVIKAS_TITLE - Oct_2011.pdf)"],
+      "kind": "pdf",
+      "region": "sheet-front",
+      "printed": {"year": 2011, "month": 10, "text": "అక్టోబర్ 2011"},
+      "read_by": "visual (outlined text; the sheet has no text layer)",
+      "design": "sky",
+      "greyscale": true,
+      "notes": "Black-plate press copy of the whole October 2011 cover sheet (all four jacket pages), sent on 26 Sep 2011 with the edition's second proof. It shows that the 'sky' design was in use in the Nov 2010 to Oct 2011 cycle."
     },
     {
       "id": "2012-05-sheet",
@@ -546,6 +558,39 @@
       "read_by": "live text (Kranthi, anu7 layout)",
       "design": "rainbow",
       "notes": "No May 2024 edition is on the site."
+    },
+    {
+      "id": "2024-06-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/June  title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 6, "text": "జూన్ 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026. No June 2024 edition is on the site."
+    },
+    {
+      "id": "2024-07-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/July title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 7, "text": "జూలై 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the July 2024 jacket (scripts/pdf/jackets.json)."
+    },
+    {
+      "id": "2024-08-title",
+      "file": "08_Archive_Data/sources/inbox/2026-12-19/august title.pdf",
+      "page": 1,
+      "kind": "pdf",
+      "region": "artwork",
+      "printed": {"year": 2024, "month": 8, "text": "ఆగస్టు 2024"},
+      "read_by": "live text (Kranthi, anu7 layout)",
+      "design": "rainbow",
+      "notes": "4-page title PDF (outer front, inner front, inner back, outer back), from the inbox on 19 Dec 2026; also the August 2024 jacket (scripts/pdf/jackets.json)."
     },
     {
       "id": "2025-03-title",

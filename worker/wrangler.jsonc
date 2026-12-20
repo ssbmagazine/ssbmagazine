@@ -60,7 +60,8 @@
     { "name": "RL_PDF", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
     { "name": "RL_SEARCH", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
     { "name": "RL_SUGGEST", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
-    { "name": "RL_SEARCH_ALL", "namespace_id": "1004", "simple": { "limit": 25, "period": 60 } }
+    { "name": "RL_SEARCH_ALL", "namespace_id": "1004", "simple": { "limit": 25, "period": 60 } },
+    { "name": "RL_ARTICLE", "namespace_id": "1005", "simple": { "limit": 60, "period": 60 } }
   ],
 
   "vars": {
@@ -77,8 +78,9 @@
     "PDF_ALLOW_DIRECT": "true",
     "PDF_CACHE_SECONDS": "86400",
     "SEARCH_CACHE_SECONDS": "300",
+    "ARTICLE_CACHE_SECONDS": "300",
     // Bump after re-importing D1 so cached search responses are not reused.
-    "DATA_VERSION": "dev",
+    "DATA_VERSION": "2efc9054f85d",
     // "true" adds D1 rows-read figures to search responses (local only).
     "DEBUG_METRICS": "false"
   },
