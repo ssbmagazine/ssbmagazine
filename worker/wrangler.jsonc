@@ -80,7 +80,7 @@
     "SEARCH_CACHE_SECONDS": "300",
     "ARTICLE_CACHE_SECONDS": "300",
     // Bump after re-importing D1 so cached search responses are not reused.
-    "DATA_VERSION": "53a908030bf5",
+    "DATA_VERSION": "2efc9054f85d",
     // "true" adds D1 rows-read figures to search responses (local only).
     "DEBUG_METRICS": "false"
   },
