@@ -2,14 +2,24 @@ import { useEffect, useState } from "react";
 import { assetUrl } from "../lib/issues";
 import { useI18n } from "../i18n/context";
 
-// In date order. 2002-a.jpg prints April 2002; 2002-early.jpg prints
-// November 2002 (its source file is misnamed Jan 2002; see
-// scripts/covers/sources.json).
+// One slide per cover design, in date order (genuine covers only; built by
+// scripts/covers/build.py --slideshow). 2002-a.jpg prints April 2002;
+// 2002-early.jpg prints November 2002 (its source file is misnamed Jan 2002;
+// see scripts/covers/sources.json).
 const SLIDES = [
+  { src: "brand/cover-slideshow/2002-01.jpg", labelKey: "slide2002Jan" as const },
   { src: "brand/cover-slideshow/2002-a.jpg", labelKey: "slide2002Apr" as const },
   { src: "brand/cover-slideshow/2002-early.jpg", labelKey: "slide2002Nov" as const },
+  { src: "brand/cover-slideshow/2005-11.jpg", labelKey: "slide2005" as const },
+  { src: "brand/cover-slideshow/2006-01.jpg", labelKey: "slide2006" as const },
+  { src: "brand/cover-slideshow/2007-12.jpg", labelKey: "slide2007" as const },
+  { src: "brand/cover-slideshow/2008-11.jpg", labelKey: "slide2008" as const },
+  { src: "brand/cover-slideshow/2011-05.jpg", labelKey: "slide2011" as const },
+  { src: "brand/cover-slideshow/2012-05.jpg", labelKey: "slide2012" as const },
+  { src: "brand/cover-slideshow/2013-11.jpg", labelKey: "slide2013" as const },
   { src: "brand/cover-slideshow/2014-12.jpg", labelKey: "slide2014" as const },
   { src: "brand/cover-slideshow/2015-11.jpg", labelKey: "slide2015" as const },
+  { src: "brand/cover-slideshow/2020-01.jpg", labelKey: "slide2020Jan" as const },
   { src: "brand/cover-slideshow/2020-11.jpg", labelKey: "slide2020" as const },
   { src: "brand/cover-slideshow/2023-11.jpg", labelKey: "slide2023" as const },
   { src: "brand/cover-slideshow/2025-11.jpg", labelKey: "slide2025" as const },

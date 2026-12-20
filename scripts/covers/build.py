@@ -48,11 +48,21 @@ RENDER_SCALE = 2  # render at 2x the thumbnail width, then downsample
 PAGE1_COVER_SATURATION = 12.0  # mean chroma (0-255) of page 1; contents pages are near grey
 
 # Homepage carousel: file name -> source id.
+# One slide per cover design (genuine covers only, never adapted ones).
 SLIDESHOW = {
+    "2002-01.jpg": "2002-01-photo",
     "2002-early.jpg": "2002-11-scan",
     "2002-a.jpg": "2002-04-scan",
+    "2005-11.jpg": "2005-11-photo",
+    "2006-01.jpg": "2006-01-sheet",
+    "2007-12.jpg": "2007-12-sheet",
+    "2008-11.jpg": "2008-11-sheet",
+    "2011-05.jpg": "2011-05-sheet",
+    "2012-05.jpg": "2012-05-sheet",
+    "2013-11.jpg": "2013-11-sheet",
     "2014-12.jpg": "2014-12-title",
     "2015-11.jpg": "2015-11-title",
+    "2020-01.jpg": "2020-01-title",
     "2020-11.jpg": "2020-11-title",
     "2023-11.jpg": "2023-11-title",
     "2025-11.jpg": "2025-11-title",
